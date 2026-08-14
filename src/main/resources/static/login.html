@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Login | DesiMart</title>
+
+    <!-- Bootstrap 5.3.3 CSS & Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --brand-bg: #FAF8F5;          
+            --brand-surface: #FFFFFF;     
+            --brand-surface-alt: #F2EBE1; 
+            --brand-primary: #1A3626;     
+            --brand-primary-hover: #12261A;
+            --brand-accent: #D4AF37;      
+            --brand-text-main: #1A1A1A;   
+            --brand-text-muted: #59655D;  
+            --brand-border: rgba(26, 54, 38, 0.08);
+            --font-serif: "Fraunces", Georgia, serif;
+            --font-sans: "Manrope", system-ui, sans-serif;
+            --radius-md: 16px;
+            --radius-lg: 24px;
+            --radius-pill: 999px;
+            --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.04);
+            --shadow-float: 0 12px 32px rgba(26, 54, 38, 0.08);
+            --trans-smooth: all 0.3s ease;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            font-family: var(--font-sans);
+            background-color: var(--brand-bg);
+            color: var(--brand-text-main);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, h4, h5, .font-serif {
+            font-family: var(--font-serif);
+            color: var(--brand-primary);
+        }
+
+        .text-primary-dark { color: var(--brand-primary) !important; }
+        .text-accent { color: var(--brand-accent) !important; }
+        .bg-surface { background-color: var(--brand-surface) !important; }
+
+        .login-wrapper {
+            flex: 1 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+
+        .login-card-container {
+            width: 100%;
+            max-width: 960px;
+            background: var(--brand-surface);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-float);
+            border: 1px solid var(--brand-border);
+            overflow: hidden;
+            display: flex;
+            flex-direction: row;
+        }
+
+        .login-visual-side {
+            flex: 1;
+            background: linear-gradient(135deg, var(--brand-primary) 0%, var(--brand-primary-hover) 100%);
+            color: #fff;
+            padding: 3rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .login-visual-side::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: url("https://images.unsplash.com/photo-1702582148330-c2e618eec49f?crop=entropy&cs=srgb&fm=jpg&q=85&w=800");
+            background-size: cover;
+            background-position: center;
+            opacity: 0.2;
+            z-index: 1;
+        }
+
+        .login-visual-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .login-form-side {
+            flex: 1;
+            padding: 3rem 2.5rem;
+            background: var(--brand-surface);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        h1 {
+            margin: 0 0 8px;
+            font-size: 2rem;
+            font-weight: 600;
+        }
+
+        .subtitle {
+            color: var(--brand-text-muted);
+            margin-bottom: 2rem;
+            font-size: 0.95rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--brand-primary);
+            font-size: 0.9rem;
+        }
+
+        input {
+            width: 100%;
+            padding: 0.8rem 1.2rem;
+            border: 1.5px solid var(--brand-border);
+            background-color: var(--brand-bg);
+            color: var(--brand-text-main);
+            border-radius: var(--radius-md);
+            font-size: 0.95rem;
+            font-family: var(--font-sans);
+            outline: none;
+            transition: var(--trans-smooth);
+        }
+
+        input:focus {
+            border-color: var(--brand-accent);
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
+            background-color: var(--brand-surface);
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 0.9rem;
+            border: none;
+            border-radius: var(--radius-pill);
+            background: var(--brand-primary);
+            color: white;
+            font-size: 1rem;
+            font-weight: 600;
+            font-family: var(--font-sans);
+            cursor: pointer;
+            transition: var(--trans-smooth);
+            box-shadow: 0 8px 20px rgba(26, 54, 38, 0.2);
+            margin-top: 0.5rem;
+        }
+
+        .login-btn:hover:not(:disabled) {
+            background: var(--brand-primary-hover);
+            transform: translateY(-2px);
+        }
+
+        .login-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none !important;
+            box-shadow: none !important;
+        }
+
+        .google-divider {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 1.5rem 0;
+            color: var(--brand-text-muted);
+            font-size: 0.8rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+
+        .google-divider::before,
+        .google-divider::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: var(--brand-border);
+        }
+
+        .google-btn {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1.5px solid var(--brand-border);
+            border-radius: var(--radius-pill);
+            background: white;
+            color: var(--brand-text-main);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--trans-smooth);
+        }
+
+        .google-btn:hover {
+            background: var(--brand-bg);
+            border-color: var(--brand-primary);
+            transform: translateY(-2px);
+        }
+
+        .google-logo {
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #message {
+            margin-top: 1rem;
+            text-align: center;
+            font-size: 0.9rem;
+            font-weight: 600;
+            min-height: 20px;
+        }
+
+        .register-link {
+            margin-top: 1.5rem;
+            text-align: center;
+            color: var(--brand-text-muted);
+            font-size: 0.9rem;
+        }
+
+        .register-link a {
+            color: var(--brand-primary);
+            font-weight: 700;
+            text-decoration: none;
+            transition: var(--trans-smooth);
+        }
+
+        .register-link a:hover {
+            color: var(--brand-accent);
+            text-decoration: underline;
+        }
+
+        @media (max-width: 991.98px) {
+            .login-card-container {
+                flex-direction: column;
+                max-width: 460px;
+            }
+            .login-visual-side {
+                display: none;
+            }
+            .login-form-side {
+                padding: 2.5rem 2rem;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+<!-- SHARED NAVBAR CONTAINER -->
+<div id="navbar-container"></div>
+
+<div class="login-wrapper">
+
+    <div class="login-card-container">
+
+        <!-- LEFT VISUAL EDITORIAL SIDE -->
+        <div class="login-visual-side">
+            <div class="login-visual-content">
+                <span class="badge bg-warning text-dark fw-bold mb-3 px-3 py-2 rounded-pill" style="font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase;">Secure Portal</span>
+                <h2 class="font-serif display-5 fw-bold text-white mb-3">Welcome Back</h2>
+                <p class="text-light opacity-90 fs-6 mb-0" style="line-height: 1.6;">
+                    Continue your journey with authentic Indian nutrition and everyday traditional wellness.
+                </p>
+            </div>
+        </div>
+
+        <!-- RIGHT FORM SIDE -->
+        <div class="login-form-side">
+
+            <h1 class="font-serif">
+                Sign In
+            </h1>
+
+            <div class="subtitle">
+                Enter your details to access your account.
+            </div>
+
+            <!-- =========================================
+                 LOGIN FORM
+            ========================================== -->
+
+            <form id="loginForm">
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input
+                        id="email"
+                        type="email"
+                        placeholder="Enter your email"
+                        autocomplete="email"
+                        required
+                    >
+                </div>
+
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input
+                        id="password"
+                        type="password"
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                        required
+                    >
+                </div>
+
+
+                <button
+                    type="submit"
+                    id="loginBtn"
+                    class="login-btn">
+                    Login
+                </button>
+
+            </form>
+
+
+            <!-- =========================================
+                 GOOGLE
+            ========================================== -->
+
+            <div class="google-divider">
+                <span>Or Continue With</span>
+            </div>
+
+
+            <a
+                href="/api/auth/google?redirect=index.html"
+                class="google-btn"
+                id="googleLoginBtn">
+
+                <svg
+                    class="google-logo"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true">
+
+                    <path
+                        fill="#4285F4"
+                        d="M21.35 12.27c0-.79-.07-1.55-.22-2.27H12v4.3h5.23a4.47 4.47 0 0 1-1.94 2.93v2.43h3.14c1.84-1.69 2.92-4.18 2.92-7.39z"/>
+
+                    <path
+                        fill="#34A853"
+                        d="M12 21.6c2.63 0 4.84-.87 6.45-2.36l-3.14-2.43c-.87.58-1.98.93-3.31.93-2.54 0-4.69-1.72-5.46-4.03H3.3v2.5A9.75 9.75 0 0 0 12 21.6z"/>
+
+                    <path
+                        fill="#FBBC05"
+                        d="M6.54 13.71A5.86 5.86 0 0 1 6.23 12c0-.59.11-1.17.31-1.71v-2.5H3.3A9.75 9.75 0 0 0 2.25 12c0 1.57.38 3.06 1.05 4.21l3.24-2.5z"/>
+
+                    <path
+                        fill="#EA4335"
+                        d="M12 6.26c1.43 0 2.71.49 3.72 1.45l2.79-2.79C16.84 3.34 14.63 2.4 12 2.4a9.75 9.75 0 0 0-8.7 5.39l3.24 2.5C7.31 7.98 9.46 6.26 12 6.26z"/>
+
+                </svg>
+
+                <span>Continue with Google</span>
+
+            </a>
+
+
+            <!-- =========================================
+                 MESSAGE
+            ========================================== -->
+
+            <div id="message"></div>
+
+
+            <!-- =========================================
+                 REGISTER
+            ========================================== -->
+
+            <div class="register-link">
+                Don't have an account?
+                <a href="register.html">Create Account</a>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- SHARED FOOTER CONTAINER -->
+<div id="footer-container"></div>
+
+
+<script>
+
+    // =====================================================
+    // ELEMENTS
+    // =====================================================
+
+    const loginForm =
+        document.getElementById("loginForm");
+
+    const loginBtn =
+        document.getElementById("loginBtn");
+
+    const message =
+        document.getElementById("message");
+
+    const googleLoginBtn =
+        document.getElementById("googleLoginBtn");
+
+
+    // =====================================================
+    // SHOW MESSAGE
+    // =====================================================
+
+    function showMessage(text, color) {
+
+        message.textContent = text;
+
+        message.style.color = color;
+    }
+
+
+    // =====================================================
+    // GOOGLE REDIRECT
+    // =====================================================
+
+    function updateGoogleLoginUrl() {
+
+        if (!googleLoginBtn) {
+            return;
+        }
+
+        const redirectUrl =
+            sessionStorage.getItem(
+                "desimart_redirect_after_login"
+            );
+
+
+        if (redirectUrl === "checkout.html") {
+
+            googleLoginBtn.href =
+                "/api/auth/google?redirect=checkout.html";
+
+        } else {
+
+            googleLoginBtn.href =
+                "/api/auth/google?redirect=index.html";
+        }
+    }
+
+
+    updateGoogleLoginUrl();
+
+
+    // =====================================================
+    // NORMAL EMAIL/PASSWORD LOGIN
+    // =====================================================
+
+	loginForm.addEventListener(
+	    "submit",
+	    async function(event) {
+
+	        event.preventDefault();
+
+	        const email =
+	            document
+	                .getElementById("email")
+	                .value
+	                .trim()
+	                .toLowerCase();
+
+	        const password =
+	            document
+	                .getElementById("password")
+	                .value;
+
+
+	        // =================================================
+	        // CLIENT-SIDE BASIC VALIDATION
+	        // =================================================
+
+	        if (!email) {
+
+	            showMessage(
+	                "Please enter your email.",
+	                "#dc2626"
+	            );
+
+	            return;
+	        }
+
+
+	        if (!password) {
+
+	            showMessage(
+	                "Please enter your password.",
+	                "#dc2626"
+	            );
+
+	            return;
+	        }
+
+
+	        loginBtn.disabled = true;
+
+	        loginBtn.innerHTML = `
+	            <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+	            Logging in...
+	        `;
+
+	        message.textContent = "";
+
+
+	        try {
+
+	            const response =
+	                await fetch(
+	                    "/api/auth/login",
+	                    {
+	                        method: "POST",
+
+	                        credentials: "include",
+
+	                        headers: {
+	                            "Content-Type":
+	                                "application/json",
+
+	                            "Accept":
+	                                "application/json"
+	                        },
+
+	                        body: JSON.stringify({
+	                            email: email,
+	                            password: password
+	                        })
+	                    }
+	                );
+
+
+	            let data = null;
+
+	            try {
+	                data = await response.json();
+	            } catch (e) {
+	                data = null;
+	            }
+
+
+	            if (!response.ok) {
+
+	                /*
+	                 * Use only safe backend messages.
+	                 * Never display raw exception objects.
+	                 */
+
+	                throw new Error(
+	                    data?.message ||
+	                    (typeof data === "string"
+	                        ? data
+	                        : "Invalid email or password.")
+	                );
+	            }
+
+
+	            // =================================================
+	            // VERIFY SESSION
+	            // =================================================
+
+	            const meResponse =
+	                await fetch(
+	                    "/api/auth/me",
+	                    {
+	                        method: "GET",
+
+	                        credentials: "include",
+
+	                        headers: {
+	                            "Accept":
+	                                "application/json"
+	                        }
+	                    }
+	                );
+
+
+	            if (!meResponse.ok) {
+
+	                throw new Error(
+	                    "Login could not be verified. Please try again."
+	                );
+	            }
+
+
+	            const currentUser =
+	                await meResponse.json();
+
+
+	            // =================================================
+	            // STORE NON-SENSITIVE USER DATA
+	            // =================================================
+
+	            sessionStorage.setItem(
+	                "desimart_user",
+	                JSON.stringify({
+	                    id: currentUser.id,
+	                    name: currentUser.name,
+	                    email: currentUser.email,
+	                    role: currentUser.role
+	                })
+	            );
+
+
+	            const role =
+	                String(
+	                    currentUser.role || ""
+	                )
+	                .trim()
+	                .toUpperCase();
+
+
+	            showMessage(
+	                "Login successful!",
+	                "#1A3626"
+	            );
+
+
+	            // =================================================
+	            // REDIRECT
+	            // =================================================
+
+	            setTimeout(
+	                function() {
+
+	                    if (role === "ADMIN") {
+
+	                        sessionStorage.removeItem(
+	                            "desimart_redirect_after_login"
+	                        );
+
+	                        window.location.href =
+	                            "admin.html";
+
+	                        return;
+	                    }
+
+
+	                    const redirectUrl =
+	                        sessionStorage.getItem(
+	                            "desimart_redirect_after_login"
+	                        );
+
+
+	                    if (
+	                        redirectUrl ===
+	                        "checkout.html"
+	                    ) {
+
+	                        sessionStorage.removeItem(
+	                            "desimart_redirect_after_login"
+	                        );
+
+	                        window.location.href =
+	                            "checkout.html";
+
+	                        return;
+	                    }
+
+
+	                    sessionStorage.removeItem(
+	                        "desimart_redirect_after_login"
+	                    );
+
+	                    window.location.href =
+	                        "index.html";
+
+	                },
+	                700
+	            );
+
+
+	        } catch (error) {
+
+	            console.error(
+	                "Login failed."
+	            );
+
+	            showMessage(
+	                error.message ||
+	                "Unable to login. Please try again.",
+	                "#dc2626"
+	            );
+
+	        } finally {
+
+	            loginBtn.disabled = false;
+
+	            loginBtn.textContent =
+	                "Login";
+	        }
+	    }
+	);
+
+    // =====================================================
+    // GOOGLE LOGIN
+    // =====================================================
+
+    window.addEventListener(
+        "pageshow",
+        function() {
+
+            updateGoogleLoginUrl();
+
+        }
+    );
+
+</script>
+
+<!-- SHARED COMPONENT DYNAMIC LOADER -->
+<script>
+    (async function loadComponents(){
+        try {
+            const [n, f] = await Promise.all([
+                fetch('components/navbar.html'),
+                fetch('components/footer.html')
+            ]);
+            if(n.ok) {
+                const nt = await n.text();
+                const nd = new DOMParser().parseFromString(nt, 'text/html');
+                nd.querySelectorAll('style').forEach(s => document.head.appendChild(s.cloneNode(true)));
+                document.getElementById('navbar-container').replaceChildren(...nd.body.childNodes);
+                Array.from(nd.querySelectorAll('script')).forEach(s => {
+                    const ns = document.createElement('script');
+                    if (s.src) { ns.src = s.src; ns.async = false; }
+                    else { ns.textContent = s.textContent; }
+                    document.body.appendChild(ns);
+                });
+            }
+            if(f.ok) {
+                const ft = await f.text();
+                const fd = new DOMParser().parseFromString(ft, 'text/html');
+                fd.querySelectorAll('style').forEach(s => document.head.appendChild(s.cloneNode(true)));
+                document.getElementById('footer-container').replaceChildren(...fd.body.childNodes);
+                Array.from(fd.querySelectorAll('script')).forEach(s => {
+                    const fs = document.createElement('script');
+                    if (s.src) { fs.src = s.src; fs.async = false; }
+                    else { fs.textContent = s.textContent; }
+                    document.body.appendChild(fs);
+                });
+            }
+        } catch(e) {
+            console.error("Component loading failed", e);
+        }
+    })();
+</script>
+
+</body>
+
+</html>

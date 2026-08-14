@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details - DesiMart</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --brand-bg: #FAF8F5; --brand-surface: #FFFFFF; --brand-surface-alt: #F2EBE1; 
+            --brand-primary: #1A3626; --brand-primary-hover: #12261A; --brand-accent: #D4AF37; 
+            --brand-text-main: #1A1A1A; --brand-text-muted: #59655D; --brand-border: rgba(26, 54, 38, 0.08);
+            --font-serif: "Fraunces", Georgia, serif; --font-sans: "Manrope", system-ui, sans-serif;
+            --radius-md: 16px; --radius-lg: 24px; --radius-pill: 999px;
+            --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.04); --shadow-float: 0 12px 32px rgba(26, 54, 38, 0.08);
+            --trans-smooth: all 0.3s ease;
+        }
+        body { background: var(--brand-bg); color: var(--brand-text-main); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; min-height: 100vh; display: flex; flex-direction: column; }
+        h1, h2, h3, h4, h5, .font-serif { font-family: var(--font-serif); color: var(--brand-primary); }
+        .text-primary-dark { color: var(--brand-primary) !important; }
+        .text-accent { color: var(--brand-accent) !important; }
+        .bg-surface-alt { background-color: var(--brand-surface-alt) !important; }
+        .btn-premium { background: var(--brand-primary); color: #fff; padding: 0.8rem 1.8rem; border-radius: var(--radius-pill); font-weight: 600; border: none; transition: var(--trans-smooth); text-decoration: none; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+        .btn-premium:hover:not(:disabled) { background: var(--brand-primary-hover); color: #fff; transform: translateY(-2px); box-shadow: 0 8px 20px rgba(26,54,38,0.2); }
+        .btn-premium:disabled { opacity: 0.6; cursor: not-allowed; transform: none !important; box-shadow: none !important; }
+        .btn-premium-outline { background: transparent; color: var(--brand-primary); padding: 0.8rem 1.8rem; border-radius: var(--radius-pill); font-weight: 600; border: 1px solid var(--brand-primary); transition: var(--trans-smooth); text-decoration: none; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+        .btn-premium-outline:hover:not(:disabled) { background: var(--brand-primary); color: #fff; transform: translateY(-2px); }
+        .btn-premium-outline:disabled { opacity: 0.6; cursor: not-allowed; transform: none !important; }
+        .card-premium { background: var(--brand-surface); border-radius: var(--radius-lg); border: 1px solid var(--brand-border); box-shadow: var(--shadow-card); transition: var(--trans-smooth); }
+        .weight-pill { background: transparent; border: 1px solid var(--brand-border); border-radius: var(--radius-pill); font-size: 0.85rem; font-weight: 700; padding: 0.5rem 1.2rem; color: var(--brand-text-muted); transition: var(--trans-smooth); cursor: pointer; }
+        .weight-pill.active { background: var(--brand-primary); color: #fff; border-color: var(--brand-primary); box-shadow: var(--shadow-card); }
+        .qty-stepper { display: inline-flex; align-items: center; background: var(--brand-bg); border-radius: var(--radius-pill); padding: 0.25rem 0.5rem; border: 1px solid var(--brand-border); }
+        .qty-stepper button { background: transparent; border: none; width: 32px; height: 32px; border-radius: 50%; font-weight: bold; color: var(--brand-primary); transition: background 0.2s ease;}
+        .qty-stepper button:hover { background: rgba(0,0,0,0.05); }
+        .dm-product-img { transition: transform 0.5s ease; cursor: zoom-in; }
+        .dm-img-container:hover .dm-product-img { transform: scale(1.05); }
+        .toast-container { position:fixed; bottom:20px; right:20px; z-index:1090; }
+        .toast-container .toast { background: var(--brand-primary) !important; color: white !important; border-radius: var(--radius-md) !important; border:none; }
+    </style>
+</head>
+<body>
+    <!-- SHARED NAVBAR CONTAINER -->
+    <div id="navbar-container"></div>
+
+    <main class="container py-5 my-md-4 flex-grow-1">
+        <!-- LOADING STATE -->
+        <div id="loading" class="text-center py-5 my-5">
+            <div class="spinner-border text-success" role="status" style="width: 3rem; height: 3rem; color: var(--brand-primary) !important;"></div>
+            <p class="mt-3 text-muted fw-semibold">Fetching product details...</p>
+        </div>
+
+        <!-- ERROR STATE -->
+        <div id="error" class="text-center py-5 my-5" style="display:none;">
+            <div class="p-5 bg-white rounded-4 border d-inline-block shadow-sm card-premium" style="max-width: 480px;">
+                <i class="bi bi-exclamation-circle text-danger display-4 mb-3 d-block"></i>
+                <h3 class="h4 font-serif text-dark mb-2">Product Not Found</h3>
+                <p class="text-muted small mb-4" id="errorMessageText">The requested product could not be found.</p>
+                <a href="index.html#products" class="btn-premium"><i class="bi bi-arrow-left me-1"></i> Back to Shop</a>
+            </div>
+        </div>
+
+        <!-- PRODUCT DETAILS -->
+        <div id="productDetails" style="display:none;">
+            <div class="row g-5 align-items-center mb-5">
+                <!-- IMAGE -->
+                <div class="col-lg-6">
+                    <div class="card-premium p-2 overflow-hidden h-100 bg-surface-alt d-flex align-items-center justify-content-center dm-img-container" style="min-height: 500px;">
+                        <img id="productImage" src="placeholder.jpg" alt="Product Image" class="img-fluid rounded-4 object-fit-cover w-100 h-100 dm-product-img">
+                    </div>
+                </div>
+                
+                <!-- INFO -->
+                <div class="col-lg-6 d-flex flex-column justify-content-center">
+                    <span id="productBadge" class="badge bg-success bg-opacity-10 text-success fw-bold px-3 py-2 rounded-pill mb-3 w-auto d-inline-block" style="width: fit-content !important;">
+                        <i class="bi bi-patch-check-fill me-1"></i> Premium Quality
+                    </span>
+
+                    <h1 id="productName" class="font-serif display-4 fw-bold mb-3"></h1>
+                    
+                    <div id="ratingVisual" class="d-flex align-items-center gap-2 mb-3" style="display:none !important;"></div>
+
+                    <p id="productDescription" class="text-muted fs-5 mb-4" style="line-height: 1.6;"></p>
+
+                    <!-- DYNAMIC PRICE -->
+                    <div class="mb-4 pb-4 border-bottom" style="border-color: var(--brand-border) !important;">
+                        <span id="productPrice" class="font-serif display-5 fw-bold text-primary-dark"></span>
+                    </div>
+
+                    <!-- WEIGHT SELECTOR -->
+                    <div class="mb-4">
+                        <label class="form-label fw-bold text-primary-dark mb-3">Select Net Weight</label>
+                        <div class="d-flex flex-wrap gap-3">
+                            <button type="button" class="weight-pill" onclick="selectWeight('250g', this)">250g</button>
+                            <button type="button" class="weight-pill active" onclick="selectWeight('500g', this)">500g</button>
+                            <button type="button" class="weight-pill" onclick="selectWeight('1000g', this)">1kg</button>
+                        </div>
+                    </div>
+
+                    <!-- QUANTITY AND WISHLIST -->
+                    <div class="d-flex flex-wrap align-items-center gap-4 mb-4">
+                        <div class="qty-stepper p-2">
+                            <button type="button" onclick="decreaseQuantity()">−</button>
+                            <span id="quantityDisplay" class="px-3 fw-bold fs-5 text-dark">1</span>
+                            <button type="button" onclick="increaseQuantity()">+</button>
+                        </div>
+                        <button class="btn btn-outline-danger rounded-circle d-flex align-items-center justify-content-center shadow-sm bg-surface" style="width: 50px; height: 50px; border-color: var(--brand-border);" onclick="toggleWishlist()">
+                            <i id="wishlistIcon" class="bi bi-heart fs-4"></i>
+                        </button>
+                    </div>
+
+                    <!-- ACTIONS -->
+                    <div class="d-flex flex-wrap gap-3 mt-2">
+                        <button id="addToCartBtn" class="btn-premium py-3 fs-5 flex-grow-1" onclick="addToCart(false)"><i class="bi bi-bag-plus me-2"></i> Add to Cart</button>
+                        <button id="buyNowBtn" class="btn-premium-outline py-3 fs-5 flex-grow-1" style="background: var(--brand-accent); color: var(--brand-primary); border-color: var(--brand-accent);" onclick="addToCart(true)">Buy Now</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RELATED PRODUCTS -->
+            <div id="relatedSection" class="mt-5 pt-5 border-top" style="display:none; border-color: var(--brand-border) !important;">
+                <span class="text-accent fw-bold text-uppercase tracking-wide small mb-2 d-block text-center">Recommended</span>
+                <h2 class="font-serif text-center mb-5">You Might Also Like</h2>
+                <div id="relatedGrid" class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4"></div>
+            </div>
+        </div>
+    </main>
+
+    <!-- SHARED FOOTER CONTAINER -->
+    <div id="footer-container"></div>
+    <div class="toast-container" id="toastContainer"></div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        let product = null;
+        let selectedWeight = "500g";
+        let selectedQuantity = 1;
+        let wishlistedIds = new Set();
+        
+        const params = new URLSearchParams(window.location.search);
+        const productId = params.get("id");
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+        }
+
+        // STRICT PRICE HELPER
+        function getProductPriceForWeight(productItem, weight) {
+            if (!productItem) return 0;
+
+            const fields = {
+                '250g': 'price250g',
+                '500g': 'price500g',
+                '1000g': 'price1000g'
+            };
+
+            const field = fields[weight];
+            if (!field) return 0;
+
+            const value = Number(productItem[field]);
+            return Number.isFinite(value) && value > 0 ? value : 0;
+        }
+
+        // UPDATE UI DEPENDING ON SELECTED WEIGHT PRICE
+        function updatePriceUI() {
+            if (!product) return;
+            
+            const currentPrice = getProductPriceForWeight(product, selectedWeight);
+            const priceEl = document.getElementById("productPrice");
+            const addToCartBtn = document.getElementById("addToCartBtn");
+            const buyNowBtn = document.getElementById("buyNowBtn");
+
+            if (currentPrice > 0) {
+                priceEl.innerText = "₹" + currentPrice;
+                priceEl.classList.remove("text-muted");
+                addToCartBtn.disabled = false;
+                buyNowBtn.disabled = false;
+            } else {
+                priceEl.innerText = "N/A";
+                priceEl.classList.add("text-muted");
+                addToCartBtn.disabled = true;
+                buyNowBtn.disabled = true;
+            }
+        }
+
+        function getProductImageHtml(imageUrl, altText, customClass = '') {
+            const fallbackSvg = `data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400' viewBox='0 0 400 400'%3E%3Crect width='400' height='400' fill='%23F2EBE1'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='600' font-size='18' letter-spacing='2' fill='%231A3626'%3EPURE NUTRITION%3C/text%3E%3C/svg%3E`;
+            if (imageUrl && imageUrl.trim() !== '') {
+                return `<img src="${escapeHtml(imageUrl)}" class="${customClass}" alt="${escapeHtml(altText)}" onerror="this.onerror=null; this.src='${fallbackSvg}';">`;
+            }
+            return `<img src="${fallbackSvg}" class="${customClass}" alt="Fallback">`;
+        }
+
+        async function loadProduct() {
+            if (!productId) {
+                document.getElementById("loading").style.display = "none";
+                document.getElementById("error").style.display = "block";
+                return;
+            }
+            try {
+                const response = await fetch("/api/products/" + productId);
+                if (!response.ok) throw new Error("Not found");
+                product = await response.json();
+                
+                document.getElementById("productName").innerText = product.name;
+                document.getElementById("productDescription").innerText = product.description || "Premium quality Indian nutrition.";
+                
+                const imgContainer = document.querySelector(".dm-img-container");
+                if (imgContainer) {
+                    imgContainer.innerHTML = getProductImageHtml(product.imageUrl, product.name, "img-fluid rounded-4 object-fit-cover w-100 h-100 dm-product-img");
+                }
+                
+                updatePriceUI();
+                updateWishlistIcon();
+
+                document.getElementById("loading").style.display = "none";
+                document.getElementById("productDetails").style.display = "block";
+                loadRelatedProducts();
+            } catch (err) {
+                document.getElementById("loading").style.display = "none";
+                document.getElementById("error").style.display = "block";
+            }
+        }
+
+        async function loadRelatedProducts() {
+            try {
+                const response = await fetch("/api/products");
+                if (!response.ok) return;
+                const allProducts = await response.json();
+                const related = allProducts.filter(p => String(p.id) !== String(productId)).slice(0, 4);
+                let html = '';
+                related.forEach(relP => {
+                    const relPrice = getProductPriceForWeight(relP, '500g');
+                    const priceDisplay = relPrice > 0 ? `₹${relPrice}` : 'N/A';
+                    
+                    html += `
+                        <div class="col">
+                            <div class="card-premium h-100 d-flex flex-column overflow-hidden" style="cursor:pointer;" onclick="window.location.href='product.html?id=${encodeURIComponent(relP.id)}'">
+                                <div class="w-100 bg-surface-alt position-relative" style="padding-top: 85%;">
+                                    ${getProductImageHtml(relP.imageUrl, relP.name, 'position-absolute inset-0 w-100 h-100 object-fit-cover')}
+                                </div>
+                                <div class="p-3 d-flex flex-column flex-grow-1">
+                                    <h3 class="font-serif fs-5 mb-1 text-truncate">${escapeHtml(relP.name)}</h3>
+                                    <p class="small text-muted mb-2 text-truncate">${escapeHtml(relP.description || '')}</p>
+                                    <span class="fs-5 fw-bold text-primary-dark mt-auto">${priceDisplay}</span>
+                                </div>
+                            </div>
+                        </div>`;
+                });
+                document.getElementById("relatedGrid").innerHTML = html;
+                if(related.length > 0) document.getElementById("relatedSection").style.display = "block";
+            } catch (e) {}
+        }
+
+        function selectWeight(weight, btnElement) {
+            selectedWeight = weight;
+            document.querySelectorAll(".weight-pill").forEach(btn => btn.classList.remove("active"));
+            if (btnElement) btnElement.classList.add("active");
+            updatePriceUI();
+        }
+
+        function increaseQuantity() { 
+            selectedQuantity++; 
+            document.getElementById("quantityDisplay").innerText = selectedQuantity; 
+        }
+        
+        function decreaseQuantity() { 
+            if (selectedQuantity > 1) { 
+                selectedQuantity--; 
+                document.getElementById("quantityDisplay").innerText = selectedQuantity; 
+            } 
+        }
+
+        function addToCart(isBuyNow = false) {
+            if (!product) return;
+            
+            const finalPrice = getProductPriceForWeight(product, selectedWeight);
+            if (finalPrice <= 0) {
+                showToast(`Price for ${selectedWeight} is currently unavailable.`);
+                return;
+            }
+
+            let cart = JSON.parse(localStorage.getItem("desimart_cart")) || [];
+            
+            const existingIndex = cart.findIndex(item => String(item.id) === String(product.id) && item.weight === selectedWeight);
+            if (existingIndex > -1) { 
+                cart[existingIndex].quantity += selectedQuantity; 
+            } else { 
+                cart.push({ 
+                    id: product.id, 
+                    name: product.name, 
+                    price: finalPrice, 
+                    imageUrl: product.imageUrl, 
+                    weight: selectedWeight, 
+                    quantity: selectedQuantity 
+                }); 
+            }
+            
+            localStorage.setItem("desimart_cart", JSON.stringify(cart));
+            window.dispatchEvent(new Event('cartUpdated'));
+            
+            if (isBuyNow) {
+                window.location.href = "cart.html";
+            } else {
+                showToast(`Added ${selectedQuantity} × ${product.name} (${selectedWeight}) to cart!`);
+            }
+        }
+
+        function initWishlist() {
+            try {
+                const stored = localStorage.getItem('desimart_wishlist');
+                if (stored) wishlistedIds = new Set(JSON.parse(stored));
+            } catch (e) { wishlistedIds = new Set(); }
+        }
+
+        function updateWishlistIcon() {
+            const icon = document.getElementById("wishlistIcon");
+            if (!icon || !product) return;
+            if (wishlistedIds.has(String(product.id))) {
+                icon.className = "bi bi-heart-fill text-danger fs-4";
+            } else {
+                icon.className = "bi bi-heart fs-4";
+            }
+        }
+
+        function toggleWishlist() {
+            if (!product) return;
+            const idStr = String(product.id);
+            if (wishlistedIds.has(idStr)) {
+                wishlistedIds.delete(idStr);
+                showToast("Removed from wishlist");
+            } else {
+                wishlistedIds.add(idStr);
+                showToast("Added to wishlist");
+            }
+            try {
+                localStorage.setItem('desimart_wishlist', JSON.stringify(Array.from(wishlistedIds)));
+            } catch (e) {}
+            updateWishlistIcon();
+        }
+
+        function showToast(msg) {
+            const container = document.getElementById('toastContainer');
+            const toastEl = document.createElement('div');
+            toastEl.className = 'toast align-items-center show shadow-lg mb-2 p-2';
+            toastEl.innerHTML = `<div class="d-flex"><div class="toast-body fs-6"><i class="bi bi-check-circle-fill text-accent me-2"></i> ${escapeHtml(msg)}</div><button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button></div>`;
+            container.appendChild(toastEl);
+            setTimeout(() => toastEl.remove(), 3000);
+        }
+
+        document.addEventListener("DOMContentLoaded", () => { 
+            initWishlist();
+            loadProduct(); 
+        });
+
+        // COMPONENT LOADER
+        (async function loadComponents(){try{const[n,f]=await Promise.all([fetch('components/navbar.html'),fetch('components/footer.html')]);if(n.ok){const nt=await n.text();const nd=new DOMParser().parseFromString(nt,'text/html');nd.querySelectorAll('style').forEach(s=>document.head.appendChild(s.cloneNode(true)));document.getElementById('navbar-container').replaceChildren(...nd.body.childNodes);Array.from(nd.querySelectorAll('script')).forEach(s=>{const ns=document.createElement('script');ns.textContent=s.textContent;document.body.appendChild(ns);});}if(f.ok){const ft=await f.text();const fd=new DOMParser().parseFromString(ft,'text/html');fd.querySelectorAll('style').forEach(s=>document.head.appendChild(s.cloneNode(true)));document.getElementById('footer-container').replaceChildren(...fd.body.childNodes);Array.from(fd.querySelectorAll('script')).forEach(s=>{const fs=document.createElement('script');fs.textContent=s.textContent;document.body.appendChild(fs);});}}catch(e){}})();
+    </script>
+</body>
+</html>

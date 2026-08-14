@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>DesiMart - Navbar Component</title>
+</head>
+<body>
+    <div id="dm-navbar-component-root">
+        <style>
+            :root {
+                --brand-bg: #FAF8F5;
+                --brand-surface: #FFFFFF;
+                --brand-primary: #1A3626;
+                --brand-primary-hover: #12261A;
+                --brand-accent: #D4AF37;
+                --brand-text-main: #1A1A1A;
+                --brand-text-muted: #59655D;
+                --brand-border: rgba(26, 54, 38, 0.08);
+            }
+            
+            #dm-navbar-component-root, #dm-navbar-component-root * { 
+                box-sizing: border-box !important; 
+                margin: 0; 
+                padding: 0; 
+            }
+            
+            .dm-nav-wrapper { 
+                width: 100% !important; 
+                display: block !important; 
+                font-family: "Manrope", system-ui, sans-serif !important; 
+                position: relative !important; 
+                z-index: 1030 !important; 
+            }
+            
+            /* Announcement Marquee */
+            .dm-nav-announcement { 
+                background-color: var(--brand-primary) !important; 
+                color: #FAF8F5 !important; 
+                font-size: 0.82rem !important; 
+                letter-spacing: 0.06em !important; 
+                text-transform: uppercase !important; 
+                font-weight: 600 !important; 
+                overflow: hidden !important; 
+                white-space: nowrap !important; 
+                border-bottom: 1px solid rgba(212, 175, 55, 0.25) !important; 
+                width: 100% !important; 
+                display: block !important; 
+            }
+            .dm-nav-marquee { 
+                display: inline-flex !important; 
+                align-items: center !important; 
+                padding: 0.6rem 0 !important; 
+                animation: dm-nav-marquee-anim 32s linear infinite !important; 
+                will-change: transform; 
+            }
+            .dm-nav-announcement:hover .dm-nav-marquee { 
+                animation-play-state: paused !important; 
+            }
+            .dm-nav-marquee span { 
+                padding: 0 1.4rem !important; 
+                display: inline-flex !important; 
+                align-items: center !important; 
+                gap: 0.5rem !important; 
+            }
+            .dm-nav-marquee i { color: var(--brand-accent) !important; }
+            .dm-nav-dot { 
+                width: 5px !important; 
+                height: 5px !important; 
+                border-radius: 50% !important; 
+                background-color: var(--brand-accent) !important; 
+                opacity: 0.7 !important; 
+                display: inline-block !important; 
+            }
+            @keyframes dm-nav-marquee-anim { 
+                from { transform: translate3d(0, 0, 0); } 
+                to { transform: translate3d(-50%, 0, 0); } 
+            }
+            
+            /* Main Navbar */
+            .dm-nav-main { 
+                background: rgba(250, 248, 245, 0.96) !important; 
+                backdrop-filter: blur(12px) !important; 
+                -webkit-backdrop-filter: blur(12px) !important; 
+                border-bottom: 1px solid var(--brand-border) !important; 
+                padding: 0.75rem 1rem !important; 
+                position: sticky !important; 
+                top: 0 !important; 
+                width: 100% !important; 
+                transition: background 0.3s ease, box-shadow 0.3s ease !important; 
+            }
+            .dm-nav-main.dm-nav-scrolled { 
+                box-shadow: 0 12px 32px rgba(26, 54, 38, 0.08) !important; 
+                background: rgba(250, 248, 245, 0.98) !important; 
+            }
+            
+            .dm-nav-container { 
+                max-width: 1240px !important; 
+                margin: 0 auto !important; 
+                display: flex !important; 
+                align-items: center !important; 
+                justify-content: space-between !important; 
+                flex-wrap: wrap !important; 
+                gap: 1rem !important; 
+            }
+            
+            /* Brand Logo */
+            .dm-nav-brand { 
+                font-family: "Fraunces", Georgia, serif !important; 
+                font-weight: 600 !important; 
+                font-size: 1.5rem !important; 
+                color: var(--brand-primary) !important; 
+                text-decoration: none !important; 
+                display: flex !important; 
+                align-items: center !important; 
+                gap: 0.5rem !important; 
+                letter-spacing: -0.02em !important; 
+                flex: 0 0 auto !important;
+            }
+            .dm-nav-logo-box { 
+                width: 38px !important; 
+                height: 38px !important; 
+                background-color: var(--brand-primary) !important; 
+                color: var(--brand-accent) !important; 
+                border-radius: 12px !important; 
+                display: flex !important; 
+                align-items: center !important; 
+                justify-content: center !important; 
+                font-size: 1.1rem !important; 
+                flex-shrink: 0 !important; 
+                transition: transform 0.3s ease !important; 
+            }
+            .dm-nav-brand:hover .dm-nav-logo-box { transform: scale(1.05) !important; }
+            .dm-nav-brand-text { display: flex !important; flex-direction: column !important; }
+            .dm-nav-brand-sub { 
+                font-family: "Manrope", sans-serif !important; 
+                font-size: 0.52rem !important; 
+                letter-spacing: 0.3em !important; 
+                text-transform: uppercase !important; 
+                color: var(--brand-text-muted) !important; 
+                font-weight: 700 !important; 
+                margin-top: -2px !important; 
+            }
+            
+            /* Center Nav Links */
+            .dm-nav-center {
+                flex: 1 1 auto !important;
+                display: flex !important;
+                justify-content: center !important;
+                align-items: center !important;
+            }
+            .dm-nav-center-list {
+                list-style: none !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                display: flex !important;
+                align-items: center !important;
+                gap: 0.25rem !important;
+            }
+            .dm-nav-center-link {
+                position: relative !important;
+                color: var(--brand-text-muted) !important;
+                font-weight: 600 !important;
+                font-size: 0.95rem !important;
+                padding: 0.5rem 0.85rem !important;
+                display: inline-flex !important;
+                align-items: center !important;
+                transition: color 0.3s ease !important;
+                text-decoration: none !important;
+                white-space: nowrap !important;
+            }
+            .dm-nav-center-link::after {
+                content: "" !important;
+                position: absolute !important;
+                left: 0.85rem !important;
+                right: 0.85rem !important;
+                bottom: 0.15rem !important;
+                height: 2px !important;
+                background-color: var(--brand-accent) !important;
+                border-radius: 2px !important;
+                transform: scaleX(0) !important;
+                transform-origin: left !important;
+                transition: transform 0.3s ease !important;
+            }
+            .dm-nav-center-link:hover, .dm-nav-center-link.active {
+                color: var(--brand-primary) !important;
+            }
+            .dm-nav-center-link:hover::after, .dm-nav-center-link.active::after {
+                transform: scaleX(1) !important;
+            }
+            
+            /* Actions */
+            .dm-nav-actions { 
+                display: flex !important; 
+                align-items: center !important; 
+                justify-content: flex-end !important;
+                gap: 1.25rem !important; 
+                flex: 0 0 auto !important;
+            }
+            .dm-nav-link-icon { 
+                color: var(--brand-text-main) !important; 
+                text-decoration: none !important; 
+                font-weight: 600 !important; 
+                font-size: 0.88rem !important; 
+                display: inline-flex !important; 
+                align-items: center !important; 
+                gap: 0.4rem !important; 
+                min-height: 44px !important; 
+                transition: color 0.3s ease !important; 
+                background: transparent !important; 
+                cursor: pointer !important; 
+            }
+            .dm-nav-link-icon:hover { color: var(--brand-accent) !important; }
+            
+            .dm-nav-cart-btn { 
+                background-color: var(--brand-primary) !important; 
+                color: #ffffff !important; 
+                font-family: "Manrope", sans-serif !important; 
+                font-weight: 700 !important; 
+                border: none !important; 
+                padding: 0.6rem 1.25rem !important; 
+                border-radius: 999px !important; 
+                min-height: 44px !important; 
+                display: inline-flex !important; 
+                align-items: center !important; 
+                justify-content: center !important; 
+                gap: 0.5rem !important; 
+                transition: transform 0.3s ease, background-color 0.3s ease !important; 
+                text-decoration: none !important; 
+                position: relative !important; 
+            }
+            .dm-nav-cart-btn:hover { 
+                background-color: var(--brand-primary-hover) !important; 
+                transform: translateY(-2px) !important; 
+                color: #ffffff !important; 
+                box-shadow: 0 8px 20px rgba(26, 54, 38, 0.2) !important; 
+            }
+            .dm-nav-cart-badge { 
+                background-color: var(--brand-accent) !important; 
+                color: #FFFFFF !important; 
+                font-family: "Manrope", sans-serif !important; 
+                font-weight: 800 !important; 
+                font-size: 0.68rem !important; 
+                border-radius: 999px !important; 
+                padding: 0.18em 0.5em !important; 
+                position: absolute !important; 
+                top: -5px !important; 
+                right: -5px !important; 
+                border: 2px solid var(--brand-bg) !important; 
+                line-height: 1 !important; 
+            }
+            
+            /* Responsive Layout */
+            @media (max-width: 991px) { 
+                .dm-nav-container { 
+                    flex-direction: row !important; 
+                    align-items: center !important; 
+                    justify-content: space-between !important; 
+                    gap: 0.5rem !important; 
+                } 
+                .dm-nav-center {
+                    order: 3 !important;
+                    width: 100% !important;
+                    justify-content: flex-start !important;
+                    overflow-x: auto !important;
+                    -webkit-overflow-scrolling: touch !important;
+                    padding-top: 0.5rem !important;
+                    margin-top: 0.5rem !important;
+                    border-top: 1px solid var(--brand-border) !important;
+                }
+                .dm-nav-center::-webkit-scrollbar { 
+                    display: none !important; 
+                }
+                .dm-nav-center { 
+                    -ms-overflow-style: none; 
+                    scrollbar-width: none; 
+                }
+            }
+        </style>
+        <header class="dm-nav-wrapper">
+            <div class="dm-nav-announcement">
+                <div class="dm-nav-marquee" aria-hidden="false">
+                    <span><i class="bi bi-shield-check"></i> Authentic Indian Nutrition</span><span class="dm-nav-dot"></span>
+                    <span><i class="bi bi-patch-check-fill"></i> 100% Natural Ingredients</span><span class="dm-nav-dot"></span>
+                    <span><i class="bi bi-truck"></i> Fresh Delivery to Your Doorstep</span><span class="dm-nav-dot"></span>
+                    <span><i class="bi bi-award-fill"></i> Stone-Ground the Traditional Way</span><span class="dm-nav-dot"></span>
+                    <span><i class="bi bi-shield-check"></i> Authentic Indian Nutrition</span><span class="dm-nav-dot"></span>
+                    <span><i class="bi bi-patch-check-fill"></i> 100% Natural Ingredients</span><span class="dm-nav-dot"></span>
+                    <span><i class="bi bi-truck"></i> Fresh Delivery to Your Doorstep</span><span class="dm-nav-dot"></span>
+                    <span><i class="bi bi-award-fill"></i> Stone-Ground the Traditional Way</span><span class="dm-nav-dot"></span>
+                </div>
+            </div>
+            
+            <nav class="dm-nav-main" id="dmNavbar">
+                <div class="dm-nav-container">
+                    
+                    <!-- Brand -->
+                    <a class="dm-nav-brand" href="index.html">
+                        <div class="dm-nav-logo-box"><i class="bi bi-basket3-fill"></i></div>
+                        <div class="dm-nav-brand-text">
+                            <span class="brand-text">Your Brand</span>
+                            <span class="dm-nav-brand-sub">Pure · Natural · Indian</span>
+                        </div>
+                    </a>
+                    
+                    <!-- Center Links -->
+                    <div class="dm-nav-center">
+                        <ul class="dm-nav-center-list">
+                            <li><a class="dm-nav-center-link active" href="index.html">Home</a></li>
+                            <li><a class="dm-nav-center-link" href="index.html#products" onclick="desiMartNavFilter(event, 'all')">Best Sellers</a></li>
+                            <li><a class="dm-nav-center-link" href="index.html#products" onclick="desiMartNavFilter(event, 'sattu')">Sattu</a></li>
+                            <li><a class="dm-nav-center-link" href="index.html#products" onclick="desiMartNavFilter(event, 'protein')">Plant Protein</a></li>
+                            <li><a class="dm-nav-center-link" href="index.html#products" onclick="desiMartNavFilter(event, 'snacks')">Smart Snacks</a></li>
+                            <li><a class="dm-nav-center-link" href="index.html#about" onclick="desiMartNavScroll(event, 'about')">About Us</a></li>
+                            <li><a class="dm-nav-center-link" href="#footer" onclick="desiMartNavScroll(event, 'footer')">Contact Us</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Auth / Cart -->
+                    <div class="dm-nav-actions" id="navbarAuthArea">
+                        <a href="login.html" class="dm-nav-link-icon" id="navLoginLink">
+                            <i class="bi bi-person-circle"></i> <span class="d-none d-sm-inline">Login</span>
+                        </a>
+                        <a href="cart.html" class="dm-nav-cart-btn">
+                            <i class="bi bi-bag"></i> <span class="d-none d-sm-inline">Cart</span>
+                            <span id="cartBadge" class="dm-nav-cart-badge">0</span>
+                        </a>
+                    </div>
+                    
+                </div>
+            </nav>
+        </header>
+    </div>
+
+    <script>
+        function desiMartNavbarInit() {
+            desiMartUpdateCartBadge();
+            desiMartCheckAuth();
+            desiMartInitScrollShadow();
+            window.addEventListener('cartUpdated', desiMartUpdateCartBadge);
+            window.addEventListener('storage', desiMartUpdateCartBadge);
+        }
+        
+        function desiMartUpdateCartBadge() {
+            const badge = document.getElementById('cartBadge');
+            if (!badge) return;
+            let totalCount = 0;
+            try {
+                const storedCart = localStorage.getItem('desimart_cart');
+                if (storedCart) {
+                    const cart = JSON.parse(storedCart);
+                    if (Array.isArray(cart)) totalCount = cart.reduce((sum, item) => sum + (Number(item.quantity) || 0), 0);
+                }
+            } catch (e) { totalCount = 0; }
+            badge.innerText = totalCount;
+        }
+        
+        async function desiMartCheckAuth() {
+            const authArea = document.getElementById('navbarAuthArea');
+            if (!authArea) return;
+            try {
+                const response = await fetch('/api/auth/me', { method: 'GET', credentials: 'include' });
+                if (response.ok) {
+                    const user = await response.json();
+                    if (user && (user.id || user.email || user.username)) { desiMartRenderAuthUI(user); return; }
+                }
+            } catch (e) {}
+        }
+        
+        function desiMartRenderAuthUI(user) {
+            const authArea = document.getElementById('navbarAuthArea');
+            if (!authArea) return;
+            const cartBtnHtml = `<a href="cart.html" class="dm-nav-cart-btn"><i class="bi bi-bag"></i><span class="d-none d-sm-inline">Cart</span><span id="cartBadge" class="dm-nav-cart-badge">0</span></a>`;
+            let adminHtml = '';
+            if (user.role === 'ADMIN' || user.role === 'ROLE_ADMIN' || user.isAdmin === true) {
+                adminHtml = `<a href="admin.html" class="dm-nav-link-icon" style="color: var(--brand-accent) !important;"><i class="bi bi-speedometer2"></i> <span class="d-none d-sm-inline">Admin</span></a>`;
+            }
+            authArea.innerHTML = `
+                ${adminHtml}
+                <a href="my-orders.html" class="dm-nav-link-icon"><i class="bi bi-bag-check"></i> <span class="d-none d-sm-inline">My Orders</span></a>
+                <a href="profile.html" class="dm-nav-link-icon"><i class="bi bi-person-circle"></i> <span class="d-none d-sm-inline">Profile</span></a>
+                <a href="javascript:void(0)" onclick="desiMartNavbarLogout()" class="dm-nav-link-icon" style="color: #dc2626 !important;"><i class="bi bi-box-arrow-right"></i> <span class="d-none d-sm-inline">Logout</span></a>
+                ${cartBtnHtml}
+            `;
+            desiMartUpdateCartBadge();
+        }
+        
+        async function desiMartNavbarLogout() {
+            try { await fetch('/api/auth/logout', { method: 'POST', credentials: 'include' }); } 
+            catch (e) { console.error(e); } 
+            finally { sessionStorage.clear(); window.location.href = 'index.html'; }
+        }
+        
+        function desiMartNavFilter(event, category) {
+            if (typeof triggerCategoryFilter === "function") { event.preventDefault(); triggerCategoryFilter(category); }
+        }
+        
+        function desiMartNavScroll(event, sectionId) {
+            if (typeof scrollToSection === "function") {
+                const el = document.getElementById(sectionId);
+                if (el) { event.preventDefault(); scrollToSection(sectionId); }
+            }
+        }
+        
+        function desiMartInitScrollShadow() {
+            const nav = document.getElementById('dmNavbar');
+            if (!nav) return;
+            window.addEventListener('scroll', () => { nav.classList.toggle('dm-nav-scrolled', (window.scrollY || window.pageYOffset) > 10); }, { passive: true });
+        }
+        
+        desiMartNavbarInit();
+    </script>
+</body>
+</html>

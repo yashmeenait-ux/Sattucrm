@@ -1,0 +1,1993 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="docTitle">Your Brand - Pure Indian Nutrition & Everyday Food</title>
+
+    <!-- Bootstrap 5.3.3 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* =========================================================
+           PREMIUM D2C VISUAL SYSTEM & VARIABLES
+           ========================================================= */
+        :root {
+            --brand-bg: #FAF8F5;          
+            --brand-surface: #FFFFFF;     
+            --brand-surface-alt: #F2EBE1; 
+            --brand-primary: #1A3626;     
+            --brand-primary-hover: #12261A;
+            --brand-accent: #D4AF37;      
+            --brand-text-main: #1A1A1A;   
+            --brand-text-muted: #59655D;  
+            --brand-border: rgba(26, 54, 38, 0.08);
+            
+            --font-serif: "Fraunces", Georgia, serif;
+            --font-sans: "Manrope", system-ui, sans-serif;
+            
+            --shadow-float: 0 12px 32px rgba(26, 54, 38, 0.08);
+            --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.04);
+            --radius-md: 16px;
+            --radius-lg: 24px;
+            --radius-xl: 32px;
+            --radius-pill: 999px;
+            
+            --trans-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        html, body {
+            background-color: var(--brand-bg);
+            color: var(--brand-text-main);
+            font-family: var(--font-sans);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, h4, h5, h6, .font-serif {
+            font-family: var(--font-serif);
+            font-weight: 500;
+            letter-spacing: -0.02em;
+            color: var(--brand-primary);
+        }
+
+        .text-primary-dark { color: var(--brand-primary) !important; }
+        .text-accent { color: var(--brand-accent) !important; }
+        .bg-primary-dark { background-color: var(--brand-primary) !important; }
+        .bg-surface { background-color: var(--brand-surface) !important; }
+        .bg-surface-alt { background-color: var(--brand-surface-alt) !important; }
+
+        ::selection {
+            background: var(--brand-primary);
+            color: #FFF;
+        }
+
+        .btn-premium {
+            background: var(--brand-primary);
+            color: #FFF;
+            font-family: var(--font-sans);
+            font-weight: 600;
+            padding: 0.8rem 1.8rem;
+            border-radius: var(--radius-pill);
+            border: 1px solid var(--brand-primary);
+            transition: var(--trans-smooth);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            cursor: pointer;
+            will-change: transform, box-shadow;
+        }
+        .btn-premium-outline {
+            background: transparent;
+            color: var(--brand-primary);
+            font-family: var(--font-sans);
+            font-weight: 600;
+            padding: 0.8rem 1.8rem;
+            border-radius: var(--radius-pill);
+            border: 1px solid var(--brand-primary);
+            transition: var(--trans-smooth);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            cursor: pointer;
+            will-change: transform, background;
+        }
+        
+        @media (hover: hover) {
+            .btn-premium:hover:not(:disabled) {
+                background: var(--brand-primary-hover);
+                transform: translateY(-2px);
+                box-shadow: 0 8px 20px rgba(26, 54, 38, 0.2);
+                color: #FFF;
+            }
+            .btn-premium-outline:hover:not(:disabled) {
+                background: var(--brand-primary);
+                color: #FFF;
+                transform: translateY(-2px);
+            }
+            .btn-light:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 8px 20px rgba(255, 255, 255, 0.2);
+            }
+            .btn-outline-light:hover {
+                transform: translateY(-2px);
+                background: #FFF;
+                color: var(--brand-primary) !important;
+            }
+        }
+        
+        .btn-premium:active, .btn-premium-outline:active, .btn-light:active, .btn-outline-light:active {
+            transform: scale(0.97) translateY(0);
+            box-shadow: none !important;
+            transition: transform 0.1s ease;
+        }
+        .btn-premium:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3.5rem;
+        }
+        .eyebrow-text {
+            font-family: var(--font-sans);
+            font-weight: 700;
+            font-size: 0.75rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--brand-accent);
+            margin-bottom: 1rem;
+            display: block;
+        }
+        .section-title {
+            font-size: clamp(2rem, 4vw, 3rem);
+            line-height: 1.1;
+            margin-bottom: 1rem;
+        }
+
+        #navbar-container {
+            position: sticky;
+            top: 0;
+            z-index: 1050;
+            background: rgba(250, 248, 245, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--brand-border);
+        }
+
+        .editorial-hero {
+            padding: 4rem 0;
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+        }
+        .hero-headline {
+            font-size: clamp(3rem, 6vw, 5.5rem);
+            line-height: 1.05;
+            margin-bottom: 1.5rem;
+            color: var(--brand-primary);
+        }
+        .hero-desc {
+            font-size: 1.125rem;
+            color: var(--brand-text-muted);
+            line-height: 1.6;
+            margin-bottom: 2.5rem;
+            max-width: 90%;
+        }
+        .hero-visual-wrapper {
+            position: relative;
+            height: 100%;
+            min-height: 500px;
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+        }
+        .hero-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: var(--radius-xl);
+        }
+        .floating-badge {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(8px);
+            padding: 1rem 1.5rem;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-float);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            will-change: transform;
+        }
+        .floating-badge i { font-size: 1.5rem; color: var(--brand-accent); }
+        .floating-badge.badge-1 { top: 10%; right: -20px; animation-delay: 0s; }
+        .floating-badge.badge-2 { bottom: 15%; left: -30px; animation-delay: 2s; }
+
+        .trust-strip {
+            background: var(--brand-primary);
+            color: #FFF;
+            padding: 1rem 0;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        .trust-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+        .trust-item i { color: var(--brand-accent); }
+
+        .promo-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 1.5rem;
+        }
+        @media (max-width: 991px) {
+            .promo-grid { grid-template-columns: 1fr; }
+        }
+        .promo-card {
+            position: relative;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 3rem;
+            text-decoration: none;
+            transition: var(--trans-smooth);
+            min-height: 300px;
+        }
+        .promo-card-main { min-height: 500px; }
+        
+        .poster-fallback { background: linear-gradient(135deg, var(--brand-primary) 0%, var(--brand-primary-hover) 100%); }
+
+        .promo-card img.promo-bg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+            z-index: 1;
+        }
+        .promo-card .promo-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(26,54,38,0.95) 0%, rgba(26,54,38,0.3) 60%, transparent 100%);
+            z-index: 2;
+        }
+        .promo-content {
+            position: relative;
+            z-index: 3;
+            color: #FFF;
+        }
+        .promo-content h2 { color: #FFF; margin-bottom: 1rem; }
+        .promo-content .eyebrow-text { color: var(--brand-accent); }
+        
+        .ad-rotation-slot {
+            perspective: 1000px;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            flex: 1;
+            display: flex;
+            min-height: 250px;
+        }
+        .ad-slide {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            transition: opacity 0.8s ease, transform 0.8s ease;
+            transform: translateY(15px);
+            pointer-events: none;
+            z-index: 1;
+        }
+        .ad-slide.active-slide {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+            z-index: 2;
+        }
+        .ad-slide:not(.active-slide) img.promo-bg {
+            transform: scale(1.05);
+        }
+
+        .flavour-horizontal-card {
+            background: var(--brand-surface);
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            padding: 1.5rem;
+            gap: 1.5rem;
+            transition: var(--trans-smooth);
+            border: 1px solid var(--brand-border);
+            height: 100%;
+            cursor: pointer;
+        }
+        .flavour-img-box {
+            width: 100px;
+            height: 100px;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            flex-shrink: 0;
+            background: var(--brand-bg);
+            transition: var(--trans-smooth);
+        }
+        .flavour-img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        @media (hover: hover) {
+            .flavour-horizontal-card:hover {
+                transform: translateY(-4px);
+                box-shadow: var(--shadow-card);
+                border-color: var(--brand-primary);
+            }
+            .flavour-horizontal-card:hover .flavour-img-box img {
+                transform: scale(1.04);
+            }
+        }
+
+        .category-nav-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+        }
+        .cat-btn {
+            background: var(--brand-surface);
+            border: 1px solid var(--brand-border);
+            color: var(--brand-text-muted);
+            font-weight: 600;
+            padding: 1rem 2rem;
+            border-radius: var(--radius-pill);
+            transition: var(--trans-smooth);
+            cursor: pointer;
+        }
+        @media (hover: hover) {
+            .cat-btn:hover {
+                background: var(--brand-primary);
+                color: #FFF;
+                border-color: var(--brand-primary);
+                transform: translateY(-2px);
+            }
+        }
+        .cat-btn.active {
+            background: var(--brand-primary);
+            color: #FFF;
+            border-color: var(--brand-primary);
+            box-shadow: var(--shadow-float);
+        }
+
+        .d2c-product-card {
+            background: var(--brand-surface);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            transition: var(--trans-smooth);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            border: 1px solid transparent;
+        }
+        .d2c-img-wrapper {
+            position: relative;
+            width: 100%;
+            padding-top: 100%;
+            background: #F8F6F0;
+            overflow: hidden;
+            cursor: pointer;
+        }
+        .d2c-img-wrapper img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .wishlist-float-btn {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: rgba(255,255,255,0.9);
+            backdrop-filter: blur(4px);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            color: #dc2626;
+            transition: var(--trans-smooth);
+            z-index: 10;
+        }
+        @media (hover: hover) {
+            .d2c-product-card:hover {
+                box-shadow: var(--shadow-float);
+                border-color: var(--brand-border);
+                transform: translateY(-4px);
+            }
+            .d2c-product-card:hover .d2c-img-wrapper img {
+                transform: scale(1.04);
+            }
+            .wishlist-float-btn:hover { background: #FFF; transform: scale(1.1); }
+        }
+        
+        .weight-pill-group {
+            display: flex;
+            gap: 0.5rem;
+            background: var(--brand-bg);
+            padding: 0.3rem;
+            border-radius: var(--radius-pill);
+            margin-bottom: 1rem;
+        }
+        .weight-pill {
+            flex: 1;
+            background: transparent;
+            border: none;
+            border-radius: var(--radius-pill);
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 0.4rem;
+            color: var(--brand-text-muted);
+            transition: var(--trans-smooth);
+        }
+        .weight-pill.active {
+            background: var(--brand-surface);
+            color: var(--brand-primary);
+            box-shadow: var(--shadow-card);
+        }
+        
+        .qty-stepper {
+            display: inline-flex;
+            align-items: center;
+            background: var(--brand-bg);
+            border-radius: var(--radius-pill);
+            padding: 0.25rem 0.5rem;
+        }
+        .qty-stepper button {
+            background: transparent;
+            border: none;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            font-weight: bold;
+            color: var(--brand-primary);
+            transition: background 0.2s;
+        }
+        .qty-stepper button:hover { background: rgba(0,0,0,0.05); }
+
+        .pack-builder-section {
+            background: var(--brand-primary);
+            color: #FFF;
+            border-radius: var(--radius-xl);
+            padding: 4rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+        .pack-builder-section .section-title { color: #FFF; }
+        .pack-builder-section .eyebrow-text { color: var(--brand-accent); }
+        .pack-card {
+            background: var(--brand-surface);
+            border-radius: var(--radius-lg);
+            padding: 2.5rem;
+            color: var(--brand-text-main);
+        }
+        .pb-option-btn {
+            border: 2px solid var(--brand-border);
+            background: var(--brand-surface);
+            border-radius: var(--radius-md);
+            padding: 1rem;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--trans-smooth);
+            font-weight: 700;
+            flex: 1;
+        }
+        .pb-option-btn.active {
+            border-color: var(--brand-primary);
+            background: var(--brand-bg);
+            color: var(--brand-primary);
+        }
+        .pb-flavour-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem;
+            background: var(--brand-bg);
+            border-radius: var(--radius-md);
+            border: 1px solid transparent;
+            margin-bottom: 0.5rem;
+            transition: var(--trans-smooth);
+        }
+        .pb-flavour-item.selected {
+            border-color: var(--brand-primary);
+            background: #F1F6F3;
+        }
+        .view-animate {
+            animation: subtleFadeInUp 0.3s ease forwards;
+        }
+
+        .benefit-block {
+            padding: 2rem;
+            background: var(--brand-surface);
+            border-radius: var(--radius-lg);
+            height: 100%;
+            border: 1px solid var(--brand-border);
+            transition: var(--trans-smooth);
+        }
+        @media (hover: hover) {
+            .benefit-block:hover { transform: translateY(-4px); box-shadow: var(--shadow-float); }
+        }
+        .benefit-icon {
+            width: 60px; height: 60px;
+            background: var(--brand-bg);
+            color: var(--brand-primary);
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .about-story {
+            background: var(--brand-surface-alt);
+            border-radius: var(--radius-xl);
+            padding: 5rem 0;
+        }
+        .story-img {
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-float);
+            width: 100%;
+            object-fit: cover;
+            aspect-ratio: 4/5;
+        }
+
+        .review-polaroid {
+            background: var(--brand-surface);
+            padding: 2.5rem;
+            border-radius: var(--radius-lg);
+            width: 350px;
+            flex-shrink: 0;
+            box-shadow: var(--shadow-card);
+            border: 1px solid var(--brand-border);
+        }
+        .stars { color: var(--brand-accent); letter-spacing: 2px; }
+
+        .final-cta {
+            background: var(--brand-primary);
+            border-radius: var(--radius-xl);
+            text-align: center;
+            padding: 6rem 2rem;
+            color: #FFF;
+            margin-bottom: 4rem;
+        }
+        .final-cta h2 { color: #FFF; font-size: clamp(2.5rem, 5vw, 4rem); margin-bottom: 2rem; }
+
+        .toast-container { position:fixed; bottom:20px; right:20px; z-index:1090; }
+        .toast-container .toast { background: var(--brand-primary) !important; color: white !important; border-radius: var(--radius-md) !important; }
+        
+        .dm-whatsapp-btn {
+            position: fixed; bottom: 25px; right: 25px; z-index: 1020;
+            background-color: #25d366; color: #ffffff; width: 60px; height: 60px;
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            font-size: 2rem; text-decoration: none; box-shadow: 0 10px 25px rgba(37, 211, 102, 0.4);
+            transition: transform 0.3s ease;
+            will-change: transform;
+        }
+        @media (hover: hover) { .dm-whatsapp-btn:hover { transform: scale(1.1); color: #fff;} }
+
+        .reveal-up, .reveal-item {
+            opacity: 0;
+            transform: translateY(25px);
+            transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+            transition-delay: var(--delay, 0ms);
+            will-change: opacity, transform;
+        }
+        .reveal-up.is-revealed, .reveal-item.is-revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .reveal-fade {
+            opacity: 0;
+            transition: opacity 0.8s ease;
+            transition-delay: var(--delay, 0ms);
+        }
+        .reveal-fade.is-revealed {
+            opacity: 1;
+        }
+
+        @keyframes subtleFadeInUp {
+            0% { opacity: 0; transform: translateY(10px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+            .floating-animation {
+                animation: float 6s ease-in-out infinite;
+            }
+            .ken-burns-anim {
+                animation: kenBurns 12s ease-in-out infinite alternate;
+            }
+            @keyframes kenBurns {
+                0% { transform: scale(1); }
+                100% { transform: scale(1.06); }
+            }
+            .dm-reviews-track {
+                animation: dm-review-scroll 38s linear infinite;
+            }
+            @keyframes dm-review-scroll { 
+                0% { transform: translate3d(0,0,0); } 
+                100% { transform: translate3d(-50%,0,0); } 
+            }
+        }
+        
+        @media (prefers-reduced-motion: reduce) {
+            .reveal-up, .reveal-item, .reveal-fade {
+                opacity: 1 !important;
+                transform: none !important;
+                transition: none !important;
+            }
+            .ken-burns-anim, .floating-animation, .view-animate {
+                animation: none !important;
+            }
+            .dm-reviews-track {
+                animation: none !important;
+                overflow-x: auto;
+                transform: none !important;
+            }
+            .promo-card img.promo-bg, .d2c-img-wrapper img, .flavour-img-box img {
+                transition: none !important;
+            }
+            .promo-card:hover img.promo-bg, .d2c-product-card:hover .d2c-img-wrapper img, .flavour-horizontal-card:hover .flavour-img-box img {
+                transform: none !important;
+            }
+            .ad-slide {
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. DYNAMIC NAVBAR CONTAINER -->
+    <div id="navbar-container"></div>
+
+    <!-- 2. PREMIUM HERO SECTION -->
+    <section class="editorial-hero">
+        <div class="container">
+            <div class="row align-items-center gy-5">
+                <div class="col-lg-6 pe-lg-5 reveal-up" style="--delay: 0ms">
+                    <span class="eyebrow-text">Authentic Indian Nutrition</span>
+                    <h1 class="hero-headline">Pure Sattu.<br>Made for Everyday.</h1>
+                    <p class="hero-desc">
+                        Discover authentic Sattu, healthy snacks, and premium Indian food products. Crafted with 100% natural ingredients, rooted in tradition, and refined for your modern lifestyle.
+                    </p>
+                    <div class="d-flex flex-wrap gap-3">
+                        <button class="btn-premium" onclick="scrollToSection('products')">Shop Collection</button>
+                        <button class="btn-premium-outline" onclick="scrollToSection('pack-builder')">Build Your Pack</button>
+                    </div>
+                </div>
+                <div class="col-lg-6 reveal-up" style="--delay: 200ms">
+                    <div class="hero-visual-wrapper">
+                        <img class="hero-img" src="https://images.unsplash.com/photo-1702582148330-c2e618eec49f?crop=entropy&cs=srgb&fm=jpg&q=85&w=1000" alt="Premium Sattu Preparation">
+                        <div class="floating-badge badge-1 floating-animation">
+                            <i class="bi bi-flower1"></i>
+                            <span class="font-sans fw-bold small text-uppercase tracking-wide">100% Natural</span>
+                        </div>
+                        <div class="floating-badge badge-2 floating-animation">
+                            <i class="bi bi-shield-check"></i>
+                            <span class="font-sans fw-bold small text-uppercase tracking-wide">Quality Assured</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. TRUST STRIP -->
+    <div class="trust-strip reveal-fade" style="--delay: 100ms">
+        <div class="container">
+            <div class="d-flex flex-wrap justify-content-center justify-content-md-between gap-4">
+                <div class="trust-item"><i class="bi bi-star-fill"></i> 100% Natural</div>
+                <div class="trust-item"><i class="bi bi-box-seam"></i> Freshly Packed</div>
+                <div class="trust-item"><i class="bi bi-check-circle-fill"></i> Quality Checked</div>
+                <div class="trust-item"><i class="bi bi-heart-fill"></i> Traditional Recipes</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. FEATURED PROMOTIONAL CAMPAIGN -->
+    <section class="py-5 mt-5">
+        <div class="container reveal-up" id="advertisementSection" style="display: none; --delay: 100ms;">
+            <!-- Rendered via JS renderAdvertisementGrid -->
+        </div>
+    </section>
+
+    <!-- 5. EXPLORE SATTU FLAVOURS -->
+    <section id="flavour-showcase" class="py-5 bg-surface-alt">
+        <div class="container">
+            <div class="section-header reveal-up">
+                <span class="eyebrow-text">Taste Pure Tradition</span>
+                <h2 class="section-title">Explore Our Flavours</h2>
+                <p class="text-muted">Discover stone-ground, 100% natural Sattu crafted for everyday wellness.</p>
+            </div>
+            <div id="flavourShowcaseGrid" class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-4">
+                <div class="col-12 text-center py-5">
+                    <div class="spinner-border text-success" role="status"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. SHOP BY CATEGORY -->
+    <section id="from-our-kitchen" class="py-5">
+        <div class="container">
+            <div class="section-header mb-4 reveal-up">
+                <span class="eyebrow-text">Curated For You</span>
+                <h2 class="section-title">Shop by Category</h2>
+            </div>
+            <div class="category-nav-wrapper reveal-up" style="--delay: 100ms;">
+                <button class="cat-btn active dm-chip" data-filter="all" onclick="setFilter('all', this)">All Collection</button>
+                <button class="cat-btn dm-chip" data-filter="sattu" onclick="setFilter('sattu', this)">Premium Sattu</button>
+                <button class="cat-btn dm-chip" data-filter="protein" onclick="setFilter('protein', this)">Plant Protein</button>
+                <button class="cat-btn dm-chip" data-filter="snacks" onclick="setFilter('snacks', this)">Smart Snacks</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. PRODUCT COLLECTION -->
+    <section id="products" class="pb-5 mb-5">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-end mb-4 flex-wrap gap-3 reveal-up">
+                <div>
+                    <h2 class="font-serif fs-2 mb-0">The Collection</h2>
+                    <p class="text-muted small mt-1 mb-0">Nutritious, authentic & fresh.</p>
+                </div>
+                <div class="d-flex gap-3 align-items-center">
+                    <div class="position-relative">
+                        <i class="bi bi-search position-absolute top-50 start-0 translate-middle-y ms-3 text-muted"></i>
+                        <input type="text" id="searchInput" class="form-control rounded-pill ps-5 bg-surface" placeholder="Search products..." onkeyup="filterAndRenderProducts()" style="border-color: var(--brand-border);">
+                    </div>
+                    <select id="sortSelect" class="form-select rounded-pill bg-surface w-auto fw-bold text-muted" style="border-color: var(--brand-border); cursor: pointer;" onchange="filterAndRenderProducts()">
+                        <option value="featured">Sort: Featured</option>
+                        <option value="low-high">Price: Low to High</option>
+                        <option value="high-low">Price: High to Low</option>
+                        <option value="a-z">Name: A-Z</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div id="productGrid" class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-4 g-4">
+                <div class="col-12 text-center py-5">
+                    <div class="spinner-border text-success" role="status"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. FEATURED "BUILD YOUR PACK" -->
+    <section id="pack-builder" class="py-5 my-5">
+        <div class="container">
+            <div class="pack-builder-section reveal-up">
+                <div class="row gy-5 align-items-center">
+                    <div class="col-lg-5 pe-lg-5">
+                        <span class="eyebrow-text">Custom Experience</span>
+                        <h2 class="section-title">Build Your Own<br>Sattu Pack</h2>
+                        <p class="mb-4 text-white-50 fs-5">
+                            Create your perfect bundle. Choose 16 or 32 sachets (30g each). Go pure single flavour or mix your everyday favorites.
+                        </p>
+                        <div class="d-flex align-items-center gap-4 mt-5">
+                            <div>
+                                <span class="d-block small text-white-50 text-uppercase tracking-wide mb-1">Total Price</span>
+                                <span id="builderPriceDisplay" class="fs-1 font-serif fw-bold text-white">₹240</span>
+                            </div>
+                            <button id="builderAddToCartBtn" class="btn btn-light rounded-pill px-4 py-3 fw-bold text-primary-dark ms-auto" onclick="addCustomPackToCart()">
+                                Add to Cart <i class="bi bi-arrow-right ms-2"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="col-lg-7">
+                        <div class="pack-card shadow-lg">
+                            <!-- Step 1 -->
+                            <div class="mb-4">
+                                <label class="fw-bold mb-3 d-block text-primary-dark">1. Select Pack Size</label>
+                                <div class="d-flex gap-3">
+                                    <div id="builderSize16" class="pb-option-btn active" onclick="setBuilderSize(16)">
+                                        <div class="fs-5">16 Sachets</div>
+                                        <small id="builderSize16Meta" class="text-muted fw-normal">480g · ₹240</small>
+                                    </div>
+                                    <div id="builderSize32" class="pb-option-btn" onclick="setBuilderSize(32)">
+                                        <div class="fs-5">32 Sachets</div>
+                                        <small id="builderSize32Meta" class="text-muted fw-normal">960g · ₹480</small>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Step 2 -->
+                            <div class="mb-4">
+                                <label class="fw-bold mb-3 d-block text-primary-dark">2. Selection Mode</label>
+                                <div class="d-flex gap-3">
+                                    <div id="builderModeSingle" class="pb-option-btn active" onclick="setBuilderMode('SINGLE_FLAVOUR')">
+                                        Single Flavour
+                                    </div>
+                                    <div id="builderModeMixed" class="pb-option-btn" onclick="setBuilderMode('MIXED_FLAVOUR')">
+                                        Mix & Match
+                                    </div>
+                                </div>
+                            </div>
+
+                            <hr class="my-4" style="border-color: var(--brand-border);">
+
+                            <!-- Step 3 Views -->
+                            <div id="singleFlavourView" class="view-animate">
+                                <label class="fw-bold mb-3 d-block text-primary-dark">3. Choose Your Flavour</label>
+                                <div id="singleFlavourList" class="row row-cols-1 row-cols-sm-2 g-3">
+                                    <!-- Populated dynamically -->
+                                </div>
+                            </div>
+
+                            <div id="mixedFlavourView" class="view-animate" style="display:none;">
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <label class="fw-bold text-primary-dark mb-0">3. Distribute Sachets</label>
+                                    <span id="sachetCounterBadge" class="badge bg-primary-dark px-3 py-2 rounded-pill transition">Selected: 0 / 16</span>
+                                </div>
+                                <div class="progress mb-4 rounded-pill" style="height: 6px; background: var(--brand-bg);">
+                                    <div id="sachetProgressBar" class="progress-bar bg-primary-dark" role="progressbar" style="width: 0%; transition: width 0.4s ease;"></div>
+                                </div>
+                                <div id="mixedFlavourList" class="d-flex flex-column">
+                                    <!-- Populated dynamically -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. WHY CHOOSE US -->
+    <section id="why-choose-us" class="py-5">
+        <div class="container">
+            <div class="row align-items-center gy-5">
+                <div class="col-lg-5 pe-lg-5 reveal-up">
+                    <span class="eyebrow-text">Our Promise</span>
+                    <h2 class="section-title">From our roots<br>to your table</h2>
+                    <p class="text-muted fs-5 mb-4">Authentic food, honest ingredients, and trusted quality standards that never compromise.</p>
+                    <img src="https://images.unsplash.com/photo-1601646874836-e0ce11d73507?crop=entropy&cs=srgb&fm=jpg&q=85&w=800" class="img-fluid rounded-4 shadow-sm" alt="Authentic Ingredients">
+                </div>
+                <div class="col-lg-7">
+                    <div class="row g-4">
+                        <div class="col-sm-6 reveal-item" style="--delay: 0ms">
+                            <div class="benefit-block">
+                                <div class="benefit-icon"><i class="bi bi-flower1"></i></div>
+                                <h4 class="font-serif">Pure Ingredients</h4>
+                                <p class="text-muted small mb-0">Clean, honest ingredients with no unnecessary shortcuts. 100% vegetarian.</p>
+                            </div>
+                        </div>
+                        <div class="col-sm-6 reveal-item" style="--delay: 100ms">
+                            <div class="benefit-block">
+                                <div class="benefit-icon"><i class="bi bi-geo-alt"></i></div>
+                                <h4 class="font-serif">Rooted in India</h4>
+                                <p class="text-muted small mb-0">Traditional Indian food made with authentic recipes from home kitchens.</p>
+                            </div>
+                        </div>
+                        <div class="col-sm-6 reveal-item" style="--delay: 200ms">
+                            <div class="benefit-block">
+                                <div class="benefit-icon"><i class="bi bi-shield-check"></i></div>
+                                <h4 class="font-serif">Trusted Quality</h4>
+                                <p class="text-muted small mb-0">Strong quality standards from sourcing to packaging.</p>
+                            </div>
+                        </div>
+                        <div class="col-sm-6 reveal-item" style="--delay: 300ms">
+                            <div class="benefit-block">
+                                <div class="benefit-icon"><i class="bi bi-x-circle"></i></div>
+                                <h4 class="font-serif">No Palm Oil</h4>
+                                <p class="text-muted small mb-0">Just what belongs in your food, and absolutely nothing else.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 10. ABOUT BRAND -->
+    <section id="about" class="py-5 my-5">
+        <div class="container">
+            <div class="about-story">
+                <div class="row align-items-center">
+                    <div class="col-lg-5 offset-lg-1 mb-5 mb-lg-0 reveal-up">
+                        <img class="story-img" src="https://images.unsplash.com/photo-1767875816994-88dd9d05ce2f?crop=entropy&cs=srgb&fm=jpg&q=85&w=900" alt="Premium Grains">
+                    </div>
+                    <div class="col-lg-5 ps-lg-5 reveal-up" style="--delay: 200ms">
+                        <span class="eyebrow-text">The <span class="brand-text">Your Brand</span> Story</span>
+                        <h2 class="section-title mb-4">From Tradition<br>To Everyday Nutrition</h2>
+                        <p class="fs-5 text-muted mb-4" style="line-height: 1.6;">
+                            <span class="brand-text fw-bold text-primary-dark">Your Brand</span> is dedicated to crafting pure, unadulterated, and nutrient-dense traditional Indian foods. From stone-ground Chana Sattu to clean plant proteins and roasted smart snacks, we source the finest grains directly from trusted farmers.
+                        </p>
+                        <ul class="list-unstyled d-flex flex-column gap-3 mt-4">
+                            <li class="d-flex align-items-center gap-3">
+                                <i class="bi bi-check2-circle text-accent fs-4"></i>
+                                <span class="fw-bold text-primary-dark">Multi-stage cleaning & hygiene</span>
+                            </li>
+                            <li class="d-flex align-items-center gap-3">
+                                <i class="bi bi-check2-circle text-accent fs-4"></i>
+                                <span class="fw-bold text-primary-dark">Airtight food-grade packaging</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 11. CUSTOMER REVIEWS -->
+    <section id="reviews" class="py-5 bg-surface border-top border-bottom">
+        <div class="container overflow-hidden reveal-up">
+            <div class="section-header">
+                <span class="eyebrow-text">Testimonials</span>
+                <h2 class="section-title">Trusted by Families</h2>
+            </div>
+            <div class="dm-reviews-wrapper py-4">
+                <div class="dm-reviews-track d-flex gap-4" id="reviewsTrack">
+                    <!-- Cards rendered dynamically in JS -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 12. FINAL CTA -->
+    <section class="py-5 mt-5">
+        <div class="container">
+            <div class="final-cta shadow-lg reveal-up">
+                <h2 class="font-serif">Bring Traditional Nutrition<br>Back to Your Everyday.</h2>
+                <div class="d-flex justify-content-center gap-3 flex-wrap">
+                    <button class="btn btn-light rounded-pill px-5 py-3 fw-bold text-primary-dark" onclick="scrollToSection('products')">Shop Products</button>
+                    <button class="btn btn-outline-light rounded-pill px-5 py-3 fw-bold" onclick="scrollToSection('pack-builder')">Build Your Pack</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 13. DYNAMIC FOOTER CONTAINER -->
+    <div id="footer-container"></div>
+
+    <!-- FLOATING WHATSAPP -->
+    <a id="whatsappFloat" href="#" class="dm-whatsapp-btn" target="_blank" rel="noopener noreferrer" title="Chat with us on WhatsApp">
+        <i class="bi bi-whatsapp"></i>
+    </a>
+
+    <!-- PRODUCT DETAILS MODAL -->
+    <div class="modal fade" id="productDetailsModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+            <div class="modal-content" style="border-radius:var(--radius-xl); border:none; overflow:hidden;">
+                <div class="modal-header border-0 pb-0 position-absolute end-0 z-3">
+                    <button type="button" class="btn-close bg-white m-3 p-2 rounded-circle shadow-sm" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-0" id="modalProductBody"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION CONTAINER -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Bootstrap 5.3.3 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- APPLICATION LOGIC -->
+    <script>
+        // ============================================================
+        // GLOBAL BRAND CONFIGURATION
+        // ============================================================
+        const BRAND_NAME = "Your Brand";
+        const WHATSAPP_NUMBER = "919232637474";
+        const WHATSAPP_MESSAGE = "Hello! I am interested in your Sattu products. Please share more details.";
+
+        // ================================
+        // MAIN HOMEPAGE ADVERTISEMENT
+        // CHANGE THIS BLOCK MANUALLY
+        // ================================
+        const MAIN_AD = {
+            imageUrl: "images/posters/main-poster.jpg",
+            title: "Pure Sattu. Powerful Tradition.",
+            subtitle: "Traditional Indian Nutrition",
+            description: "Traditional Indian nutrition made for everyday life.",
+            buttonText: "Shop Sattu",
+            buttonUrl: "#products"
+        };
+
+        // Application State
+        let rawProducts = [];
+        let currentFilter = 'all';
+        let productSelections = {};
+        let wishlistedIds = new Set();
+        let reviewsData = [];
+        
+        // Observers and Timers
+        let scrollObserver = null;
+        let adRotationInterval = null;
+
+        // Pack Builder State
+        let builderSize = 16; 
+        let builderMode = 'SINGLE_FLAVOUR'; 
+        let selectedSingleFlavour = null;
+        let mixedQuantities = {}; 
+
+        function getPackPrice(size) {
+            const numSize = Number(size);
+            if (builderMode === 'SINGLE_FLAVOUR') {
+                if (!selectedSingleFlavour) return 0;
+                const p30 = Number(selectedSingleFlavour.price30g);
+                if (!Number.isFinite(p30) || p30 <= 0) return 0;
+                return p30 * numSize;
+            } else {
+                let total = 0;
+                const flavours = getPackFlavours();
+                for (const f of flavours) {
+                    const q = Number(mixedQuantities[String(f.id)]) || 0;
+                    if (q > 0) {
+                        const p30 = Number(f.price30g);
+                        if (!Number.isFinite(p30) || p30 <= 0) return 0;
+                        total += p30 * q;
+                    }
+                }
+                return total;
+            }
+        }
+
+        function getProductPriceForWeight(product, weight) {
+            if (!product) return 0;
+            const priceFieldByWeight = { '250g': 'price250g', '500g': 'price500g', '1000g': 'price1000g' };
+            const field = priceFieldByWeight[weight];
+            if (!field) return 0;
+            const value = Number(product[field]);
+            return Number.isFinite(value) && value >= 0 ? value : 0;
+        }
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        function sanitizeUrl(value, fallback = '') {
+            const raw = String(value || '').trim();
+            if (!raw) return fallback;
+            if (raw.startsWith('#') || raw.startsWith('/') || raw.startsWith('./') || raw.startsWith('../')) return raw;
+            try {
+                const url = new URL(raw, window.location.origin);
+                if (['http:', 'https:'].includes(url.protocol)) return url.href;
+            } catch (e) {}
+            return fallback;
+        }
+
+        function getProductImageHtml(imageUrl, altText, customClass = '') {
+            const safeImageUrl = sanitizeUrl(imageUrl);
+            const fallbackSvg = `data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400' viewBox='0 0 400 400'%3E%3Crect width='400' height='400' fill='%23F2EBE1'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='600' font-size='18' letter-spacing='2' fill='%231A3626'%3EPURE NUTRITION%3C/text%3E%3C/svg%3E`;
+            
+            if (safeImageUrl) {
+                return `<img src="${escapeHtml(safeImageUrl)}" class="${escapeHtml(customClass)}" alt="${escapeHtml(altText)}" loading="lazy" onerror="this.onerror=null; this.src='${fallbackSvg}';">`;
+            }
+            return `<img src="${fallbackSvg}" class="${escapeHtml(customClass)}" alt="Fallback Image">`;
+        }
+
+        function applyBrandName() {
+            document.title = `${BRAND_NAME} - Pure Indian Nutrition & Everyday Food`;
+            const docTitleEl = document.getElementById('docTitle');
+            if (docTitleEl) docTitleEl.textContent = document.title;
+            document.querySelectorAll('.brand-text').forEach(el => {
+                el.textContent = BRAND_NAME;
+            });
+        }
+
+        // Initialize App
+        document.addEventListener('DOMContentLoaded', () => {
+            applyBrandName();
+            initWishlist();
+            initScrollAnimations();
+            fetchProducts();
+            fetchAdvertisements();
+            fetchReviews();
+            initWhatsAppBtn();
+        });
+
+        // ============================================================
+        // ANIMATIONS: Scroll Reveal Initialization
+        // ============================================================
+        function initScrollAnimations() {
+            if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                document.querySelectorAll('.reveal-up, .reveal-item, .reveal-fade').forEach(el => el.classList.add('is-revealed'));
+                return;
+            }
+            scrollObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-revealed');
+                        scrollObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.05, rootMargin: '0px 0px -50px 0px' });
+
+            observeNewElements();
+        }
+
+        function observeNewElements() {
+            if(!scrollObserver) return;
+            document.querySelectorAll('.reveal-up:not(.is-revealed), .reveal-item:not(.is-revealed), .reveal-fade:not(.is-revealed)').forEach(el => {
+                scrollObserver.observe(el);
+            });
+        }
+
+        // ============================================================
+        // WHATSAPP
+        // ============================================================
+        function initWhatsAppBtn() {
+            const waBtn = document.getElementById('whatsappFloat');
+            if (waBtn) {
+                waBtn.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`;
+            }
+        }
+
+        // ============================================================
+        // PRODUCTS
+        // ============================================================
+        async function fetchProducts() {
+            try {
+                const response = await fetch('/api/products');
+                if (!response.ok) throw new Error("Failed to load products");
+                rawProducts = await response.json();
+                if (!Array.isArray(rawProducts)) rawProducts = [];
+
+                productSelections = {};
+                rawProducts.forEach(p => {
+                    productSelections[p.id] = { weight: '500g', quantity: 1 };
+                });
+
+                renderFlavourShowcase();
+                initPackBuilder();
+                filterAndRenderProducts();
+            } catch (error) {
+                console.error("Products fetch error:", error);
+            }
+        }
+
+        function renderFlavourShowcase() {
+            const grid = document.getElementById('flavourShowcaseGrid');
+            if (!grid) return;
+
+            const sattuProducts = rawProducts.filter(p => (p.name || '').toLowerCase().includes('sattu'));
+            const displayProducts = sattuProducts.length > 0 ? sattuProducts : rawProducts;
+
+            if (displayProducts.length === 0) {
+                grid.innerHTML = `<div class="col-12 text-center py-4 text-muted">Flavours available soon.</div>`;
+                return;
+            }
+
+            let html = '';
+            displayProducts.slice(0,3).forEach((p, index) => { 
+                const imgContent = getProductImageHtml(p.imageUrl, p.name, '');
+                const priceVal = getProductPriceForWeight(p, '250g') || getProductPriceForWeight(p, '500g');
+                html += `
+                    <div class="col reveal-item" style="--delay: ${index * 100}ms">
+                        <div class="flavour-horizontal-card" onclick="openDetailsModal('${p.id}')">
+                            <div class="flavour-img-box">
+                                ${imgContent}
+                            </div>
+                            <div>
+                                <h3 class="font-serif fs-5 mb-1">${escapeHtml(p.name)}</h3>
+                                <p class="text-muted small text-truncate-2 mb-2" style="max-height: 2.8em; overflow:hidden;">${escapeHtml(p.description || '')}</p>
+                                <span class="fw-bold text-primary-dark">From ₹${priceVal}</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            grid.innerHTML = html;
+            observeNewElements();
+        }
+
+        function filterAndRenderProducts() {
+            const productGrid = document.getElementById('productGrid');
+            if (!productGrid || rawProducts.length === 0) return;
+
+            const searchVal = (document.getElementById('searchInput')?.value || '').toLowerCase().trim();
+            const sortVal = document.getElementById('sortSelect')?.value || 'featured';
+
+            let filtered = rawProducts.filter(p => {
+                const matchesSearch = (p.name || '').toLowerCase().includes(searchVal) || (p.description || '').toLowerCase().includes(searchVal);
+                let matchesCategory = true;
+                if (currentFilter !== 'all') {
+                    const combinedText = `${p.name || ''} ${p.description || ''}`.toLowerCase();
+                    matchesCategory = combinedText.includes(currentFilter.toLowerCase());
+                }
+                return matchesSearch && matchesCategory;
+            });
+
+            if (sortVal === 'low-high') filtered.sort((a, b) => getProductPriceForWeight(a, '500g') - getProductPriceForWeight(b, '500g'));
+            if (sortVal === 'high-low') filtered.sort((a, b) => getProductPriceForWeight(b, '500g') - getProductPriceForWeight(a, '500g'));
+            if (sortVal === 'a-z') filtered.sort((a, b) => (a.name || '').localeCompare(b.name || ''));
+
+            if (filtered.length === 0) {
+                productGrid.innerHTML = `
+                    <div class="col-12 reveal-item">
+                        <div class="text-center py-5 text-muted">
+                            <i class="bi bi-search fs-1 d-block mb-3 text-black-50"></i>
+                            <p class="fs-5">No products match your current search.</p>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            let html = '';
+            filtered.forEach((p, index) => {
+                const sel = productSelections[p.id] || { weight: '500g', quantity: 1 };
+                const currentPrice = getProductPriceForWeight(p, sel.weight);
+                const hasPrice = currentPrice > 0;
+                const isWishlisted = wishlistedIds.has(String(p.id));
+                const delay = Math.min(index * 80, 800); // cap delay for huge lists
+
+                html += `
+                    <div class="col reveal-item" style="--delay: ${delay}ms">
+                        <div class="d2c-product-card">
+                            <div class="d2c-img-wrapper" onclick="openDetailsModal('${p.id}')">
+                                ${getProductImageHtml(p.imageUrl, p.name, '')}
+                                <button class="wishlist-float-btn shadow-sm" onclick="toggleWishlist('${p.id}', event)">
+                                    <i class="bi ${isWishlisted ? 'bi-heart-fill text-danger' : 'bi-heart text-dark'}"></i>
+                                </button>
+                            </div>
+                            <div class="p-4 d-flex flex-column flex-grow-1">
+                                <h3 class="font-serif fs-4 mb-1 text-truncate">${escapeHtml(p.name)}</h3>
+                                <p class="small text-muted mb-3 text-truncate-2" style="max-height: 2.8em; overflow: hidden;">${escapeHtml(p.description || '')}</p>
+                                
+                                <div class="weight-pill-group">
+                                    <button class="weight-pill ${sel.weight === '250g' ? 'active' : ''}" onclick="selectWeight('${p.id}', '250g')">250g</button>
+                                    <button class="weight-pill ${sel.weight === '500g' ? 'active' : ''}" onclick="selectWeight('${p.id}', '500g')">500g</button>
+                                    <button class="weight-pill ${sel.weight === '1000g' ? 'active' : ''}" onclick="selectWeight('${p.id}', '1000g')">1kg</button>
+                                </div>
+
+                                <div class="d-flex align-items-center justify-content-between mb-4 mt-auto">
+                                    <span class="font-serif fs-4 fw-bold ${hasPrice ? 'text-primary-dark' : 'text-muted'}">${hasPrice ? `₹${currentPrice}` : 'N/A'}</span>
+                                    <div class="qty-stepper border">
+                                        <button type="button" onclick="changeQuantity('${p.id}', -1)">-</button>
+                                        <span class="px-2 fw-bold text-dark">${sel.quantity}</span>
+                                        <button type="button" onclick="changeQuantity('${p.id}', 1)">+</button>
+                                    </div>
+                                </div>
+
+                                <button class="btn-premium w-100" onclick="addToCart('${p.id}')" ${!hasPrice ? 'disabled' : ''}>
+                                    Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            productGrid.innerHTML = html;
+            observeNewElements();
+        }
+
+        function selectWeight(productId, weight) {
+            if (!['250g', '500g', '1000g'].includes(weight)) return;
+            if (!productSelections[productId]) productSelections[productId] = { weight: '500g', quantity: 1 };
+            productSelections[productId].weight = weight;
+            filterAndRenderProducts();
+        }
+
+        function changeQuantity(productId, delta) {
+            if (!productSelections[productId]) productSelections[productId] = { weight: '500g', quantity: 1 };
+            let current = productSelections[productId].quantity + delta;
+            if (current < 1) current = 1;
+            productSelections[productId].quantity = current;
+            filterAndRenderProducts();
+        }
+
+        function addToCart(productId) {
+            const p = rawProducts.find(prod => String(prod.id) === String(productId));
+            if (!p) return;
+
+            const sel = productSelections[productId] || { weight: '500g', quantity: 1 };
+            const price = getProductPriceForWeight(p, sel.weight);
+
+            if (!Number.isFinite(price) || price <= 0) {
+                showToast(`Price for ${sel.weight} is unavailable.`);
+                return;
+            }
+
+            let cart = [];
+            try {
+                const stored = localStorage.getItem('desimart_cart');
+                if (stored) cart = JSON.parse(stored) || [];
+            } catch (e) { cart = []; }
+
+            const existingIndex = cart.findIndex(item => String(item.id) === String(p.id) && item.weight === sel.weight && !item.itemType);
+            if (existingIndex > -1) {
+                cart[existingIndex].quantity += sel.quantity;
+            } else {
+                cart.push({
+                    id: p.id,
+                    name: p.name,
+                    price: price,
+                    weight: sel.weight,
+                    quantity: sel.quantity,
+                    imageUrl: p.imageUrl
+                });
+            }
+
+            localStorage.setItem('desimart_cart', JSON.stringify(cart));
+            window.dispatchEvent(new Event('cartUpdated'));
+            showToast(`Added ${sel.quantity} × ${p.name} (${sel.weight}) to cart!`);
+        }
+
+        function initWishlist() {
+            try {
+                const stored = localStorage.getItem('desimart_wishlist');
+                if (stored) wishlistedIds = new Set(JSON.parse(stored));
+            } catch (e) { wishlistedIds = new Set(); }
+        }
+
+        function toggleWishlist(productId, event) {
+            if (event) event.stopPropagation();
+            const idStr = String(productId);
+            if (wishlistedIds.has(idStr)) {
+                wishlistedIds.delete(idStr);
+                showToast("Removed from wishlist");
+            } else {
+                wishlistedIds.add(idStr);
+                showToast("Added to wishlist");
+            }
+            try {
+                localStorage.setItem('desimart_wishlist', JSON.stringify(Array.from(wishlistedIds)));
+            } catch (e) {}
+            filterAndRenderProducts();
+        }
+
+        function openDetailsModal(id) {
+            const p = rawProducts.find(prod => String(prod.id) === String(id));
+            if (!p) return;
+
+            if (!productSelections[p.id]) productSelections[p.id] = { weight: '500g', quantity: 1 };
+            const sel = productSelections[p.id];
+            const currentPrice = getProductPriceForWeight(p, sel.weight);
+
+            const modalBody = document.getElementById('modalProductBody');
+            modalBody.innerHTML = `
+                <div class="row g-0 h-100">
+                    <div class="col-md-6 bg-surface-alt d-flex align-items-center justify-content-center">
+                        ${getProductImageHtml(p.imageUrl, p.name, 'w-100 h-100 object-fit-cover')}
+                    </div>
+                    <div class="col-md-6 p-4 p-lg-5 d-flex flex-column">
+                        <span class="eyebrow-text mb-2 text-muted">Premium Quality</span>
+                        <h3 class="font-serif fs-2 text-dark mb-3">${escapeHtml(p.name)}</h3>
+                        <p class="text-muted mb-4 fs-6" style="line-height: 1.6;">${escapeHtml(p.description || '')}</p>
+
+                        <div class="mb-4 pb-4 border-bottom">
+                            <span class="fs-1 font-serif fw-bold ${currentPrice > 0 ? 'text-primary-dark' : 'text-muted'}">${currentPrice > 0 ? `₹${currentPrice}` : 'N/A'}</span>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label small fw-bold text-uppercase tracking-wide text-muted mb-3">Select Size</label>
+                            <div class="d-flex gap-2">
+                                <button class="btn btn-outline-dark rounded-pill px-4 ${sel.weight === '250g' ? 'active bg-dark text-white' : ''}" onclick="selectWeightModal('${p.id}', '250g')">250g</button>
+                                <button class="btn btn-outline-dark rounded-pill px-4 ${sel.weight === '500g' ? 'active bg-dark text-white' : ''}" onclick="selectWeightModal('${p.id}', '500g')">500g</button>
+                                <button class="btn btn-outline-dark rounded-pill px-4 ${sel.weight === '1000g' ? 'active bg-dark text-white' : ''}" onclick="selectWeightModal('${p.id}', '1000g')">1kg</button>
+                            </div>
+                        </div>
+
+                        <button class="btn-premium w-100 py-3 mt-auto fs-5" ${currentPrice <= 0 ? 'disabled' : ''} onclick="addToCart('${p.id}'); bootstrap.Modal.getInstance(document.getElementById('productDetailsModal')).hide();">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            `;
+            bootstrap.Modal.getOrCreateInstance(document.getElementById('productDetailsModal')).show();
+        }
+
+        function selectWeightModal(productId, weight) {
+            selectWeight(productId, weight);
+            openDetailsModal(productId);
+        }
+
+        function setFilter(filter, el) {
+            currentFilter = filter;
+            document.querySelectorAll('.dm-chip').forEach(c => c.classList.remove('active'));
+            if (el) el.classList.add('active');
+            filterAndRenderProducts();
+        }
+
+        function scrollToSection(id) {
+            const el = document.getElementById(id);
+            if (el) el.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function goToCategory(filterValue) {
+            const chip = document.querySelector(`.dm-chip[data-filter="${filterValue}"]`);
+            setFilter(filterValue, chip);
+            scrollToSection('products');
+        }
+
+        function showToast(message) {
+            const container = document.getElementById('toastContainer');
+            if (!container) return;
+            const toastEl = document.createElement('div');
+            toastEl.className = 'toast align-items-center bg-primary-dark text-white border-0 show shadow-lg mb-2 view-animate';
+            toastEl.innerHTML = `
+                <div class="d-flex p-2">
+                    <div class="toast-body fs-6"><i class="bi bi-check-circle-fill text-accent me-2"></i> ${escapeHtml(message)}</div>
+                    <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+                </div>
+            `;
+            container.appendChild(toastEl);
+            setTimeout(() => toastEl.remove(), 4000);
+        }
+
+        // ============================================================
+        // PACK BUILDER
+        // ============================================================
+        function getPackFlavours() {
+            const sattuProducts = rawProducts.filter(p => (p.name || '').toLowerCase().includes('sattu'));
+            return sattuProducts.length > 0 ? sattuProducts : rawProducts;
+        }
+
+        function initPackBuilder() {
+            const flavours = getPackFlavours();
+            selectedSingleFlavour = flavours.length > 0 ? flavours[0] : null;
+
+            mixedQuantities = {};
+            flavours.forEach(f => {
+                mixedQuantities[String(f.id)] = 0;
+            });
+
+            renderSingleFlavourView(flavours);
+            renderMixedFlavourView(flavours);
+            updatePackBuilderUI();
+        }
+
+        function setBuilderSize(size) {
+            if (![16, 32].includes(Number(size))) return;
+            builderSize = Number(size);
+
+            document.getElementById('builderSize16')?.classList.toggle('active', builderSize === 16);
+            document.getElementById('builderSize32')?.classList.toggle('active', builderSize === 32);
+
+            renderMixedFlavourView(getPackFlavours());
+            updatePackBuilderUI();
+        }
+
+        function setBuilderMode(mode) {
+            if (!['SINGLE_FLAVOUR', 'MIXED_FLAVOUR'].includes(mode)) return;
+            builderMode = mode;
+
+            document.getElementById('builderModeSingle')?.classList.toggle('active', mode === 'SINGLE_FLAVOUR');
+            document.getElementById('builderModeMixed')?.classList.toggle('active', mode === 'MIXED_FLAVOUR');
+
+            const singleView = document.getElementById('singleFlavourView');
+            const mixedView = document.getElementById('mixedFlavourView');
+            
+            if(mode === 'SINGLE_FLAVOUR') {
+                mixedView.style.display = 'none';
+                singleView.style.display = 'block';
+                singleView.classList.remove('view-animate');
+                void singleView.offsetWidth; // reflow
+                singleView.classList.add('view-animate');
+            } else {
+                singleView.style.display = 'none';
+                mixedView.style.display = 'block';
+                mixedView.classList.remove('view-animate');
+                void mixedView.offsetWidth;
+                mixedView.classList.add('view-animate');
+            }
+
+            updatePackBuilderUI();
+        }
+
+        function renderSingleFlavourView(flavours) {
+            const container = document.getElementById('singleFlavourList');
+            if (!container) return;
+
+            if (!flavours.length) {
+                container.innerHTML = '<div class="col-12 text-muted small">Flavours are currently unavailable.</div>';
+                return;
+            }
+
+            container.innerHTML = flavours.map(f => {
+                const id = String(f.id);
+                const isSelected = selectedSingleFlavour && String(selectedSingleFlavour.id) === id;
+                return `
+                    <div class="col">
+                        <div class="pb-flavour-item cursor-pointer ${isSelected ? 'selected' : ''}" onclick="selectSingleFlavourItem('${escapeHtml(id)}')">
+                            <div class="d-flex align-items-center gap-3">
+                                ${getProductImageHtml(f.imageUrl, f.name, 'rounded-circle shadow-sm pack-img')}
+                                <span class="fw-bold text-dark text-truncate" style="max-width: 150px;">${escapeHtml(f.name)}</span>
+                            </div>
+                            <div class="rounded-circle border d-flex align-items-center justify-content-center transition" style="width:24px; height:24px; border-color: ${isSelected ? 'var(--brand-primary)' : 'var(--brand-border)'} !important; background: ${isSelected ? 'var(--brand-primary)' : 'transparent'}; color: white;">
+                                ${isSelected ? '<i class="bi bi-check"></i>' : ''}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            
+            container.querySelectorAll('.pack-img').forEach(el => {
+                el.style.width = '48px'; el.style.height = '48px'; el.style.objectFit = 'cover';
+            });
+        }
+
+        function selectSingleFlavourItem(id) {
+            selectedSingleFlavour = getPackFlavours().find(p => String(p.id) === String(id)) || null;
+            renderSingleFlavourView(getPackFlavours());
+            updatePackBuilderUI();
+        }
+
+        function getMixedTotal() {
+            return Object.values(mixedQuantities).reduce((total, value) => total + Math.max(0, Number(value) || 0), 0);
+        }
+
+        function renderMixedFlavourView(flavours) {
+            const container = document.getElementById('mixedFlavourList');
+            if (!container) return;
+
+            if (!flavours.length) {
+                container.innerHTML = '<div class="text-muted small">Flavours are currently unavailable.</div>';
+                return;
+            }
+
+            const totalMixed = getMixedTotal();
+            container.innerHTML = flavours.map(f => {
+                const id = String(f.id);
+                const count = Math.max(0, Number(mixedQuantities[id]) || 0);
+                const disablePlus = totalMixed >= builderSize;
+                const disableMinus = count <= 0;
+
+                return `
+                    <div class="pb-flavour-item border mb-2">
+                        <div class="d-flex align-items-center gap-3">
+                             ${getProductImageHtml(f.imageUrl, f.name, 'rounded-circle shadow-sm pack-img')}
+                            <span class="fw-bold text-dark text-truncate" style="max-width:180px;">${escapeHtml(f.name)}</span>
+                        </div>
+                        <div class="qty-stepper border">
+                            <button type="button" onclick="adjustMixedQty('${escapeHtml(id)}', -1)" ${disableMinus ? 'disabled' : ''}>-</button>
+                            <span class="fw-bold px-2">${count}</span>
+                            <button type="button" onclick="adjustMixedQty('${escapeHtml(id)}', 1)" ${disablePlus ? 'disabled' : ''}>+</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            
+            container.querySelectorAll('.pack-img').forEach(el => {
+                el.style.width = '40px'; el.style.height = '40px'; el.style.objectFit = 'cover';
+            });
+        }
+
+        function adjustMixedQty(productId, delta) {
+            const id = String(productId);
+            const currentTotal = getMixedTotal();
+            const currentVal = Math.max(0, Number(mixedQuantities[id]) || 0);
+
+            if (delta > 0 && currentTotal >= builderSize) {
+                showToast(`Total sachets cannot exceed ${builderSize}.`);
+                return;
+            }
+
+            const newVal = Math.max(0, currentVal + Number(delta || 0));
+            mixedQuantities[id] = Math.min(builderSize, newVal);
+
+            renderMixedFlavourView(getPackFlavours());
+            updatePackBuilderUI();
+        }
+
+        function updatePackBuilderUI() {
+            const price = getPackPrice(builderSize);
+            const priceDisplay = document.getElementById('builderPriceDisplay');
+            if (priceDisplay) {
+                priceDisplay.innerText = price > 0 ? `₹${price}` : 'N/A';
+            }
+
+            const p16 = (() => {
+                let oldMode = builderMode;
+                builderMode = 'SINGLE_FLAVOUR';
+                let t = getPackPrice(16);
+                builderMode = oldMode;
+                return t > 0 ? `₹${t}` : 'N/A';
+            })();
+
+            const p32 = (() => {
+                let oldMode = builderMode;
+                builderMode = 'SINGLE_FLAVOUR';
+                let t = getPackPrice(32);
+                builderMode = oldMode;
+                return t > 0 ? `₹${t}` : 'N/A';
+            })();
+
+            const size16Meta = document.getElementById('builderSize16Meta');
+            const size32Meta = document.getElementById('builderSize32Meta');
+            if (size16Meta) size16Meta.innerText = `480g · ${p16}`;
+            if (size32Meta) size32Meta.innerText = `960g · ${p32}`;
+
+            const btn = document.getElementById('builderAddToCartBtn');
+            if (!btn) return;
+
+            const hasPrice = price > 0;
+            if (builderMode === 'SINGLE_FLAVOUR') {
+                btn.disabled = !selectedSingleFlavour || !hasPrice;
+            } else {
+                const totalMixed = getMixedTotal();
+                const badge = document.getElementById('sachetCounterBadge');
+                const bar = document.getElementById('sachetProgressBar');
+
+                if (badge) badge.innerText = `Selected: ${totalMixed} / ${builderSize}`;
+                if (bar) bar.style.width = `${Math.min(100, (totalMixed / builderSize) * 100)}%`;
+
+                btn.disabled = totalMixed !== builderSize || !hasPrice;
+            }
+        }
+
+        function addCustomPackToCart() {
+            if (![16, 32].includes(builderSize)) {
+                showToast('Invalid pack size.');
+                return;
+            }
+
+            const price = getPackPrice(builderSize);
+            if (!Number.isFinite(price) || price <= 0) {
+                showToast('Pack pricing is currently unavailable. Please try again later.');
+                return;
+            }
+
+            const flavours = getPackFlavours();
+            let bundleItems = [];
+
+            if (builderMode === 'SINGLE_FLAVOUR') {
+                if (!selectedSingleFlavour) {
+                    showToast('Please select a flavour.');
+                    return;
+                }
+                const pid = Number(selectedSingleFlavour.id);
+                if (!Number.isInteger(pid) || pid <= 0) {
+                    showToast('Selected flavour is unavailable.');
+                    return;
+                }
+                bundleItems.push({
+                    productId: pid,
+                    flavour: selectedSingleFlavour.name,
+                    quantity: builderSize,
+                    weight: '30g'
+                });
+            } else {
+                const totalMixed = getMixedTotal();
+                if (totalMixed !== builderSize) {
+                    showToast(`Please select exactly ${builderSize} sachets.`);
+                    return;
+                }
+
+                let hasError = false;
+                flavours.forEach(product => {
+                    const qty = Math.max(0, Number(mixedQuantities[String(product.id)]) || 0);
+                    if (qty > 0) {
+                        const pid = Number(product.id);
+                        if (!Number.isInteger(pid) || pid <= 0) {
+                            hasError = true;
+                        }
+                        bundleItems.push({
+                            productId: pid,
+                            flavour: product.name,
+                            quantity: qty,
+                            weight: '30g'
+                        });
+                    }
+                });
+
+                if (hasError) {
+                    showToast('One or more selected flavours are unavailable.');
+                    return;
+                }
+
+                const calculatedTotal = bundleItems.reduce((sum, item) => sum + item.quantity, 0);
+                if (calculatedTotal !== builderSize || bundleItems.length === 0) {
+                    showToast(`Please select exactly ${builderSize} sachets.`);
+                    return;
+                }
+            }
+
+            const packName = builderMode === 'SINGLE_FLAVOUR'
+                ? `Sattu Pack (${builderSize} Sachets - ${selectedSingleFlavour.name})`
+                : `Sattu Pack (${builderSize} Sachets - Mixed Flavours)`;
+
+            const bundlePayload = {
+                id: `pack-${builderMode.toLowerCase()}-${builderSize}-${Date.now()}`,
+                itemType: 'SAMPLE_PACK',
+                type: 'sample-pack',
+                bundleType: builderMode,
+                name: packName,
+                bundleSize: builderSize,
+                packSize: builderSize,
+                totalWeight: builderSize === 16 ? '480g' : '960g',
+                price: price,
+                weight: builderSize === 16 ? '480g' : '960g',
+                quantity: 1,
+                items: bundleItems
+            };
+
+            let cart = [];
+            try {
+                const storedCart = localStorage.getItem('desimart_cart');
+                if (storedCart) {
+                    const parsed = JSON.parse(storedCart);
+                    cart = Array.isArray(parsed) ? parsed : [];
+                }
+            } catch (e) { cart = []; }
+
+            cart.push(bundlePayload);
+            localStorage.setItem('desimart_cart', JSON.stringify(cart));
+            window.dispatchEvent(new Event('cartUpdated'));
+            showToast(`Added ${packName} to cart!`);
+        }
+
+        // ============================================================
+        // ADVERTISEMENTS & ANIMATIONS
+        // ============================================================
+        async function fetchAdvertisements() {
+            const section = document.getElementById('advertisementSection');
+            if (!section) return;
+
+            try {
+                const response = await fetch('/api/advertisements');
+                if (response.ok) {
+                    const ads = await response.json();
+                    if (Array.isArray(ads) && ads.length > 0) {
+                        renderAdvertisementGrid(ads);
+                        return;
+                    }
+                }
+            } catch (e) {
+                console.warn("Ads fetch error:", e);
+            }
+            renderAdvertisementGrid([]); 
+        }
+
+        function renderAdvertisementGrid(ads) {
+            const section = document.getElementById('advertisementSection');
+            if (!section) return;
+
+            const visibleAds = (Array.isArray(ads) ? ads : [])
+                .filter(ad => ad?.active !== false)
+                .sort((a, b) => (Number(a?.displayOrder ?? 0)) - (Number(b?.displayOrder ?? 0)));
+
+            const defaultSmallAds = [
+                {
+                    subtitle: "Best Seller",
+                    title: "Chana Sattu",
+                    buttonText: "Shop Now",
+                    buttonUrl: "#products",
+                    imageUrl: "https://images.unsplash.com/photo-1767875816994-88dd9d05ce2f?crop=entropy&cs=srgb&fm=jpg&q=85&w=900"
+                },
+                {
+                    subtitle: "New Arrival",
+                    title: "Moringa Sattu",
+                    buttonText: "Explore",
+                    buttonUrl: "#products",
+                    imageUrl: "https://images.unsplash.com/photo-1601646874836-e0ce11d73507?crop=entropy&cs=srgb&fm=jpg&q=85&w=900" 
+                }
+            ];
+
+            let slotA_Ads = [];
+            let slotB_Ads = [];
+
+            if (visibleAds.length === 0) {
+                slotA_Ads = [defaultSmallAds[0]];
+                slotB_Ads = [defaultSmallAds[1]];
+            } else if (visibleAds.length === 1) {
+                slotA_Ads = [visibleAds[0]];
+                slotB_Ads = [defaultSmallAds[1]]; 
+            } else if (visibleAds.length === 2) {
+                slotA_Ads = [visibleAds[0]];
+                slotB_Ads = [visibleAds[1]];
+            } else {
+                visibleAds.forEach((ad, idx) => {
+                    if (idx % 2 === 0) slotA_Ads.push(ad);
+                    else slotB_Ads.push(ad);
+                });
+            }
+
+            section.style.display = 'block';
+            section.innerHTML = `
+                <div class="promo-grid">
+                    ${buildMainPosterHtml()}
+                    <div class="d-flex flex-column gap-4 h-100">
+                        <div class="ad-rotation-slot position-relative">
+                           ${slotA_Ads.map((ad, i) => buildSmallPosterSlide(ad, i===0)).join('')}
+                        </div>
+                        <div class="ad-rotation-slot position-relative">
+                           ${slotB_Ads.map((ad, i) => buildSmallPosterSlide(ad, i===0)).join('')}
+                        </div>
+                    </div>
+                </div>
+            `;
+            setTimeout(initAdvertisementRotation, 100);
+        }
+
+        function buildMainPosterHtml() {
+            const safeImageUrl = sanitizeUrl(MAIN_AD.imageUrl);
+            const safeButtonUrl = sanitizeUrl(MAIN_AD.buttonUrl, '#products');
+            
+            return `
+                <a href="${escapeHtml(safeButtonUrl)}" class="promo-card promo-card-main poster-fallback">
+                    ${safeImageUrl ? `<img src="${escapeHtml(safeImageUrl)}" class="promo-bg ken-burns-anim" alt="${escapeHtml(MAIN_AD.title)}" loading="lazy" onerror="this.onerror=null; this.style.display='none'; this.nextElementSibling.style.display='none';">` : ''}
+                    <div class="promo-overlay"></div>
+                    <div class="promo-content">
+                        ${MAIN_AD.subtitle ? `<span class="eyebrow-text">${escapeHtml(MAIN_AD.subtitle)}</span>` : ''}
+                        <h2 class="font-serif fs-1">${escapeHtml(MAIN_AD.title)}</h2>
+                        ${MAIN_AD.description ? `<p class="mb-4 text-white-50 fs-5">${escapeHtml(MAIN_AD.description)}</p>` : ''}
+                        ${MAIN_AD.buttonText ? `
+                            <span class="btn-premium bg-surface text-primary-dark border-0 mt-2 d-inline-flex" style="width:fit-content;">
+                                ${escapeHtml(MAIN_AD.buttonText)}
+                            </span>
+                        ` : ''}
+                    </div>
+                </a>
+            `;
+        }
+
+        function buildSmallPosterSlide(ad, isActive) {
+            const safeImageUrl = sanitizeUrl(ad?.imageUrl);
+            const safeButtonUrl = sanitizeUrl(ad?.buttonUrl, '#products');
+            
+            return `
+                <a href="${escapeHtml(safeButtonUrl)}" class="promo-card poster-fallback w-100 h-100 ad-slide ${isActive ? 'active-slide' : ''}">
+                    ${safeImageUrl ? `<img src="${escapeHtml(safeImageUrl)}" class="promo-bg" alt="${escapeHtml(ad?.title || 'Promotion')}" loading="lazy" onerror="this.onerror=null; this.style.display='none'; this.nextElementSibling.style.display='none';">` : ''}
+                    <div class="promo-overlay"></div>
+                    <div class="promo-content">
+                        ${ad?.subtitle ? `<span class="eyebrow-text">${escapeHtml(ad.subtitle)}</span>` : ''}
+                        <h2 class="font-serif fs-3">${escapeHtml(ad?.title || '')}</h2>
+                        ${ad?.description ? `<p class="mb-3 text-white-50 small">${escapeHtml(ad.description)}</p>` : ''}
+                        ${ad?.buttonText ? `
+                            <span class="btn-premium bg-surface text-primary-dark border-0 mt-auto d-inline-flex px-3 py-2 fs-6" style="width:fit-content;">
+                                ${escapeHtml(ad.buttonText)}
+                            </span>
+                        ` : ''}
+                    </div>
+                </a>
+            `;
+        }
+
+        function initAdvertisementRotation() {
+            if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                return; 
+            }
+            if(adRotationInterval) clearInterval(adRotationInterval);
+            
+            const slots = document.querySelectorAll('.ad-rotation-slot');
+            slots.forEach(slot => {
+                const slides = slot.querySelectorAll('.ad-slide');
+                if(slides.length > 1) {
+                    let current = 0;
+                    setInterval(() => {
+                        slides[current].classList.remove('active-slide');
+                        current = (current + 1) % slides.length;
+                        slides[current].classList.add('active-slide');
+                    }, 6000);
+                }
+            });
+        }
+
+        // ============================================================
+        // REVIEWS
+        // ============================================================
+        async function fetchReviews() {
+            const track = document.getElementById('reviewsTrack');
+            if (!track) return;
+
+            try {
+                const response = await fetch('/api/reviews');
+                if (response.ok) {
+                    const data = await response.json();
+                    if (Array.isArray(data) && data.length > 0) {
+                        reviewsData = data;
+                        renderReviews(reviewsData);
+                        return;
+                    }
+                }
+            } catch (e) {
+                console.warn("Reviews fetch error:", e);
+            }
+            track.innerHTML = `<div class="text-center py-4 w-100 text-muted">Reviews will appear here soon.</div>`;
+        }
+
+        function renderReviews(reviews) {
+            const track = document.getElementById('reviewsTrack');
+            if (!track) return;
+
+            let listToRender = [...reviews, ...reviews];
+            if (reviews.length < 4) listToRender = [...listToRender, ...reviews, ...reviews];
+
+            let html = '';
+            listToRender.forEach(rev => {
+                const stars = '★'.repeat(Math.min(5, Math.max(1, rev.rating || 5)));
+                html += `
+                    <div class="review-polaroid">
+                        <div class="stars fs-5 mb-3">${stars}</div>
+                        <p class="fs-5 font-serif text-dark mb-4" style="line-height: 1.5;">"${escapeHtml(rev.comment)}"</p>
+                        <div class="d-flex justify-content-between align-items-end mt-auto">
+                            <div>
+                                <h4 class="h6 fw-bold mb-1 text-primary-dark text-uppercase tracking-wide">${escapeHtml(rev.customerName || "Customer")}</h4>
+                                ${rev.productName ? `<small class="text-muted font-serif">${escapeHtml(rev.productName)}</small>` : ''}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            track.innerHTML = html;
+        }
+
+    </script>
+
+    <!-- COMPONENT DYNAMIC LOADER SCRIPT -->
+    <script>
+        (function loadDesiMartComponents() {
+            const loadedComponents = new Set();
+
+            async function loadComponent(containerId, componentPath) {
+                const container = document.getElementById(containerId);
+                if (!container || loadedComponents.has(containerId)) return;
+
+                try {
+                    const response = await fetch(componentPath, { headers: { 'Accept': 'text/html' } });
+                    if (!response.ok) throw new Error(`HTTP ${response.status} while loading ${componentPath}`);
+
+                    const htmlText = await response.text();
+                    const parser = new DOMParser();
+                    const doc = parser.parseFromString(htmlText, 'text/html');
+
+                    doc.querySelectorAll('style').forEach(style => {
+                        const clone = style.cloneNode(true);
+                        clone.dataset.desimartComponent = componentPath;
+                        document.head.appendChild(clone);
+                    });
+
+                    container.replaceChildren(...Array.from(doc.body.childNodes).map(node => node.cloneNode(true)));
+                    loadedComponents.add(containerId);
+
+                    for (const script of Array.from(doc.querySelectorAll('script'))) {
+                        const newScript = document.createElement('script');
+                        if (script.src) {
+                            newScript.src = script.src;
+                            newScript.async = false;
+                        } else {
+                            newScript.textContent = script.textContent;
+                        }
+                        document.body.appendChild(newScript);
+                    }
+                } catch (error) {
+                    console.error(`Component load error (${componentPath}):`, error);
+                }
+            }
+
+            loadComponent('navbar-container', 'components/navbar.html');
+            loadComponent('footer-container', 'components/footer.html');
+        })();
+    </script>
+</body>
+</html>

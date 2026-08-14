@@ -1,0 +1,3061 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Order Details - DesiMart</title>
+
+    <!-- Bootstrap 5.3.3 CSS & Icons -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+        rel="stylesheet"
+    >
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+
+        :root {
+            --brand-bg: #FAF8F5;          
+            --brand-surface: #FFFFFF;     
+            --brand-surface-alt: #F2EBE1; 
+            --brand-primary: #1A3626;     
+            --brand-primary-hover: #12261A;
+            --brand-accent: #D4AF37;      
+            --brand-text-main: #1A1A1A;   
+            --brand-text-muted: #59655D;  
+            --brand-border: rgba(26, 54, 38, 0.08);
+            --font-serif: "Fraunces", Georgia, serif;
+            --font-sans: "Manrope", system-ui, sans-serif;
+            --radius-md: 16px;
+            --radius-lg: 24px;
+            --radius-pill: 999px;
+            --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.04);
+            --shadow-float: 0 12px 32px rgba(26, 54, 38, 0.08);
+            --trans-smooth: all 0.3s ease;
+        }
+
+        body {
+            background-color: var(--brand-bg);
+            color: var(--brand-text-main);
+            font-family: var(--font-sans);
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, h4, h5, .font-serif {
+            font-family: var(--font-serif);
+            color: var(--brand-primary);
+        }
+
+        .text-primary-dark { color: var(--brand-primary) !important; }
+        .text-accent { color: var(--brand-accent) !important; }
+
+        .page-wrapper {
+            max-width: 1050px;
+            margin: 40px auto;
+            flex: 1 0 auto;
+            width: 100%;
+            padding: 0 20px;
+        }
+
+        .card-box {
+            background: var(--brand-surface);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            box-shadow: var(--shadow-card);
+            border: 1px solid var(--brand-border);
+            margin-bottom: 1.5rem;
+            transition: var(--trans-smooth);
+        }
+
+        .card-box:hover {
+            box-shadow: var(--shadow-float);
+        }
+
+        .order-title {
+            font-weight: 700;
+            font-family: var(--font-serif);
+            color: var(--brand-primary);
+        }
+
+        .order-date {
+            color: var(--brand-text-muted);
+            font-size: 0.88rem;
+        }
+
+        .total-row {
+            font-size: 1.25rem;
+            font-weight: 700;
+            font-family: var(--font-serif);
+            color: var(--brand-primary);
+        }
+
+        .status-badge {
+            padding: 0.4rem 1.1rem;
+            border-radius: var(--radius-pill);
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+
+        .status-badge::before {
+            content: "";
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .status-pending {
+            background: #FDF6E2;
+            color: #8A6D0B;
+        }
+        .status-pending::before { background: #E5AC00; }
+
+        .status-confirmed {
+            background: #EAF3F9;
+            color: #1E6496;
+        }
+        .status-confirmed::before { background: #2980B9; }
+
+        .status-shipped {
+            background: #E8F4FD;
+            color: #1D6FA5;
+        }
+        .status-shipped::before { background: #3498DB; }
+
+        .status-delivered {
+            background: rgba(26, 54, 38, 0.1);
+            color: var(--brand-primary);
+        }
+        .status-delivered::before { background: var(--brand-primary); }
+
+        .status-cancelled {
+            background: #FDE8E8;
+            color: #C81E1E;
+        }
+        .status-cancelled::before { background: #E74C3C; }
+
+        /* =========================================
+           TRACKING
+        ========================================= */
+
+        .tracking {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            margin: 45px 20px 25px;
+        }
+
+        .tracking::before {
+            content: "";
+            position: absolute;
+            top: 20px;
+            left: 5%;
+            right: 5%;
+            height: 4px;
+            background: var(--brand-surface-alt);
+            z-index: 0;
+            border-radius: 2px;
+        }
+
+        .tracking-progress {
+            position: absolute;
+            top: 20px;
+            left: 5%;
+            height: 4px;
+            background: var(--brand-primary);
+            z-index: 1;
+            transition: width 0.5s ease;
+            border-radius: 2px;
+        }
+
+        .tracking-step {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            width: 25%;
+        }
+
+        .tracking-circle {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: var(--brand-surface-alt);
+            color: var(--brand-text-muted);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 10px;
+            font-weight: 700;
+            border: 2px solid var(--brand-border);
+            transition: var(--trans-smooth);
+        }
+
+        .tracking-step.completed .tracking-circle {
+            background: var(--brand-primary);
+            color: white;
+            border-color: var(--brand-primary);
+        }
+
+        .tracking-step.active .tracking-circle {
+            background: var(--brand-primary);
+            color: white;
+            border-color: var(--brand-primary);
+            box-shadow: 0 0 0 6px rgba(26, 54, 38, 0.12);
+        }
+
+        .tracking-label {
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: var(--brand-primary);
+        }
+
+        .tracking-step:not(.completed):not(.active) .tracking-label {
+            color: var(--brand-text-muted);
+        }
+
+        .item-row {
+            border-bottom: 1px solid var(--brand-border);
+            padding: 1.2rem 0;
+        }
+
+        .item-row:last-child {
+            border-bottom: none;
+        }
+
+        .error-box {
+            max-width: 650px;
+            margin: 100px auto;
+            text-align: center;
+        }
+
+        .eyebrow-text {
+            font-weight: 700;
+            font-size: 0.75rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--brand-accent);
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .badge-pack-tag {
+            background: var(--brand-surface-alt);
+            color: var(--brand-primary);
+            font-weight: 700;
+            font-size: 0.7rem;
+            padding: 0.15rem 0.5rem;
+            border-radius: var(--radius-pill);
+            border: 1px solid var(--brand-border);
+            display: inline-block;
+        }
+
+        .btn-premium-outline {
+            background: transparent;
+            color: var(--brand-primary);
+            padding: 0.6rem 1.4rem;
+            border-radius: var(--radius-pill);
+            font-weight: 600;
+            border: 1px solid var(--brand-primary);
+            transition: var(--trans-smooth);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .btn-premium-outline:hover {
+            background: var(--brand-primary);
+            color: #fff;
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 700px) {
+
+            .tracking {
+                margin-left: 0;
+                margin-right: 0;
+            }
+
+            .tracking-label {
+                font-size: 0.72rem;
+            }
+
+            .tracking-circle {
+                width: 36px;
+                height: 36px;
+            }
+
+            .tracking::before,
+            .tracking-progress {
+                top: 17px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     SHARED NAVBAR CONTAINER
+===================================================== -->
+<div id="navbar-container"></div>
+
+
+<div class="container page-wrapper">
+
+    <!-- =========================================
+         TOP BAR
+    ========================================== -->
+
+    <div
+        class="d-flex justify-content-between
+               align-items-center mb-5 flex-wrap gap-3 border-bottom pb-4"
+        style="border-color: var(--brand-border) !important;"
+    >
+
+        <div>
+
+            <span class="eyebrow-text">Order Management</span>
+
+            <h2 class="order-title mb-1 fw-bold" style="font-size: clamp(1.8rem, 3vw, 2.4rem);">
+                Order Details
+            </h2>
+
+            <div
+                id="orderSubtitle"
+                class="order-date"
+            >
+                Loading...
+            </div>
+
+        </div>
+
+
+        <a
+            href="my-orders.html"
+            class="btn-premium-outline"
+        >
+
+            <i class="bi bi-arrow-left me-2"></i>
+
+            Back to My Orders
+
+        </a>
+
+    </div>
+
+
+    <!-- =========================================
+         LOADING
+    ========================================== -->
+
+    <div
+        id="loadingBox"
+        class="card-box text-center py-5"
+    >
+
+        <div
+            class="spinner-border text-success"
+            role="status"
+            style="color: var(--brand-primary) !important; width: 3rem; height: 3rem;"
+        ></div>
+
+        <p class="mt-3 text-muted fw-semibold mb-0">
+            Loading order...
+        </p>
+
+    </div>
+
+
+    <!-- =========================================
+         MAIN CONTENT
+    ========================================== -->
+
+    <div
+        id="orderContent"
+        style="display:none;"
+    >
+
+
+        <!-- =====================================
+             ORDER HEADER
+        ====================================== -->
+
+        <div class="card-box">
+
+            <div
+                class="d-flex justify-content-between
+                       align-items-center flex-wrap gap-3"
+            >
+
+                <div>
+
+                    <div class="text-muted small text-uppercase tracking-wide fw-bold" style="font-size: 0.75rem;">
+                        ORDER ID
+                    </div>
+
+                    <h4
+                        id="orderId"
+                        class="mb-0 font-serif fw-bold text-primary-dark fs-3"
+                    >
+                        -
+                    </h4>
+
+                </div>
+
+
+                <div>
+
+                    <span
+                        id="statusBadge"
+                        class="status-badge"
+                    >
+                        -
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =====================================
+             ORDER TRACKING
+        ====================================== -->
+
+        <div class="card-box">
+
+            <h4 class="font-serif fw-bold mb-1">
+                Order Tracking
+            </h4>
+
+            <p
+                id="trackingMessage"
+                class="text-muted small mb-4"
+            >
+                Current order status
+            </p>
+
+
+            <div class="tracking">
+
+                <div
+                    id="trackingProgress"
+                    class="tracking-progress"
+                ></div>
+
+
+                <!-- PLACED -->
+
+                <div
+                    id="stepPlaced"
+                    class="tracking-step"
+                >
+
+                    <div class="tracking-circle">
+
+                        <i class="bi bi-check"></i>
+
+                    </div>
+
+                    <div class="tracking-label">
+                        Order Placed
+                    </div>
+
+                </div>
+
+
+                <!-- CONFIRMED -->
+
+                <div
+                    id="stepConfirmed"
+                    class="tracking-step"
+                >
+
+                    <div class="tracking-circle">
+
+                        <i class="bi bi-check"></i>
+
+                    </div>
+
+                    <div class="tracking-label">
+                        Confirmed
+                    </div>
+
+                </div>
+
+
+                <!-- SHIPPED -->
+
+                <div
+                    id="stepShipped"
+                    class="tracking-step"
+                >
+
+                    <div class="tracking-circle">
+
+                        <i class="bi bi-truck"></i>
+
+                    </div>
+
+                    <div class="tracking-label">
+                        Shipped
+                    </div>
+
+                </div>
+
+
+                <!-- DELIVERED -->
+
+                <div
+                    id="stepDelivered"
+                    class="tracking-step"
+                >
+
+                    <div class="tracking-circle">
+
+                        <i class="bi bi-house-check"></i>
+
+                    </div>
+
+                    <div class="tracking-label">
+                        Delivered
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =====================================
+             PRODUCTS
+        ====================================== -->
+
+        <div class="card-box">
+
+            <h4 class="font-serif fw-bold mb-4">
+                Order Items
+            </h4>
+
+            <div id="itemsContainer"></div>
+
+        </div>
+
+
+        <!-- =====================================
+             ORDER SUMMARY
+        ====================================== -->
+
+        <div class="card-box">
+
+            <h4 class="font-serif fw-bold mb-4">
+                Order Summary
+            </h4>
+
+
+            <div class="d-flex justify-content-between mb-3 text-muted">
+
+                <span>
+                    Subtotal
+                </span>
+
+                <strong id="subtotal" class="text-dark">
+                    ₹0.00
+                </strong>
+
+            </div>
+
+
+            <div class="d-flex justify-content-between mb-4 pb-3 border-bottom text-muted" style="border-color: var(--brand-border) !important;">
+
+                <span>
+                    Delivery Fee
+                </span>
+
+                <strong id="deliveryFee" class="text-dark">
+                    ₹0.00
+                </strong>
+
+            </div>
+
+
+            <div class="d-flex justify-content-between total-row">
+
+                <span>
+                    Grand Total
+                </span>
+
+                <span id="totalAmount" class="font-serif fs-3 text-primary-dark">
+                    ₹0.00
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- =====================================
+             CUSTOMER INFORMATION
+        ====================================== -->
+
+        <div class="card-box">
+
+            <h4 class="font-serif fw-bold mb-4">
+                Delivery Information
+            </h4>
+
+
+            <div class="row g-3">
+
+                <div class="col-md-6">
+
+                    <div class="text-muted small text-uppercase tracking-wide fw-bold" style="font-size: 0.75rem;">
+                        Customer Name
+                    </div>
+
+                    <div
+                        id="customerName"
+                        class="fw-bold text-dark mt-1"
+                    >
+                        -
+                    </div>
+
+                </div>
+
+
+                <div class="col-md-6">
+
+                    <div class="text-muted small text-uppercase tracking-wide fw-bold" style="font-size: 0.75rem;">
+                        Email Address
+                    </div>
+
+                    <div
+                        id="customerEmail"
+                        class="fw-bold text-dark mt-1"
+                    >
+                        -
+                    </div>
+
+                </div>
+
+
+                <div class="col-12">
+
+                    <div class="text-muted small text-uppercase tracking-wide fw-bold" style="font-size: 0.75rem;">
+                        Delivery Address
+                    </div>
+
+                    <div
+                        id="customerAddress"
+                        class="fw-bold text-dark mt-1"
+                    >
+                        -
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+
+    <!-- =========================================
+         ERROR
+    ========================================== -->
+
+    <div
+        id="errorBox"
+        class="card-box error-box"
+        style="display:none;"
+    >
+
+        <i
+            class="bi bi-exclamation-circle text-danger"
+            style="font-size:55px;"
+        ></i>
+
+        <h3 class="font-serif mt-3 mb-2">
+            Unable to Load Order
+        </h3>
+
+        <p
+            id="errorMessage"
+            class="text-muted small mb-4"
+        >
+            Something went wrong.
+        </p>
+
+        <a
+            href="my-orders.html"
+            class="btn-premium-outline"
+        >
+            <i class="bi bi-arrow-left me-2"></i> Back to My Orders
+        </a>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     SHARED FOOTER CONTAINER
+===================================================== -->
+<div id="footer-container"></div>
+
+
+<script>
+
+/* =====================================================
+   GET ORDER ID
+===================================================== */
+
+function getOrderId() {
+
+    const params =
+        new URLSearchParams(
+            window.location.search
+        );
+
+    return params.get("id");
+}
+
+
+/* =====================================================
+   LOAD ORDER
+===================================================== */
+
+async function loadOrder() {
+
+    const orderId =
+        getOrderId();
+
+
+    if (!orderId) {
+
+        showError(
+            "No order ID was provided."
+        );
+
+        return;
+    }
+
+
+    try {
+
+        const response =
+            await fetch(
+                `/api/orders/${encodeURIComponent(orderId)}`,
+                {
+                    method: "GET",
+
+                    credentials: "include",
+
+                    headers: {
+                        "Accept": "application/json"
+                    }
+                }
+            );
+
+
+        /* =============================================
+           NOT LOGGED IN
+        ============================================= */
+
+        if (response.status === 401) {
+
+            window.location.href =
+                "login.html";
+
+            return;
+        }
+
+
+        /* =============================================
+           FORBIDDEN
+        ============================================= */
+
+        if (response.status === 403) {
+
+            showError(
+                "You are not allowed to view this order."
+            );
+
+            return;
+        }
+
+
+        /* =============================================
+           NOT FOUND
+        ============================================= */
+
+        if (response.status === 404) {
+
+            showError(
+                "This order could not be found."
+            );
+
+            return;
+        }
+
+
+        /* =============================================
+           OTHER ERROR
+        ============================================= */
+
+        if (!response.ok) {
+
+            const message =
+                await response.text();
+
+            showError(
+                message ||
+                "Unable to load the order."
+            );
+
+            return;
+        }
+
+
+        const order =
+            await response.json();
+
+
+        renderOrder(order);
+
+    }
+
+    catch (error) {
+
+        console.error(
+            "Order loading error:",
+            error
+        );
+
+        showError(
+            "Unable to connect to the server."
+        );
+    }
+}
+
+
+/* =====================================================
+   SHOW ERROR HELPER
+===================================================== */
+
+function showError(message) {
+    document.getElementById("loadingBox").style.display = "none";
+    document.getElementById("orderContent").style.display = "none";
+    const errorBox = document.getElementById("errorBox");
+    errorBox.style.display = "block";
+    document.getElementById("errorMessage").textContent = message;
+}
+
+
+/* =====================================================
+   RENDER ORDER
+===================================================== */
+
+function renderOrder(order) {
+
+    document.getElementById(
+        "loadingBox"
+    ).style.display = "none";
+
+
+    document.getElementById(
+        "orderContent"
+    ).style.display = "block";
+
+
+    /* =============================================
+       ORDER HEADER
+    ============================================= */
+
+    document.getElementById(
+        "orderId"
+    ).textContent =
+        `#${order.id}`;
+
+
+    document.getElementById(
+        "orderSubtitle"
+    ).textContent =
+        order.orderDate
+            ? formatDate(order.orderDate)
+            : "Order date unavailable";
+
+
+    /* =============================================
+       STATUS
+    ============================================= */
+
+    const status =
+        normalizeStatus(
+            order.status
+        );
+
+
+    renderStatus(
+        status
+    );
+
+
+    /* =============================================
+       ITEMS
+    ============================================= */
+
+    renderItems(
+        order.items || []
+    );
+
+
+    /* =============================================
+       TOTALS
+    ============================================= */
+
+    document.getElementById(
+        "subtotal"
+    ).textContent =
+        money(
+            order.subtotal
+        );
+
+
+    document.getElementById(
+        "deliveryFee"
+    ).textContent =
+        money(
+            order.deliveryFee
+        );
+
+
+    document.getElementById(
+        "totalAmount"
+    ).textContent =
+        money(
+            order.totalAmount
+        );
+
+
+    /* =============================================
+       CUSTOMER
+    ============================================= */
+
+    document.getElementById(
+        "customerName"
+    ).textContent =
+        order.name ||
+        order.customerName ||
+        "Customer";
+
+
+    document.getElementById(
+        "customerEmail"
+    ).textContent =
+        order.email ||
+        "-";
+
+
+    document.getElementById(
+        "customerAddress"
+    ).textContent =
+        order.address ||
+        order.deliveryAddress ||
+        "Address not available";
+}
+
+
+/* =====================================================
+   ORDER ITEMS
+===================================================== */
+
+function renderItems(items) {
+
+    const container =
+        document.getElementById(
+            "itemsContainer"
+        );
+
+
+    if (!items.length) {
+
+        container.innerHTML = `
+
+            <div class="text-muted small">
+                No item information available.
+            </div>
+
+        `;
+
+        return;
+    }
+
+
+    container.innerHTML =
+        items
+            .map(
+                item => {
+
+                    const isSamplePack = item.itemType === "SAMPLE_PACK" || item.type === "sample-pack";
+                    const productName =
+                        item.productName ||
+                        item.name ||
+                        "Product";
+
+
+                    const quantity =
+                        Number(
+                            item.quantity || 0
+                        );
+
+
+                    const price =
+                        Number(
+                            item.price || 0
+                        );
+
+
+                    const lineTotal =
+                        price * quantity;
+
+                    const imageUrl = item.imageUrl || "";
+
+                    let detailsHtml = '';
+                    if (isSamplePack) {
+                        const packSize = item.bundleSize || item.packSize || 16;
+                        const modeText = (item.bundleType === 'SINGLE_FLAVOUR' || (item.items && item.items.length === 1)) ? 'Single Flavour' : 'Mixed Flavours';
+                        detailsHtml = `
+                            <div class="mt-1">
+                                <span class="badge-pack-tag mb-1">${packSize} × 30g</span>
+                                <span class="text-muted small ms-1 fw-bold">· ${modeText}</span>
+                            </div>
+                        `;
+                        if (item.items && Array.isArray(item.items) && item.items.length > 0) {
+                            const itemsList = item.items.map(i => `${escapeHtml(i.flavour)} × ${i.quantity}`).join(', ');
+                            detailsHtml += `<div class="small text-muted mt-1" style="font-size: 0.75rem;"><i class="bi bi-box-seam me-1"></i>${itemsList}</div>`;
+                        }
+                    } else {
+                        const weightText = item.weight || '500g';
+                        detailsHtml = `<div class="mt-1"><span class="badge-pack-tag">${escapeHtml(weightText)}</span> × ${quantity}</div>`;
+                    }
+
+                    const fallbackSvg = `data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23F2EBE1'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='600' font-size='12' fill='%231A3626'%3ESATTU%3C/text%3E%3C/svg%3E`;
+                    const imgHtml = imageUrl ? `<img src="${escapeHtml(imageUrl)}" class="rounded-3 object-fit-cover bg-surface-alt border" style="width:56px; height:56px; border-color: var(--brand-border) !important;" onerror="this.onerror=null; this.src='${fallbackSvg}';">` : `<img src="${fallbackSvg}" class="rounded-3 object-fit-cover bg-surface-alt border" style="width:56px; height:56px; border-color: var(--brand-border) !important;">`;
+
+
+                    return `
+
+                        <div class="item-row">
+
+                            <div
+                                class="d-flex
+                                       justify-content-between
+                                       align-items-center
+                                       gap-3"
+                            >
+
+                                <div class="d-flex align-items-center gap-3">
+
+                                    ${imgHtml}
+
+                                    <div>
+
+                                        <div class="fw-bold text-primary-dark font-serif">
+
+                                            ${escapeHtml(
+                                                productName
+                                            )}
+
+                                        </div>
+
+                                        ${detailsHtml}
+
+                                    </div>
+
+                                </div>
+
+
+                                <div class="text-end">
+
+                                    <div class="fw-bold text-primary-dark fs-6">
+
+                                        ₹${lineTotal.toFixed(2)}
+
+                                    </div>
+
+                                    <div class="text-muted small" style="font-size: 0.75rem;">
+
+                                        ₹${price.toFixed(2)} each
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    `;
+                }
+            )
+            .join("");
+}
+
+
+/* =====================================================
+   TRACKING
+===================================================== */
+
+function renderStatus(status) {
+
+    const steps = [
+
+        document.getElementById(
+            "stepPlaced"
+        ),
+
+        document.getElementById(
+            "stepConfirmed"
+        ),
+
+        document.getElementById(
+            "stepShipped"
+        ),
+
+        document.getElementById(
+            "stepDelivered"
+        )
+
+    ];
+
+
+    steps.forEach(
+        step => {
+
+            step.classList.remove(
+                "completed",
+                "active"
+            );
+
+        }
+    );
+
+
+    let currentIndex = 0;
+
+
+    switch (status) {
+
+        case "PENDING":
+
+            currentIndex = 0;
+
+            break;
+
+
+        case "CONFIRMED":
+
+            currentIndex = 1;
+
+            break;
+
+
+        case "SHIPPED":
+
+            currentIndex = 2;
+
+            break;
+
+
+        case "DELIVERED":
+
+            currentIndex = 3;
+
+            break;
+
+
+        case "CANCELLED":
+
+            renderCancelled();
+
+            return;
+
+
+        default:
+
+            currentIndex = 0;
+    }
+
+
+    for (
+        let i = 0;
+        i < currentIndex;
+        i++
+    ) {
+
+        steps[i].classList.add(
+            "completed"
+        );
+
+    }
+
+
+    steps[currentIndex]
+        .classList.add(
+            "active"
+        );
+
+
+    const progress =
+        (currentIndex / 3) * 90;
+
+
+    document.getElementById(
+        "trackingProgress"
+    ).style.width =
+        `${progress}%`;
+
+
+    document.getElementById(
+        "statusBadge"
+    ).textContent =
+        formatStatus(status);
+
+
+    document.getElementById(
+        "statusBadge"
+    ).className =
+        `status-badge ${getStatusClass(status)}`;
+
+
+    document.getElementById(
+        "trackingMessage"
+    ).textContent =
+        getTrackingMessage(status);
+}
+
+
+/* =====================================================
+   CANCELLED
+===================================================== */
+
+function renderCancelled() {
+
+    const badge =
+        document.getElementById(
+            "statusBadge"
+        );
+
+
+    badge.textContent =
+        "Cancelled";
+
+
+    badge.className =
+        "status-badge status-cancelled";
+
+
+    document.getElementById(
+        "trackingMessage"
+    ).textContent =
+        "This order has been cancelled.";
+
+
+    document.getElementById(
+        "trackingProgress"
+    ).style.width =
+        "0%";
+
+
+    document.getElementById(
+        "stepPlaced"
+    ).classList.add(
+        "completed"
+    );
+}
+
+
+/* =====================================================
+   STATUS HELPERS
+===================================================== */
+
+function normalizeStatus(status) {
+
+    if (!status) {
+
+        return "PENDING";
+    }
+
+
+    return String(status)
+        .trim()
+        .toUpperCase();
+}
+
+
+function formatStatus(status) {
+
+    return status
+        .charAt(0)
+        +
+        status
+            .slice(1)
+            .toLowerCase();
+}
+
+
+function getStatusClass(status) {
+
+    switch (status) {
+
+        case "CONFIRMED":
+            return "status-confirmed";
+
+        case "SHIPPED":
+            return "status-shipped";
+
+        case "DELIVERED":
+            return "status-delivered";
+
+        case "CANCELLED":
+            return "status-cancelled";
+
+        default:
+            return "status-pending";
+    }
+}
+
+
+function getTrackingMessage(status) {
+
+    switch (status) {
+
+        case "CONFIRMED":
+            return "Your order has been confirmed.";
+
+        case "SHIPPED":
+            return "Your order is on the way.";
+
+        case "DELIVERED":
+            return "Your order has been delivered.";
+
+        case "CANCELLED":
+            return "This order has been cancelled.";
+
+        default:
+            return "Your order has been placed and is awaiting confirmation.";
+    }
+}
+
+
+/* =====================================================
+   MONEY
+===================================================== */
+
+function money(value) {
+
+    const amount =
+        Number(value || 0);
+
+
+    return `₹${amount.toFixed(2)}`;
+}
+
+
+/* =====================================================
+   DATE
+===================================================== */
+
+function formatDate(value) {
+
+    const date =
+        new Date(value);
+
+
+    if (
+        Number.isNaN(
+            date.getTime()
+        )
+    ) {
+
+        return "Date unavailable";
+    }
+
+
+    return date.toLocaleDateString(
+        "en-IN",
+        {
+            day: "2-digit",
+            month: "short",
+            year: "numeric"
+        }
+    );
+}
+
+
+/* =====================================================
+   ESCAPE HTML
+===================================================== */
+
+function escapeHtml(value) {
+
+    if (value === null || value === undefined) return "";
+
+    return String(value)
+
+        .replaceAll(
+            "&",
+            "&amp;"
+        )
+
+        .replaceAll(
+            "<",
+            "&lt;"
+        )
+
+        .replaceAll(
+            ">",
+            "&gt;"
+        )
+
+        .replaceAll(
+            '"',
+            "&quot;"
+        )
+
+        .replaceAll(
+            "'",
+            "&#039;"
+        );
+}
+
+
+/* =====================================================
+   START
+===================================================== */
+
+document.addEventListener(
+    "DOMContentLoaded",
+    loadOrder
+);
+
+</script>
+
+
+<!-- =====================================================
+     SHARED COMPONENT DYNAMIC LOADER
+===================================================== -->
+<script>
+    (async function loadComponents(){
+        try {
+            const [n, f] = await Promise.all([
+                fetch('components/navbar.html'),
+                fetch('components/footer.html')
+            ]);
+            if(n.ok) {
+                const nt = await n.text();
+                const nd = new DOMParser().parseFromString(nt, 'text/html');
+                nd.querySelectorAll('style').forEach(s => document.head.appendChild(s.cloneNode(true)));
+                document.getElementById('navbar-container').replaceChildren(...nd.body.childNodes);
+                Array.from(nd.querySelectorAll('script')).forEach(s => {
+                    const ns = document.createElement('script');
+                    if (s.src) { ns.src = s.src; ns.async = false; }
+                    else { ns.textContent = s.textContent; }
+                    document.body.appendChild(ns);
+                });
+            }
+            if(f.ok) {
+                const ft = await f.text();
+                const fd = new DOMParser().parseFromString(ft, 'text/html');
+                fd.querySelectorAll('style').forEach(s => document.head.appendChild(s.cloneNode(true)));
+                document.getElementById('footer-container').replaceChildren(...fd.body.childNodes);
+                Array.from(fd.querySelectorAll('script')).forEach(script => {
+                    const fs = document.createElement('script');
+
+                    if (script.src) {
+                        fs.src = script.src;
+                        fs.async = false;
+                    } else {
+                        fs.textContent = script.textContent;
+                    }
+
+                    document.body.appendChild(fs);
+                });
+            }
+        } catch(e) {
+            console.error("Component loading failed", e);
+        }
+    })();
+</script>
+
+</body>
+
+</html><!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Order Details - DesiMart</title>
+
+    <!-- Bootstrap 5.3.3 CSS & Icons -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+        rel="stylesheet"
+    >
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+
+        :root {
+            --brand-bg: #FAF8F5;          
+            --brand-surface: #FFFFFF;     
+            --brand-surface-alt: #F2EBE1; 
+            --brand-primary: #1A3626;     
+            --brand-primary-hover: #12261A;
+            --brand-accent: #D4AF37;      
+            --brand-text-main: #1A1A1A;   
+            --brand-text-muted: #59655D;  
+            --brand-border: rgba(26, 54, 38, 0.08);
+            --font-serif: "Fraunces", Georgia, serif;
+            --font-sans: "Manrope", system-ui, sans-serif;
+            --radius-md: 16px;
+            --radius-lg: 24px;
+            --radius-pill: 999px;
+            --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.04);
+            --shadow-float: 0 12px 32px rgba(26, 54, 38, 0.08);
+            --trans-smooth: all 0.3s ease;
+        }
+
+        body {
+            background-color: var(--brand-bg);
+            color: var(--brand-text-main);
+            font-family: var(--font-sans);
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, h4, h5, .font-serif {
+            font-family: var(--font-serif);
+            color: var(--brand-primary);
+        }
+
+        .text-primary-dark { color: var(--brand-primary) !important; }
+        .text-accent { color: var(--brand-accent) !important; }
+
+        .page-wrapper {
+            max-width: 1050px;
+            margin: 40px auto;
+            flex: 1 0 auto;
+            width: 100%;
+            padding: 0 20px;
+        }
+
+        .card-box {
+            background: var(--brand-surface);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            box-shadow: var(--shadow-card);
+            border: 1px solid var(--brand-border);
+            margin-bottom: 1.5rem;
+            transition: var(--trans-smooth);
+        }
+
+        .card-box:hover {
+            box-shadow: var(--shadow-float);
+        }
+
+        .order-title {
+            font-weight: 700;
+            font-family: var(--font-serif);
+            color: var(--brand-primary);
+        }
+
+        .order-date {
+            color: var(--brand-text-muted);
+            font-size: 0.88rem;
+        }
+
+        .total-row {
+            font-size: 1.25rem;
+            font-weight: 700;
+            font-family: var(--font-serif);
+            color: var(--brand-primary);
+        }
+
+        .status-badge {
+            padding: 0.4rem 1.1rem;
+            border-radius: var(--radius-pill);
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+
+        .status-badge::before {
+            content: "";
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .status-pending {
+            background: #FDF6E2;
+            color: #8A6D0B;
+        }
+        .status-pending::before { background: #E5AC00; }
+
+        .status-confirmed {
+            background: #EAF3F9;
+            color: #1E6496;
+        }
+        .status-confirmed::before { background: #2980B9; }
+
+        .status-shipped {
+            background: #E8F4FD;
+            color: #1D6FA5;
+        }
+        .status-shipped::before { background: #3498DB; }
+
+        .status-delivered {
+            background: rgba(26, 54, 38, 0.1);
+            color: var(--brand-primary);
+        }
+        .status-delivered::before { background: var(--brand-primary); }
+
+        .status-cancelled {
+            background: #FDE8E8;
+            color: #C81E1E;
+        }
+        .status-cancelled::before { background: #E74C3C; }
+
+        /* =========================================
+           TRACKING
+        ========================================= */
+
+        .tracking {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            margin: 45px 20px 25px;
+        }
+
+        .tracking::before {
+            content: "";
+            position: absolute;
+            top: 20px;
+            left: 5%;
+            right: 5%;
+            height: 4px;
+            background: var(--brand-surface-alt);
+            z-index: 0;
+            border-radius: 2px;
+        }
+
+        .tracking-progress {
+            position: absolute;
+            top: 20px;
+            left: 5%;
+            height: 4px;
+            background: var(--brand-primary);
+            z-index: 1;
+            transition: width 0.5s ease;
+            border-radius: 2px;
+        }
+
+        .tracking-step {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            width: 25%;
+        }
+
+        .tracking-circle {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: var(--brand-surface-alt);
+            color: var(--brand-text-muted);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 10px;
+            font-weight: 700;
+            border: 2px solid var(--brand-border);
+            transition: var(--trans-smooth);
+        }
+
+        .tracking-step.completed .tracking-circle {
+            background: var(--brand-primary);
+            color: white;
+            border-color: var(--brand-primary);
+        }
+
+        .tracking-step.active .tracking-circle {
+            background: var(--brand-primary);
+            color: white;
+            border-color: var(--brand-primary);
+            box-shadow: 0 0 0 6px rgba(26, 54, 38, 0.12);
+        }
+
+        .tracking-label {
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: var(--brand-primary);
+        }
+
+        .tracking-step:not(.completed):not(.active) .tracking-label {
+            color: var(--brand-text-muted);
+        }
+
+        .item-row {
+            border-bottom: 1px solid var(--brand-border);
+            padding: 1.2rem 0;
+        }
+
+        .item-row:last-child {
+            border-bottom: none;
+        }
+
+        .error-box {
+            max-width: 650px;
+            margin: 100px auto;
+            text-align: center;
+        }
+
+        .eyebrow-text {
+            font-weight: 700;
+            font-size: 0.75rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--brand-accent);
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .badge-pack-tag {
+            background: var(--brand-surface-alt);
+            color: var(--brand-primary);
+            font-weight: 700;
+            font-size: 0.7rem;
+            padding: 0.15rem 0.5rem;
+            border-radius: var(--radius-pill);
+            border: 1px solid var(--brand-border);
+            display: inline-block;
+        }
+
+        .btn-premium-outline {
+            background: transparent;
+            color: var(--brand-primary);
+            padding: 0.6rem 1.4rem;
+            border-radius: var(--radius-pill);
+            font-weight: 600;
+            border: 1px solid var(--brand-primary);
+            transition: var(--trans-smooth);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .btn-premium-outline:hover {
+            background: var(--brand-primary);
+            color: #fff;
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 700px) {
+
+            .tracking {
+                margin-left: 0;
+                margin-right: 0;
+            }
+
+            .tracking-label {
+                font-size: 0.72rem;
+            }
+
+            .tracking-circle {
+                width: 36px;
+                height: 36px;
+            }
+
+            .tracking::before,
+            .tracking-progress {
+                top: 17px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     SHARED NAVBAR CONTAINER
+===================================================== -->
+<div id="navbar-container"></div>
+
+
+<div class="container page-wrapper">
+
+    <!-- =========================================
+         TOP BAR
+    ========================================== -->
+
+    <div
+        class="d-flex justify-content-between
+               align-items-center mb-5 flex-wrap gap-3 border-bottom pb-4"
+        style="border-color: var(--brand-border) !important;"
+    >
+
+        <div>
+
+            <span class="eyebrow-text">Order Management</span>
+
+            <h2 class="order-title mb-1 fw-bold" style="font-size: clamp(1.8rem, 3vw, 2.4rem);">
+                Order Details
+            </h2>
+
+            <div
+                id="orderSubtitle"
+                class="order-date"
+            >
+                Loading...
+            </div>
+
+        </div>
+
+
+        <a
+            href="my-orders.html"
+            class="btn-premium-outline"
+        >
+
+            <i class="bi bi-arrow-left me-2"></i>
+
+            Back to My Orders
+
+        </a>
+
+    </div>
+
+
+    <!-- =========================================
+         LOADING
+    ========================================== -->
+
+    <div
+        id="loadingBox"
+        class="card-box text-center py-5"
+    >
+
+        <div
+            class="spinner-border text-success"
+            role="status"
+            style="color: var(--brand-primary) !important; width: 3rem; height: 3rem;"
+        ></div>
+
+        <p class="mt-3 text-muted fw-semibold mb-0">
+            Loading order...
+        </p>
+
+    </div>
+
+
+    <!-- =========================================
+         MAIN CONTENT
+    ========================================== -->
+
+    <div
+        id="orderContent"
+        style="display:none;"
+    >
+
+
+        <!-- =====================================
+             ORDER HEADER
+        ====================================== -->
+
+        <div class="card-box">
+
+            <div
+                class="d-flex justify-content-between
+                       align-items-center flex-wrap gap-3"
+            >
+
+                <div>
+
+                    <div class="text-muted small text-uppercase tracking-wide fw-bold" style="font-size: 0.75rem;">
+                        ORDER ID
+                    </div>
+
+                    <h4
+                        id="orderId"
+                        class="mb-0 font-serif fw-bold text-primary-dark fs-3"
+                    >
+                        -
+                    </h4>
+
+                </div>
+
+
+                <div>
+
+                    <span
+                        id="statusBadge"
+                        class="status-badge"
+                    >
+                        -
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =====================================
+             ORDER TRACKING
+        ====================================== -->
+
+        <div class="card-box">
+
+            <h4 class="font-serif fw-bold mb-1">
+                Order Tracking
+            </h4>
+
+            <p
+                id="trackingMessage"
+                class="text-muted small mb-4"
+            >
+                Current order status
+            </p>
+
+
+            <div class="tracking">
+
+                <div
+                    id="trackingProgress"
+                    class="tracking-progress"
+                ></div>
+
+
+                <!-- PLACED -->
+
+                <div
+                    id="stepPlaced"
+                    class="tracking-step"
+                >
+
+                    <div class="tracking-circle">
+
+                        <i class="bi bi-check"></i>
+
+                    </div>
+
+                    <div class="tracking-label">
+                        Order Placed
+                    </div>
+
+                </div>
+
+
+                <!-- CONFIRMED -->
+
+                <div
+                    id="stepConfirmed"
+                    class="tracking-step"
+                >
+
+                    <div class="tracking-circle">
+
+                        <i class="bi bi-check"></i>
+
+                    </div>
+
+                    <div class="tracking-label">
+                        Confirmed
+                    </div>
+
+                </div>
+
+
+                <!-- SHIPPED -->
+
+                <div
+                    id="stepShipped"
+                    class="tracking-step"
+                >
+
+                    <div class="tracking-circle">
+
+                        <i class="bi bi-truck"></i>
+
+                    </div>
+
+                    <div class="tracking-label">
+                        Shipped
+                    </div>
+
+                </div>
+
+
+                <!-- DELIVERED -->
+
+                <div
+                    id="stepDelivered"
+                    class="tracking-step"
+                >
+
+                    <div class="tracking-circle">
+
+                        <i class="bi bi-house-check"></i>
+
+                    </div>
+
+                    <div class="tracking-label">
+                        Delivered
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =====================================
+             PRODUCTS
+        ====================================== -->
+
+        <div class="card-box">
+
+            <h4 class="font-serif fw-bold mb-4">
+                Order Items
+            </h4>
+
+            <div id="itemsContainer"></div>
+
+        </div>
+
+
+        <!-- =====================================
+             ORDER SUMMARY
+        ====================================== -->
+
+        <div class="card-box">
+
+            <h4 class="font-serif fw-bold mb-4">
+                Order Summary
+            </h4>
+
+
+            <div class="d-flex justify-content-between mb-3 text-muted">
+
+                <span>
+                    Subtotal
+                </span>
+
+                <strong id="subtotal" class="text-dark">
+                    ₹0.00
+                </strong>
+
+            </div>
+
+
+            <div class="d-flex justify-content-between mb-4 pb-3 border-bottom text-muted" style="border-color: var(--brand-border) !important;">
+
+                <span>
+                    Delivery Fee
+                </span>
+
+                <strong id="deliveryFee" class="text-dark">
+                    ₹0.00
+                </strong>
+
+            </div>
+
+
+            <div class="d-flex justify-content-between total-row">
+
+                <span>
+                    Grand Total
+                </span>
+
+                <span id="totalAmount" class="font-serif fs-3 text-primary-dark">
+                    ₹0.00
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- =====================================
+             CUSTOMER INFORMATION
+        ====================================== -->
+
+        <div class="card-box">
+
+            <h4 class="font-serif fw-bold mb-4">
+                Delivery Information
+            </h4>
+
+
+            <div class="row g-3">
+
+                <div class="col-md-6">
+
+                    <div class="text-muted small text-uppercase tracking-wide fw-bold" style="font-size: 0.75rem;">
+                        Customer Name
+                    </div>
+
+                    <div
+                        id="customerName"
+                        class="fw-bold text-dark mt-1"
+                    >
+                        -
+                    </div>
+
+                </div>
+
+
+                <div class="col-md-6">
+
+                    <div class="text-muted small text-uppercase tracking-wide fw-bold" style="font-size: 0.75rem;">
+                        Email Address
+                    </div>
+
+                    <div
+                        id="customerEmail"
+                        class="fw-bold text-dark mt-1"
+                    >
+                        -
+                    </div>
+
+                </div>
+
+
+                <div class="col-12">
+
+                    <div class="text-muted small text-uppercase tracking-wide fw-bold" style="font-size: 0.75rem;">
+                        Delivery Address
+                    </div>
+
+                    <div
+                        id="customerAddress"
+                        class="fw-bold text-dark mt-1"
+                    >
+                        -
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+
+    <!-- =========================================
+         ERROR
+    ========================================== -->
+
+    <div
+        id="errorBox"
+        class="card-box error-box"
+        style="display:none;"
+    >
+
+        <i
+            class="bi bi-exclamation-circle text-danger"
+            style="font-size:55px;"
+        ></i>
+
+        <h3 class="font-serif mt-3 mb-2">
+            Unable to Load Order
+        </h3>
+
+        <p
+            id="errorMessage"
+            class="text-muted small mb-4"
+        >
+            Something went wrong.
+        </p>
+
+        <a
+            href="my-orders.html"
+            class="btn-premium-outline"
+        >
+            <i class="bi bi-arrow-left me-2"></i> Back to My Orders
+        </a>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     SHARED FOOTER CONTAINER
+===================================================== -->
+<div id="footer-container"></div>
+
+
+<script>
+
+/* =====================================================
+   GET ORDER ID
+===================================================== */
+
+function getOrderId() {
+
+    const params =
+        new URLSearchParams(
+            window.location.search
+        );
+
+    return params.get("id");
+}
+
+
+/* =====================================================
+   LOAD ORDER
+===================================================== */
+
+async function loadOrder() {
+
+    const orderId =
+        getOrderId();
+
+
+    if (!orderId) {
+
+        showError(
+            "No order ID was provided."
+        );
+
+        return;
+    }
+
+
+    try {
+
+        const response =
+            await fetch(
+                `/api/orders/${encodeURIComponent(orderId)}`,
+                {
+                    method: "GET",
+
+                    credentials: "include",
+
+                    headers: {
+                        "Accept": "application/json"
+                    }
+                }
+            );
+
+
+        /* =============================================
+           NOT LOGGED IN
+        ============================================= */
+
+        if (response.status === 401) {
+
+            window.location.href =
+                "login.html";
+
+            return;
+        }
+
+
+        /* =============================================
+           FORBIDDEN
+        ============================================= */
+
+        if (response.status === 403) {
+
+            showError(
+                "You are not allowed to view this order."
+            );
+
+            return;
+        }
+
+
+        /* =============================================
+           NOT FOUND
+        ============================================= */
+
+        if (response.status === 404) {
+
+            showError(
+                "This order could not be found."
+            );
+
+            return;
+        }
+
+
+        /* =============================================
+           OTHER ERROR
+        ============================================= */
+
+        if (!response.ok) {
+
+            const message =
+                await response.text();
+
+            showError(
+                message ||
+                "Unable to load the order."
+            );
+
+            return;
+        }
+
+
+        const order =
+            await response.json();
+
+
+        renderOrder(order);
+
+    }
+
+    catch (error) {
+
+        console.error(
+            "Order loading error:",
+            error
+        );
+
+        showError(
+            "Unable to connect to the server."
+        );
+    }
+}
+
+
+/* =====================================================
+   SHOW ERROR HELPER
+===================================================== */
+
+function showError(message) {
+    document.getElementById("loadingBox").style.display = "none";
+    document.getElementById("orderContent").style.display = "none";
+    const errorBox = document.getElementById("errorBox");
+    errorBox.style.display = "block";
+    document.getElementById("errorMessage").textContent = message;
+}
+
+
+/* =====================================================
+   RENDER ORDER
+===================================================== */
+
+function renderOrder(order) {
+
+    document.getElementById(
+        "loadingBox"
+    ).style.display = "none";
+
+
+    document.getElementById(
+        "orderContent"
+    ).style.display = "block";
+
+
+    /* =============================================
+       ORDER HEADER
+    ============================================= */
+
+    document.getElementById(
+        "orderId"
+    ).textContent =
+        `#${order.id}`;
+
+
+    document.getElementById(
+        "orderSubtitle"
+    ).textContent =
+        order.orderDate
+            ? formatDate(order.orderDate)
+            : "Order date unavailable";
+
+
+    /* =============================================
+       STATUS
+    ============================================= */
+
+    const status =
+        normalizeStatus(
+            order.status
+        );
+
+
+    renderStatus(
+        status
+    );
+
+
+    /* =============================================
+       ITEMS
+    ============================================= */
+
+    renderItems(
+        order.items || []
+    );
+
+
+    /* =============================================
+       TOTALS
+    ============================================= */
+
+    document.getElementById(
+        "subtotal"
+    ).textContent =
+        money(
+            order.subtotal
+        );
+
+
+    document.getElementById(
+        "deliveryFee"
+    ).textContent =
+        money(
+            order.deliveryFee
+        );
+
+
+    document.getElementById(
+        "totalAmount"
+    ).textContent =
+        money(
+            order.totalAmount
+        );
+
+
+    /* =============================================
+       CUSTOMER
+    ============================================= */
+
+    document.getElementById(
+        "customerName"
+    ).textContent =
+        order.name ||
+        order.customerName ||
+        "Customer";
+
+
+    document.getElementById(
+        "customerEmail"
+    ).textContent =
+        order.email ||
+        "-";
+
+
+    document.getElementById(
+        "customerAddress"
+    ).textContent =
+        order.address ||
+        order.deliveryAddress ||
+        "Address not available";
+}
+
+
+/* =====================================================
+   ORDER ITEMS
+===================================================== */
+
+function renderItems(items) {
+
+    const container =
+        document.getElementById(
+            "itemsContainer"
+        );
+
+
+    if (!items.length) {
+
+        container.innerHTML = `
+
+            <div class="text-muted small">
+                No item information available.
+            </div>
+
+        `;
+
+        return;
+    }
+
+
+    container.innerHTML =
+        items
+            .map(
+                item => {
+
+                    const isSamplePack = item.itemType === "SAMPLE_PACK" || item.type === "sample-pack";
+                    const productName =
+                        item.productName ||
+                        item.name ||
+                        "Product";
+
+
+                    const quantity =
+                        Number(
+                            item.quantity || 0
+                        );
+
+
+                    const price =
+                        Number(
+                            item.price || 0
+                        );
+
+
+                    const lineTotal =
+                        price * quantity;
+
+                    const imageUrl = item.imageUrl || "";
+
+                    let detailsHtml = '';
+                    if (isSamplePack) {
+                        const packSize = item.bundleSize || item.packSize || 16;
+                        const modeText = (item.bundleType === 'SINGLE_FLAVOUR' || (item.items && item.items.length === 1)) ? 'Single Flavour' : 'Mixed Flavours';
+                        detailsHtml = `
+                            <div class="mt-1">
+                                <span class="badge-pack-tag mb-1">${packSize} × 30g</span>
+                                <span class="text-muted small ms-1 fw-bold">· ${modeText}</span>
+                            </div>
+                        `;
+                        if (item.items && Array.isArray(item.items) && item.items.length > 0) {
+                            const itemsList = item.items.map(i => `${escapeHtml(i.flavour)} × ${i.quantity}`).join(', ');
+                            detailsHtml += `<div class="small text-muted mt-1" style="font-size: 0.75rem;"><i class="bi bi-box-seam me-1"></i>${itemsList}</div>`;
+                        }
+                    } else {
+                        const weightText = item.weight || '500g';
+                        detailsHtml = `<div class="mt-1"><span class="badge-pack-tag">${escapeHtml(weightText)}</span> × ${quantity}</div>`;
+                    }
+
+                    const fallbackSvg = `data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23F2EBE1'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='600' font-size='12' fill='%231A3626'%3ESATTU%3C/text%3E%3C/svg%3E`;
+                    const imgHtml = imageUrl ? `<img src="${escapeHtml(imageUrl)}" class="rounded-3 object-fit-cover bg-surface-alt border" style="width:56px; height:56px; border-color: var(--brand-border) !important;" onerror="this.onerror=null; this.src='${fallbackSvg}';">` : `<img src="${fallbackSvg}" class="rounded-3 object-fit-cover bg-surface-alt border" style="width:56px; height:56px; border-color: var(--brand-border) !important;">`;
+
+
+                    return `
+
+                        <div class="item-row">
+
+                            <div
+                                class="d-flex
+                                       justify-content-between
+                                       align-items-center
+                                       gap-3"
+                            >
+
+                                <div class="d-flex align-items-center gap-3">
+
+                                    ${imgHtml}
+
+                                    <div>
+
+                                        <div class="fw-bold text-primary-dark font-serif">
+
+                                            ${escapeHtml(
+                                                productName
+                                            )}
+
+                                        </div>
+
+                                        ${detailsHtml}
+
+                                    </div>
+
+                                </div>
+
+
+                                <div class="text-end">
+
+                                    <div class="fw-bold text-primary-dark fs-6">
+
+                                        ₹${lineTotal.toFixed(2)}
+
+                                    </div>
+
+                                    <div class="text-muted small" style="font-size: 0.75rem;">
+
+                                        ₹${price.toFixed(2)} each
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    `;
+                }
+            )
+            .join("");
+}
+
+
+/* =====================================================
+   TRACKING
+===================================================== */
+
+function renderStatus(status) {
+
+    const steps = [
+
+        document.getElementById(
+            "stepPlaced"
+        ),
+
+        document.getElementById(
+            "stepConfirmed"
+        ),
+
+        document.getElementById(
+            "stepShipped"
+        ),
+
+        document.getElementById(
+            "stepDelivered"
+        )
+
+    ];
+
+
+    steps.forEach(
+        step => {
+
+            step.classList.remove(
+                "completed",
+                "active"
+            );
+
+        }
+    );
+
+
+    let currentIndex = 0;
+
+
+    switch (status) {
+
+        case "PENDING":
+
+            currentIndex = 0;
+
+            break;
+
+
+        case "CONFIRMED":
+
+            currentIndex = 1;
+
+            break;
+
+
+        case "SHIPPED":
+
+            currentIndex = 2;
+
+            break;
+
+
+        case "DELIVERED":
+
+            currentIndex = 3;
+
+            break;
+
+
+        case "CANCELLED":
+
+            renderCancelled();
+
+            return;
+
+
+        default:
+
+            currentIndex = 0;
+    }
+
+
+    for (
+        let i = 0;
+        i < currentIndex;
+        i++
+    ) {
+
+        steps[i].classList.add(
+            "completed"
+        );
+
+    }
+
+
+    steps[currentIndex]
+        .classList.add(
+            "active"
+        );
+
+
+    const progress =
+        (currentIndex / 3) * 90;
+
+
+    document.getElementById(
+        "trackingProgress"
+    ).style.width =
+        `${progress}%`;
+
+
+    document.getElementById(
+        "statusBadge"
+    ).textContent =
+        formatStatus(status);
+
+
+    document.getElementById(
+        "statusBadge"
+    ).className =
+        `status-badge ${getStatusClass(status)}`;
+
+
+    document.getElementById(
+        "trackingMessage"
+    ).textContent =
+        getTrackingMessage(status);
+}
+
+
+/* =====================================================
+   CANCELLED
+===================================================== */
+
+function renderCancelled() {
+
+    const badge =
+        document.getElementById(
+            "statusBadge"
+        );
+
+
+    badge.textContent =
+        "Cancelled";
+
+
+    badge.className =
+        "status-badge status-cancelled";
+
+
+    document.getElementById(
+        "trackingMessage"
+    ).textContent =
+        "This order has been cancelled.";
+
+
+    document.getElementById(
+        "trackingProgress"
+    ).style.width =
+        "0%";
+
+
+    document.getElementById(
+        "stepPlaced"
+    ).classList.add(
+        "completed"
+    );
+}
+
+
+/* =====================================================
+   STATUS HELPERS
+===================================================== */
+
+function normalizeStatus(status) {
+
+    if (!status) {
+
+        return "PENDING";
+    }
+
+
+    return String(status)
+        .trim()
+        .toUpperCase();
+}
+
+
+function formatStatus(status) {
+
+    return status
+        .charAt(0)
+        +
+        status
+            .slice(1)
+            .toLowerCase();
+}
+
+
+function getStatusClass(status) {
+
+    switch (status) {
+
+        case "CONFIRMED":
+            return "status-confirmed";
+
+        case "SHIPPED":
+            return "status-shipped";
+
+        case "DELIVERED":
+            return "status-delivered";
+
+        case "CANCELLED":
+            return "status-cancelled";
+
+        default:
+            return "status-pending";
+    }
+}
+
+
+function getTrackingMessage(status) {
+
+    switch (status) {
+
+        case "CONFIRMED":
+            return "Your order has been confirmed.";
+
+        case "SHIPPED":
+            return "Your order is on the way.";
+
+        case "DELIVERED":
+            return "Your order has been delivered.";
+
+        case "CANCELLED":
+            return "This order has been cancelled.";
+
+        default:
+            return "Your order has been placed and is awaiting confirmation.";
+    }
+}
+
+
+/* =====================================================
+   MONEY
+===================================================== */
+
+function money(value) {
+
+    const amount =
+        Number(value || 0);
+
+
+    return `₹${amount.toFixed(2)}`;
+}
+
+
+/* =====================================================
+   DATE
+===================================================== */
+
+function formatDate(value) {
+
+    const date =
+        new Date(value);
+
+
+    if (
+        Number.isNaN(
+            date.getTime()
+        )
+    ) {
+
+        return "Date unavailable";
+    }
+
+
+    return date.toLocaleDateString(
+        "en-IN",
+        {
+            day: "2-digit",
+            month: "short",
+            year: "numeric"
+        }
+    );
+}
+
+
+/* =====================================================
+   ESCAPE HTML
+===================================================== */
+
+function escapeHtml(value) {
+
+    if (value === null || value === undefined) return "";
+
+    return String(value)
+
+        .replaceAll(
+            "&",
+            "&amp;"
+        )
+
+        .replaceAll(
+            "<",
+            "&lt;"
+        )
+
+        .replaceAll(
+            ">",
+            "&gt;"
+        )
+
+        .replaceAll(
+            '"',
+            "&quot;"
+        )
+
+        .replaceAll(
+            "'",
+            "&#039;"
+        );
+}
+
+
+/* =====================================================
+   START
+===================================================== */
+
+document.addEventListener(
+    "DOMContentLoaded",
+    loadOrder
+);
+
+</script>
+
+
+<!-- =====================================================
+     SHARED COMPONENT DYNAMIC LOADER
+===================================================== -->
+<script>
+    (async function loadComponents(){
+        try {
+            const [n, f] = await Promise.all([
+                fetch('components/navbar.html'),
+                fetch('components/footer.html')
+            ]);
+            if(n.ok) {
+                const nt = await n.text();
+                const nd = new DOMParser().parseFromString(nt, 'text/html');
+                nd.querySelectorAll('style').forEach(s => document.head.appendChild(s.cloneNode(true)));
+                document.getElementById('navbar-container').replaceChildren(...nd.body.childNodes);
+                Array.from(nd.querySelectorAll('script')).forEach(s => {
+                    const ns = document.createElement('script');
+                    if (s.src) { ns.src = s.src; ns.async = false; }
+                    else { ns.textContent = s.textContent; }
+                    document.body.appendChild(ns);
+                });
+            }
+            if(f.ok) {
+                const ft = await f.text();
+                const fd = new DOMParser().parseFromString(ft, 'text/html');
+                fd.querySelectorAll('style').forEach(s => document.head.appendChild(s.cloneNode(true)));
+                document.getElementById('footer-container').replaceChildren(...fd.body.childNodes);
+                Array.from(fd.querySelectorAll('script')).forEach(script => {
+                    const fs = document.createElement('script');
+
+                    if (script.src) {
+                        fs.src = script.src;
+                        fs.async = false;
+                    } else {
+                        fs.textContent = script.textContent;
+                    }
+
+                    document.body.appendChild(fs);
+                });
+            }
+        } catch(e) {
+            console.error("Component loading failed", e);
+        }
+    })();
+</script>
+
+</body>
+
+</html>

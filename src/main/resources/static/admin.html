@@ -1,0 +1,2188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DesiMart Admin Dashboard</title>
+
+    <!-- Bootstrap 5 CSS & Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --brand-bg: #FAF8F5;          
+            --brand-surface: #FFFFFF;     
+            --brand-surface-alt: #F2EBE1; 
+            --brand-primary: #1A3626;     
+            --brand-primary-hover: #12261A;
+            --brand-accent: #D4AF37;      
+            --brand-text-main: #1A1A1A;   
+            --brand-text-muted: #59655D;  
+            --brand-border: rgba(26, 54, 38, 0.08);
+            --font-serif: "Fraunces", Georgia, serif;
+            --font-sans: "Manrope", system-ui, sans-serif;
+            --radius-md: 16px;
+            --radius-lg: 24px;
+            --radius-pill: 999px;
+            --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.04);
+            --shadow-float: 0 12px 32px rgba(26, 54, 38, 0.08);
+            --trans-smooth: all 0.3s ease;
+            --dm-sidebar-width: 260px;
+        }
+
+        body {
+            background-color: var(--brand-bg);
+            color: var(--brand-text-main);
+            font-family: var(--font-sans);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, h4, h5, h6, .font-serif {
+            font-family: var(--font-serif);
+            color: var(--brand-primary);
+        }
+
+        .text-primary-dark { color: var(--brand-primary) !important; }
+        .text-accent { color: var(--brand-accent) !important; }
+
+        .sidebar {
+            width: var(--dm-sidebar-width);
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+            background-color: var(--brand-primary);
+            color: #ffffff;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            transition: var(--trans-smooth);
+            border-right: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .sidebar .nav-link {
+            color: rgba(255, 255, 255, 0.75);
+            padding: 0.85rem 1.25rem;
+            border-radius: var(--radius-md);
+            margin: 0.25rem 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-weight: 600;
+            transition: var(--trans-smooth);
+        }
+
+        .sidebar .nav-link:hover,
+        .sidebar .nav-link.active {
+            color: #ffffff;
+            background-color: rgba(255, 255, 255, 0.12);
+            transform: translateX(4px);
+        }
+
+        .sidebar .nav-link.active {
+            color: var(--brand-accent);
+            border-left: 3px solid var(--brand-accent);
+        }
+
+        .main-wrapper {
+            margin-left: var(--dm-sidebar-width);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background-color: var(--brand-bg);
+        }
+
+        @media (max-width: 991.98px) {
+            .sidebar { display: none; }
+            .main-wrapper { margin-left: 0; }
+        }
+
+        .bg-desimart { background-color: var(--brand-primary) !important; color: white; }
+        .btn-desimart { 
+            background-color: var(--brand-primary); 
+            color: white; 
+            border: none; 
+            border-radius: var(--radius-pill);
+            padding: 0.6rem 1.4rem;
+            font-weight: 600;
+            transition: var(--trans-smooth);
+        }
+        .btn-desimart:hover { 
+            background-color: var(--brand-primary-hover); 
+            color: white; 
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(26,54,38,0.2);
+        }
+        .text-desimart { color: var(--brand-primary) !important; }
+
+        .card {
+            background-color: var(--brand-surface);
+            border: 1px solid var(--brand-border) !important;
+            border-radius: var(--radius-lg) !important;
+            box-shadow: var(--shadow-card) !important;
+            transition: var(--trans-smooth);
+        }
+        .card:hover {
+            box-shadow: var(--shadow-float) !important;
+        }
+
+        .product-img-thumb {
+            width: 50px;
+            height: 50px;
+            object-fit: cover;
+            border-radius: 12px;
+            border: 1px solid var(--brand-border);
+            background-color: var(--brand-surface-alt);
+        }
+
+        .order-item-thumb {
+            width: 44px;
+            height: 44px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 1px solid var(--brand-border);
+            background-color: var(--brand-surface-alt);
+            flex-shrink: 0;
+        }
+
+        .preview-box {
+            width: 100%;
+            height: 160px;
+            border: 2px dashed var(--brand-border);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background-color: var(--brand-bg);
+        }
+
+        .preview-box img { max-height: 100%; max-width: 100%; object-fit: contain; }
+        .stat-icon { width: 52px; height: 52px; border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; }
+
+        .form-control, .form-select {
+            border-radius: var(--radius-md);
+            border: 1.5px solid var(--brand-border);
+            background-color: var(--brand-bg);
+            color: var(--brand-text-main);
+            padding: 0.7rem 1rem;
+            font-family: var(--font-sans);
+            transition: var(--trans-smooth);
+        }
+        .form-control:focus, .form-select:focus {
+            border-color: var(--brand-accent);
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
+            background-color: var(--brand-surface);
+            outline: none;
+        }
+
+        .table {
+            color: var(--brand-text-main);
+        }
+        .table th {
+            font-weight: 700;
+            color: var(--brand-text-muted);
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 0.08em;
+            background-color: var(--brand-surface-alt) !important;
+            border-bottom: 2px solid var(--brand-border) !important;
+            padding: 1rem 0.75rem;
+        }
+        .table td {
+            padding: 1.1rem 0.75rem;
+            vertical-align: middle;
+            border-bottom: 1px solid var(--brand-border) !important;
+        }
+
+        .modal-content {
+            border-radius: var(--radius-lg) !important;
+            border: none !important;
+            box-shadow: var(--shadow-float) !important;
+            background-color: var(--brand-surface);
+        }
+        .modal-header {
+            border-bottom: 1px solid var(--brand-border) !important;
+        }
+        .modal-footer {
+            border-top: 1px solid var(--brand-border) !important;
+        }
+
+        .badge {
+            padding: 0.4rem 0.8rem;
+            border-radius: var(--radius-pill);
+            font-weight: 700;
+            font-size: 0.72rem;
+            letter-spacing: 0.04em;
+        }
+    </style>
+</head>
+<body>
+
+<!-- DESKTOP SIDEBAR -->
+<aside class="sidebar d-none d-lg-flex">
+    <div class="p-4 border-bottom border-success-subtle d-flex align-items-center gap-2">
+        <div style="width: 36px; height: 36px; background: var(--brand-surface-alt); color: var(--brand-primary); border-radius: 10px; display: grid; place-items: center;">
+            <i class="bi bi-basket3-fill"></i>
+        </div>
+        <span class="fs-4 font-serif fw-bold text-white tracking-tight">DesiMart</span>
+        <span class="badge bg-warning text-dark ms-auto fs-7">Admin</span>
+    </div>
+    <ul class="nav nav-pills flex-column p-2 mt-2">
+        <li class="nav-item"><a href="#dashboardSection" class="nav-link active"><i class="bi bi-speedometer2"></i> Dashboard</a></li>
+        <li class="nav-item"><a href="#productsSection" class="nav-link"><i class="bi bi-box-seam"></i> Products</a></li>
+        <li class="nav-item"><a href="#advertisementsSection" class="nav-link"><i class="bi bi-megaphone"></i> Advertisements</a></li>
+        <li class="nav-item"><a href="#ordersSection" class="nav-link"><i class="bi bi-bag-check"></i> Orders</a></li>
+        <li class="nav-item"><a href="#reviewsSection" class="nav-link"><i class="bi bi-star"></i> Reviews</a></li>
+        <li class="nav-item"><a href="#" class="nav-link" onclick="openAddProductModal()"><i class="bi bi-plus-circle"></i> Add Product</a></li>
+    </ul>
+    <div class="mt-auto p-3 border-top border-success-subtle">
+        <a href="index.html" class="btn btn-outline-light w-100 d-flex align-items-center justify-content-center gap-2 rounded-pill py-2 font-weight-bold" style="border-color: rgba(255,255,255,0.2);">
+            <i class="bi bi-arrow-left-circle"></i> Back to Store
+        </a>
+    </div>
+</aside>
+
+<!-- MOBILE OFFCANVAS SIDEBAR -->
+<div class="offcanvas offcanvas-start bg-dark text-white" tabindex="-1" id="mobileSidebar" style="background-color: var(--brand-primary) !important;">
+    <div class="offcanvas-header border-bottom border-success-subtle">
+        <h5 class="offcanvas-title d-flex align-items-center gap-2 font-serif text-white"><i class="bi bi-basket3-fill text-warning"></i> DesiMart Admin</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+    </div>
+    <div class="offcanvas-body d-flex flex-column p-0">
+        <ul class="nav nav-pills flex-column p-3 gap-1">
+            <li class="nav-item"><a href="#dashboardSection" class="nav-link active text-white" data-bs-dismiss="offcanvas"><i class="bi bi-speedometer2 me-2"></i> Dashboard</a></li>
+            <li class="nav-item"><a href="#productsSection" class="nav-link text-white" data-bs-dismiss="offcanvas"><i class="bi bi-box-seam me-2"></i> Products</a></li>
+            <li class="nav-item"><a href="#advertisementsSection" class="nav-link text-white" data-bs-dismiss="offcanvas"><i class="bi bi-megaphone me-2"></i> Advertisements</a></li>
+            <li class="nav-item"><a href="#ordersSection" class="nav-link text-white" data-bs-dismiss="offcanvas"><i class="bi bi-bag-check me-2"></i> Orders</a></li>
+            <li class="nav-item"><a href="#reviewsSection" class="nav-link text-white" data-bs-dismiss="offcanvas"><i class="bi bi-star me-2"></i> Reviews</a></li>
+            <li class="nav-item"><a href="#" class="nav-link text-white" onclick="openAddProductModal()" data-bs-dismiss="offcanvas"><i class="bi bi-plus-circle me-2"></i> Add Product</a></li>
+        </ul>
+        <div class="mt-auto p-3 border-top border-success-subtle">
+            <a href="index.html" class="btn btn-outline-light w-100 d-flex align-items-center justify-content-center gap-2 rounded-pill py-2">
+                <i class="bi bi-arrow-left-circle"></i> Back to Store
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- MAIN WRAPPER -->
+<div class="main-wrapper">
+    <header class="navbar navbar-expand bg-surface border-bottom sticky-top px-3 px-lg-4 shadow-sm" style="border-color: var(--brand-border) !important;">
+        <button class="btn btn-light d-lg-none me-2 rounded-circle" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileSidebar">
+            <i class="bi bi-list fs-5"></i>
+        </button>
+        <div class="d-flex align-items-center gap-2">
+            <h5 class="navbar-brand font-serif mb-0 fw-bold text-primary-dark me-auto" id="pageTitle">Management Dashboard</h5>
+            <span class="badge bg-surface-alt text-primary-dark border px-2 py-1 ms-2 d-none d-sm-inline-block" style="border-color: var(--brand-border) !important;">Administrator</span>
+        </div>
+    </header>
+
+    <main class="p-3 p-lg-4 flex-grow-1">
+
+        <!-- DASHBOARD STATS SECTION -->
+        <section id="dashboardSection" class="mb-4">
+            <div class="row g-3">
+                <div class="col-12 col-sm-6 col-xl-3">
+                    <div class="card border-0 h-100">
+                        <div class="card-body d-flex align-items-center justify-content-between p-4">
+                            <div>
+                                <span class="text-muted fs-7 text-uppercase fw-bold tracking-wide">Total Products</span>
+                                <h3 class="font-serif fw-bold mb-0 mt-1" id="statTotalProducts">0</h3>
+                            </div>
+                            <div class="stat-icon bg-surface-alt text-primary-dark"><i class="bi bi-box-seam"></i></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-sm-6 col-xl-3">
+                    <div class="card border-0 h-100">
+                        <div class="card-body d-flex align-items-center justify-content-between p-4">
+                            <div>
+                                <span class="text-muted fs-7 text-uppercase fw-bold tracking-wide">In Stock Items</span>
+                                <h3 class="font-serif fw-bold mb-0 mt-1 text-success" id="statAvailableProducts">0</h3>
+                            </div>
+                            <div class="stat-icon bg-success bg-opacity-10 text-success"><i class="bi bi-check-circle"></i></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-sm-6 col-xl-3">
+                    <div class="card border-0 h-100">
+                        <div class="card-body d-flex align-items-center justify-content-between p-4">
+                            <div>
+                                <span class="text-muted fs-7 text-uppercase fw-bold tracking-wide">Average Price</span>
+                                <h3 class="font-serif fw-bold mb-0 mt-1 text-primary-dark" id="statAvgPrice">₹0.00</h3>
+                            </div>
+                            <div class="stat-icon bg-surface-alt text-primary-dark"><i class="bi bi-currency-rupee"></i></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-sm-6 col-xl-3">
+                    <div class="card border-0 h-100">
+                        <div class="card-body d-flex align-items-center justify-content-between p-4">
+                            <div>
+                                <span class="text-muted fs-7 text-uppercase fw-bold tracking-wide">Highest Price</span>
+                                <h3 class="font-serif fw-bold mb-0 mt-1 text-accent" id="statMaxPrice">₹0.00</h3>
+                            </div>
+                            <div class="stat-icon bg-warning bg-opacity-10 text-warning"><i class="bi bi-arrow-up-right-circle"></i></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PRODUCT TABLE SECTION -->
+        <section id="productsSection" class="mb-5 mt-4">
+            <div class="card border-0">
+                <div class="card-header bg-surface py-3 border-0 d-flex flex-wrap align-items-center justify-content-between gap-3">
+                    <h3 class="font-serif fs-4 mb-0"><i class="bi bi-box-seam text-accent me-2"></i>Product Catalog</h3>
+                    <div class="col-12 col-md-4">
+                        <div class="input-group">
+                            <span class="input-group-text bg-surface border-end-0" style="border-color: var(--brand-border);"><i class="bi bi-search text-muted"></i></span>
+                            <input type="text" id="searchInput" class="form-control bg-surface border-start-0" placeholder="Search product name or description..." style="border-color: var(--brand-border);">
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-auto d-flex flex-wrap align-items-center gap-2">
+                        <select id="filterSelect" class="form-select w-auto">
+                            <option value="all">Sort: All Products</option>
+                            <option value="price-low">500g Price: Low to High</option>
+                            <option value="price-high">500g Price: High to Low</option>
+                            <option value="name-az">Name: A to Z</option>
+                            <option value="name-za">Name: Z to A</option>
+                        </select>
+                        <button onclick="loadProducts()" class="btn btn-outline-secondary rounded-pill px-3" id="refreshBtn"><i class="bi bi-arrow-clockwise me-1"></i> Refresh</button>
+                        <button onclick="openAddProductModal()" class="btn-desimart"><i class="bi bi-plus-lg me-1"></i> Add Product</button>
+                    </div>
+                </div>
+
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead>
+                                <tr>
+                                    <th class="ps-3" style="width: 80px;">Image</th>
+                                    <th style="width: 70px;">ID</th>
+                                    <th>Product Name</th>
+                                    <th>Description</th>
+                                    <th>30g Price</th>
+                                    <th>250g Price</th>
+                                    <th>500g Price</th>
+                                    <th>1000g Price</th>
+                                    <th class="text-end pe-3" style="width: 120px;">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="productTable">
+                                <tr>
+                                    <td colspan="9" class="text-center py-5">
+                                        <div class="spinner-border text-success" role="status" style="color: var(--brand-primary) !important;"></div>
+                                        <div class="mt-2 text-muted fs-7">Loading catalog data...</div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ADVERTISEMENTS SECTION -->
+        <section id="advertisementsSection" class="mb-5 mt-4">
+            <div class="card border-0">
+                <div class="card-header bg-surface py-3 border-0 d-flex flex-wrap align-items-center justify-content-between gap-3">
+                    <div>
+                        <h3 class="font-serif fs-4 mb-1"><i class="bi bi-megaphone text-accent me-2"></i>Advertisements Management</h3>
+                        <p class="text-muted small mb-0">Manage secondary promotional banners shown across the storefront.</p>
+                    </div>
+                    <div class="d-flex align-items-center gap-2">
+                        <button onclick="loadAdvertisements()" class="btn btn-outline-secondary rounded-pill px-3"><i class="bi bi-arrow-clockwise me-1"></i> Refresh</button>
+                        <button onclick="openAddAdModal()" class="btn-desimart"><i class="bi bi-plus-lg me-1"></i> Create Ad</button>
+                    </div>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead>
+                                <tr>
+                                    <th class="ps-3" style="width: 80px;">Preview</th>
+                                    <th>Title / Subtitle</th>
+                                    <th>Button Info</th>
+                                    <th>Display Order</th>
+                                    <th>Status</th>
+                                    <th class="text-end pe-3" style="width: 130px;">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="advertisementsTableBody">
+                                <tr>
+                                    <td colspan="6" class="text-center py-5">
+                                        <div class="spinner-border text-success" role="status" style="color: var(--brand-primary) !important;"></div>
+                                        <div class="mt-2 text-muted fs-7">Loading advertisements...</div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ORDERS SECTION -->
+        <section id="ordersSection" class="mt-4 mb-5">
+            <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+                <div>
+                    <h3 class="font-serif fs-3 mb-1"><i class="bi bi-bag-check text-accent me-2"></i> Orders Management</h3>
+                    <p class="text-muted mb-0 small">View and manage customer orders.</p>
+                </div>
+                <button class="btn btn-outline-secondary rounded-pill px-3" id="refreshOrdersBtn" onclick="loadOrders()">
+                    <i class="bi bi-arrow-clockwise me-1"></i> Refresh Orders
+                </button>
+            </div>
+
+            <!-- ORDER STATISTICS -->
+            <div class="row g-4 mb-4">
+                <div class="col-md-4">
+                    <div class="card border-0 h-100">
+                        <div class="card-body p-4">
+                            <span class="text-muted fs-7 text-uppercase fw-bold tracking-wide">Total Orders</span>
+                            <h2 id="totalOrders" class="font-serif fw-bold mt-1 mb-0">0</h2>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card border-0 h-100">
+                        <div class="card-body p-4">
+                            <span class="text-muted fs-7 text-uppercase fw-bold tracking-wide">Total Sales</span>
+                            <h2 id="totalSales" class="font-serif fw-bold text-success mt-1 mb-0">₹0.00</h2>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card border-0 h-100">
+                        <div class="card-body p-4">
+                            <span class="text-muted fs-7 text-uppercase fw-bold tracking-wide">Today's Orders</span>
+                            <h2 id="todayOrders" class="font-serif fw-bold mt-1 mb-0">0</h2>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card border-0 mb-3">
+                <div class="card-body py-3">
+                    <div class="row g-3 align-items-center justify-content-between">
+                        <div class="col-12 col-md-5">
+                            <div class="input-group">
+                                <span class="input-group-text bg-surface border-end-0" style="border-color: var(--brand-border);"><i class="bi bi-search text-muted"></i></span>
+                                <input type="text" id="orderSearchInput" class="form-control bg-surface border-start-0" placeholder="Search order ID, customer or mobile..." oninput="applyOrderFilterAndSearch()" style="border-color: var(--brand-border);">
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-7 d-flex flex-wrap align-items-center justify-content-md-end gap-2">
+                            <select id="orderStatusFilter" class="form-select w-auto" onchange="applyOrderFilterAndSearch()">
+                                <option value="all">All Statuses</option>
+                                <option value="Pending">Pending</option>
+                                <option value="Confirmed">Confirmed</option>
+                                <option value="Shipped">Shipped</option>
+                                <option value="Delivered">Delivered</option>
+                                <option value="Cancelled">Cancelled</option>
+                            </select>
+                            <button onclick="clearOrderFilters()" class="btn btn-outline-secondary rounded-pill px-3"><i class="bi bi-x-circle me-1"></i> Clear Filters</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card border-0">
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead>
+                                <tr>
+                                    <th class="ps-3">Order ID</th>
+                                    <th>Customer</th>
+                                    <th>Mobile</th>
+                                    <th>Location</th>
+                                    <th>Items</th>
+                                    <th>Amount</th>
+                                    <th>Date</th>
+                                    <th>Status</th>
+                                    <th class="text-end pe-3">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="ordersTableBody">
+                                <tr>
+                                    <td colspan="9" class="text-center py-5">
+                                        <div class="spinner-border text-success" role="status" style="color: var(--brand-primary) !important;"></div>
+                                        <p class="text-muted mt-2 mb-0">Loading orders...</p>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- REVIEWS SECTION -->
+        <section id="reviewsSection" class="mt-4">
+            <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+                <div>
+                    <h3 class="font-serif fs-3 mb-1"><i class="bi bi-star-fill text-accent me-2"></i> Reviews Management</h3>
+                    <p class="text-muted mb-0 small">Review customer feedback and approve reviews for the store.</p>
+                </div>
+                <button class="btn btn-outline-secondary rounded-pill px-3" id="refreshReviewsBtn" onclick="loadReviews()">
+                    <i class="bi bi-arrow-clockwise me-1"></i> Refresh Reviews
+                </button>
+            </div>
+
+            <!-- REVIEW STATISTICS -->
+            <div class="row g-4 mb-4">
+                <div class="col-md-4">
+                    <div class="card border-0 h-100">
+                        <div class="card-body p-4">
+                            <span class="text-muted fs-7 text-uppercase fw-bold tracking-wide">Pending Reviews</span>
+                            <h2 id="pendingReviewsCount" class="font-serif fw-bold text-warning mt-1 mb-0">0</h2>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card border-0 h-100">
+                        <div class="card-body p-4">
+                            <span class="text-muted fs-7 text-uppercase fw-bold tracking-wide">Approved Reviews</span>
+                            <h2 id="approvedReviewsCount" class="font-serif fw-bold text-success mt-1 mb-0">0</h2>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card border-0 h-100">
+                        <div class="card-body p-4">
+                            <span class="text-muted fs-7 text-uppercase fw-bold tracking-wide">Total Reviews</span>
+                            <h2 id="totalReviewsCount" class="font-serif fw-bold mt-1 mb-0">0</h2>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- REVIEWS TABLE CARD -->
+            <div class="card border-0">
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead>
+                                <tr>
+                                    <th class="ps-3">Customer</th>
+                                    <th>Rating</th>
+                                    <th>Review</th>
+                                    <th>Product</th>
+                                    <th>Date</th>
+                                    <th>Status</th>
+                                    <th class="text-end pe-3">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="reviewsTableBody">
+                                <tr>
+                                    <td colspan="7" class="text-center py-5">
+                                        <div class="spinner-border text-success" role="status" style="color: var(--brand-primary) !important;"></div>
+                                        <p class="text-muted mt-2 mb-0">Loading reviews...</p>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+</div>
+
+<!-- ADD / EDIT PRODUCT MODAL -->
+<div class="modal fade" id="productModal" tabindex="-1" aria-labelledby="modalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content shadow">
+            <div class="modal-header bg-desimart">
+                <h5 class="modal-title font-serif fw-semibold text-white" id="modalTitle"><i class="bi bi-plus-circle me-1"></i> Add Product</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <form id="productForm">
+                <div class="modal-body p-4">
+                    <input type="hidden" id="productId" value="">
+
+                    <div class="row g-3">
+                        <div class="col-md-7">
+                            <div class="mb-3">
+                                <label for="name" class="form-label fw-medium">Product Name <span class="text-danger">*</span></label>
+                                <input type="text" id="name" class="form-control" placeholder="e.g. Chana Sattu" required>
+                            </div>
+
+                            <div class="row g-2 mb-3">
+                                <div class="col-3">
+                                    <label for="price30g" class="form-label fw-medium">30g (₹) <span class="text-danger">*</span></label>
+                                    <input type="number" id="price30g" name="price30g" min="0" step="0.01" class="form-control" placeholder="15" required>
+                                </div>
+                                <div class="col-3">
+                                    <label for="price250g" class="form-label fw-medium">250g (₹) <span class="text-danger">*</span></label>
+                                    <input type="number" id="price250g" class="form-control" placeholder="80" step="0.01" min="0" required>
+                                </div>
+                                <div class="col-3">
+                                    <label for="price500g" class="form-label fw-medium">500g (₹) <span class="text-danger">*</span></label>
+                                    <input type="number" id="price500g" class="form-control" placeholder="150" step="0.01" min="0" required>
+                                </div>
+                                <div class="col-3">
+                                    <label for="price1000g" class="form-label fw-medium">1000g (₹) <span class="text-danger">*</span></label>
+                                    <input type="number" id="price1000g" class="form-control" placeholder="280" step="0.01" min="0" required>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="imageUrl" class="form-label fw-medium">Image URL</label>
+                                <input type="url" id="imageUrl" class="form-control" placeholder="https://example.com/image.jpg">
+                            </div>
+                        </div>
+
+                        <div class="col-md-5">
+                            <label class="form-label fw-medium">Image Preview</label>
+                            <div class="preview-box">
+                                <img id="imagePreview" src="https://placehold.co/300x300?text=No+Image" alt="Preview" onerror="this.src='https://placehold.co/300x300?text=Invalid+Image'">
+                            </div>
+                        </div>
+
+                        <div class="col-12">
+                            <div class="mb-0">
+                                <label for="description" class="form-label fw-medium">Description</label>
+                                <textarea id="description" class="form-control" rows="3" placeholder="Enter product details or features..."></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer bg-light border-0">
+                    <button type="button" class="btn btn-outline-secondary rounded-pill px-4" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" id="submitBtn" class="btn-desimart"><i class="bi bi-check-lg me-1"></i> Save Product</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- ADD / EDIT ADVERTISEMENT MODAL -->
+<div class="modal fade" id="adModal" tabindex="-1" aria-labelledby="adModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content shadow">
+            <div class="modal-header bg-desimart">
+                <h5 class="modal-title font-serif fw-semibold text-white" id="adModalTitle"><i class="bi bi-megaphone me-1"></i> Manage Advertisement</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <form id="adForm">
+                <div class="modal-body p-4">
+                    <input type="hidden" id="adId" value="">
+
+                    <div class="row g-3">
+                        <div class="col-md-7">
+                            <div class="mb-3">
+                                <label for="adTitle" class="form-label fw-medium">Title <span class="text-danger">*</span></label>
+                                <input type="text" id="adTitle" class="form-control" placeholder="e.g. Traditional Chana Sattu" required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="adSubtitle" class="form-label fw-medium">Subtitle / Kicker</label>
+                                <input type="text" id="adSubtitle" class="form-control" placeholder="e.g. Pure • Natural">
+                            </div>
+
+                            <div class="row g-2 mb-3">
+                                <div class="col-md-6">
+                                    <label for="adButtonText" class="form-label fw-medium">Button Text</label>
+                                    <input type="text" id="adButtonText" class="form-control" placeholder="Shop Now">
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="adButtonUrl" class="form-label fw-medium">Button URL</label>
+                                    <input type="text" id="adButtonUrl" class="form-control" placeholder="#products">
+                                </div>
+                            </div>
+
+                            <div class="row g-2 mb-3">
+                                <div class="col-md-6">
+                                    <label for="adDisplayOrder" class="form-label fw-medium">Display Order</label>
+                                    <input type="number" id="adDisplayOrder" class="form-control" value="0">
+                                </div>
+                                <div class="col-md-6 d-flex align-items-center pt-4">
+                                    <div class="form-check form-switch">
+                                        <input class="form-check-input" type="checkbox" id="adActive" checked style="transform: scale(1.2);">
+                                        <label class="form-check-label fw-medium ms-2" for="adActive">Active / Visible</label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="adImageUrl" class="form-label fw-medium">Image URL</label>
+                                <input type="url" id="adImageUrl" class="form-control" placeholder="https://example.com/ad.jpg">
+                            </div>
+                        </div>
+
+                        <div class="col-md-5">
+                            <label class="form-label fw-medium">Image Preview</label>
+                            <div class="preview-box">
+                                <img id="adImagePreview" src="https://placehold.co/300x300?text=No+Image" alt="Preview" onerror="this.src='https://placehold.co/300x300?text=Invalid+Image'">
+                            </div>
+                        </div>
+
+                        <div class="col-12">
+                            <div class="mb-0">
+                                <label for="adDescription" class="form-label fw-medium">Description</label>
+                                <textarea id="adDescription" class="form-control" rows="2" placeholder="Short description..."></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer bg-light border-0">
+                    <button type="button" class="btn btn-outline-secondary rounded-pill px-4" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" id="submitAdBtn" class="btn-desimart"><i class="bi bi-check-lg me-1"></i> Save Advertisement</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- VIEW ORDER DETAILS MODAL -->
+<div class="modal fade" id="orderDetailsModal" tabindex="-1" aria-labelledby="orderDetailsModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content shadow">
+            <div class="modal-header bg-desimart">
+                <h5 class="modal-title font-serif fw-semibold text-white" id="orderDetailsModalTitle"><i class="bi bi-receipt me-2"></i> Order Details</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body p-4" id="orderDetailsBody">
+                <div class="text-center py-4">
+                    <div class="spinner-border text-success" role="status" style="color: var(--brand-primary) !important;"></div>
+                    <p class="text-muted mt-2 mb-0">Fetching order details...</p>
+                </div>
+            </div>
+            <div class="modal-footer bg-light border-0">
+                <button type="button" class="btn btn-secondary rounded-pill px-4" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- DELETE CONFIRMATION MODAL -->
+<div class="modal fade" id="deleteModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+        <div class="modal-content shadow">
+            <div class="modal-body text-center p-4">
+                <i class="bi bi-exclamation-triangle text-danger display-4"></i>
+                <h5 class="font-serif fw-bold mt-2">Delete Product?</h5>
+                <p class="text-muted fs-7 mb-4">Are you sure you want to delete this product? This action cannot be undone.</p>
+                <div class="d-flex justify-content-center gap-2">
+                    <button type="button" class="btn btn-light border px-3 rounded-pill" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" id="confirmDeleteBtn" class="btn btn-danger px-3 rounded-pill">Delete</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- DELETE AD CONFIRMATION MODAL -->
+<div class="modal fade" id="deleteAdModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+        <div class="modal-content shadow">
+            <div class="modal-body text-center p-4">
+                <i class="bi bi-exclamation-triangle text-danger display-4"></i>
+                <h5 class="font-serif fw-bold mt-2">Delete Advertisement?</h5>
+                <p class="text-muted fs-7 mb-4">Are you sure you want to delete this advertisement? This action cannot be undone.</p>
+                <div class="d-flex justify-content-center gap-2">
+                    <button type="button" class="btn btn-light border px-3 rounded-pill" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" id="confirmDeleteAdBtn" class="btn btn-danger px-3 rounded-pill">Delete</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- TOAST CONTAINER -->
+<div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 1080;">
+    <div id="liveToast" class="toast align-items-center text-white border-0" role="alert" aria-live="assertive" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body fs-7" id="toastMessage">Notification message</div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+let allProducts = [];
+let allOrders = [];
+let allReviews = [];
+let allAdvertisements = [];
+
+let productModalInstance = null;
+let adModalInstance = null;
+let orderDetailsModalInstance = null;
+let deleteModalInstance = null;
+let deleteAdModalInstance = null;
+let toastInstance = null;
+
+let pendingDeleteId = null;
+let pendingDeleteAdId = null;
+
+const PLACEHOLDER_IMG = "https://placehold.co/100x100?text=No+Image";
+
+function sanitizeImageUrl(url) {
+    if (!url) return PLACEHOLDER_IMG;
+    try {
+        const parsed = new URL(url, window.location.origin);
+        if (parsed.protocol === "http:" || parsed.protocol === "https:") {
+            return parsed.href;
+        }
+        return PLACEHOLDER_IMG;
+    } catch {
+        return PLACEHOLDER_IMG;
+    }
+}
+
+async function checkAdminAccess() {
+    try {
+        const response = await fetch("/api/auth/me", {
+            method: "GET",
+            credentials: "same-origin"
+        });
+
+        if (response.status === 401) {
+            alert("Please login to access the admin panel.");
+            window.location.href = "login.html";
+            return false;
+        }
+
+        if (!response.ok) {
+            alert("Unable to verify your account.");
+            window.location.href = "index.html";
+            return false;
+        }
+
+        const user = await response.json();
+        if (!user.role || user.role.toUpperCase() !== "ADMIN") {
+            alert("Access denied. Admin access required.");
+            window.location.href = "index.html";
+            return false;
+        }
+
+        return true;
+    } catch (error) {
+        console.error("Admin access check failed:", error);
+        alert("Unable to verify admin access.");
+        window.location.href = "index.html";
+        return false;
+    }
+}
+
+document.addEventListener("DOMContentLoaded", async () => {
+    const isAdmin = await checkAdminAccess();
+    if (!isAdmin) return;
+
+    const productModalEl = document.getElementById("productModal");
+    if (productModalEl) productModalInstance = new bootstrap.Modal(productModalEl);
+
+    const adModalEl = document.getElementById("adModal");
+    if (adModalEl) adModalInstance = new bootstrap.Modal(adModalEl);
+
+    const orderModalEl = document.getElementById("orderDetailsModal");
+    if (orderModalEl) orderDetailsModalInstance = new bootstrap.Modal(orderModalEl);
+
+    const deleteModalEl = document.getElementById("deleteModal");
+    if (deleteModalEl) deleteModalInstance = new bootstrap.Modal(deleteModalEl);
+
+    const deleteAdModalEl = document.getElementById("deleteAdModal");
+    if (deleteAdModalEl) deleteAdModalInstance = new bootstrap.Modal(deleteAdModalEl);
+
+    const toastEl = document.getElementById("liveToast");
+    if (toastEl) toastInstance = new bootstrap.Toast(toastEl);
+
+    const searchInput = document.getElementById("searchInput");
+    if (searchInput) searchInput.addEventListener("input", applyFilterAndSearch);
+
+    const filterSelect = document.getElementById("filterSelect");
+    if (filterSelect) filterSelect.addEventListener("change", applyFilterAndSearch);
+
+    const productForm = document.getElementById("productForm");
+    if (productForm) productForm.addEventListener("submit", handleFormSubmit);
+
+    const adForm = document.getElementById("adForm");
+    if (adForm) adForm.addEventListener("submit", handleAdFormSubmit);
+
+    const confirmDeleteBtn = document.getElementById("confirmDeleteBtn");
+    if (confirmDeleteBtn) confirmDeleteBtn.addEventListener("click", executeDelete);
+
+    const confirmDeleteAdBtn = document.getElementById("confirmDeleteAdBtn");
+    if (confirmDeleteAdBtn) confirmDeleteAdBtn.addEventListener("click", executeDeleteAd);
+
+    const imageUrlInput = document.getElementById("imageUrl");
+    if (imageUrlInput) {
+        imageUrlInput.addEventListener("input", (e) => {
+            const preview = document.getElementById("imagePreview");
+            if (preview) {
+                preview.src = sanitizeImageUrl(e.target.value.trim());
+            }
+        });
+    }
+
+    const adImageUrlInput = document.getElementById("adImageUrl");
+    if (adImageUrlInput) {
+        adImageUrlInput.addEventListener("input", (e) => {
+            const preview = document.getElementById("adImagePreview");
+            if (preview) {
+                preview.src = sanitizeImageUrl(e.target.value.trim());
+            }
+        });
+    }
+
+    loadProducts();
+    loadAdvertisements();
+    loadOrders();
+    loadReviews();
+});
+
+function escapeHtml(value) {
+    if (value === null || value === undefined) return "";
+    return String(value)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+}
+
+function showToast(message, type = "success") {
+    const toastEl = document.getElementById("liveToast");
+    const toastMessage = document.getElementById("toastMessage");
+    if (!toastEl || !toastMessage || !toastInstance) return;
+
+    toastEl.className = `toast align-items-center text-white border-0 bg-${type === "success" ? "success" : "danger"}`;
+    toastMessage.textContent = message;
+    toastInstance.show();
+}
+
+/* ==========================================================================
+   PRODUCT DATA FETCHING & RENDERING
+   ========================================================================== */
+async function loadProducts() {
+    const table = document.getElementById("productTable");
+    const refreshBtn = document.getElementById("refreshBtn");
+
+    if (!table) return;
+    if (refreshBtn) refreshBtn.disabled = true;
+
+    table.innerHTML = `
+        <tr>
+            <td colspan="9" class="text-center py-5">
+                <div class="spinner-border text-success" role="status" style="color: var(--brand-primary) !important;"></div>
+                <div class="mt-2 text-muted fs-7">Loading catalog data...</div>
+            </td>
+        </tr>
+    `;
+
+    try {
+        const response = await fetch("/api/products");
+        if (!response.ok) throw new Error("Server responded with error status");
+
+        allProducts = await response.json();
+        calculateStatistics(allProducts);
+        applyFilterAndSearch();
+    } catch (error) {
+        console.error("Error loading products:", error);
+        table.innerHTML = `
+            <tr>
+                <td colspan="9" class="text-center text-danger py-5">
+                    <i class="bi bi-exclamation-circle fs-3 d-block mb-2"></i>
+                    Unable to load products. Please check server connectivity.
+                </td>
+            </tr>
+        `;
+        showToast("Failed to connect to product service.", "danger");
+    } finally {
+        if (refreshBtn) refreshBtn.disabled = false;
+    }
+}
+
+function calculateStatistics(products) {
+    const total = products.length;
+    let available = 0;
+    let allValidPrices = [];
+
+    products.forEach(p => {
+        const p30 = Number(p.price30g);
+        const p250 = Number(p.price250g);
+        const p500 = Number(p.price500g);
+        const p1000 = Number(p.price1000g);
+
+        if (!isNaN(p30) && p30 >= 0) allValidPrices.push(p30);
+        if (!isNaN(p250) && p250 >= 0) allValidPrices.push(p250);
+        if (!isNaN(p500) && p500 >= 0) allValidPrices.push(p500);
+        if (!isNaN(p1000) && p1000 >= 0) allValidPrices.push(p1000);
+
+        if ((!isNaN(p30) && p30 > 0) || (!isNaN(p250) && p250 > 0) || (!isNaN(p500) && p500 > 0) || (!isNaN(p1000) && p1000 > 0)) {
+            available++;
+        }
+    });
+
+    let avg = 0;
+    let max = 0;
+
+    if (allValidPrices.length > 0) {
+        const sum = allValidPrices.reduce((acc, val) => acc + val, 0);
+        avg = sum / allValidPrices.length;
+        max = Math.max(...allValidPrices);
+    }
+
+    const totalEl = document.getElementById("statTotalProducts");
+    const availEl = document.getElementById("statAvailableProducts");
+    const avgEl = document.getElementById("statAvgPrice");
+    const maxEl = document.getElementById("statMaxPrice");
+
+    if (totalEl) totalEl.textContent = total;
+    if (availEl) availEl.textContent = available;
+    if (avgEl) avgEl.textContent = `₹${avg.toFixed(2)}`;
+    if (maxEl) maxEl.textContent = `₹${max.toFixed(2)}`;
+}
+
+function applyFilterAndSearch() {
+    const searchInput = document.getElementById("searchInput");
+    const filterSelect = document.getElementById("filterSelect");
+
+    const searchVal = searchInput ? searchInput.value.toLowerCase().trim() : "";
+    const filterVal = filterSelect ? filterSelect.value : "all";
+
+    let result = allProducts.filter(p => {
+        const nameMatch = p.name ? p.name.toLowerCase().includes(searchVal) : false;
+        const descMatch = p.description ? p.description.toLowerCase().includes(searchVal) : false;
+        return nameMatch || descMatch;
+    });
+
+    switch (filterVal) {
+        case "price-low":
+            result.sort((a, b) => (a.price500g || 0) - (b.price500g || 0));
+            break;
+        case "price-high":
+            result.sort((a, b) => (b.price500g || 0) - (a.price500g || 0));
+            break;
+        case "name-az":
+            result.sort((a, b) => (a.name || "").localeCompare(b.name || ""));
+            break;
+        case "name-za":
+            result.sort((a, b) => (b.name || "").localeCompare(a.name || ""));
+            break;
+    }
+
+    renderTable(result);
+}
+
+function renderTable(products) {
+    const table = document.getElementById("productTable");
+    if (!table) return;
+
+    if (products.length === 0) {
+        table.innerHTML = `
+            <tr>
+                <td colspan="9" class="text-center text-muted py-5">
+                    <i class="bi bi-inbox fs-3 d-block mb-2"></i>
+                    No products found matching criteria.
+                </td>
+            </tr>
+        `;
+        return;
+    }
+
+    table.innerHTML = products.map(product => {
+        const safeImg = sanitizeImageUrl(product.imageUrl);
+        const p30 = product.price30g != null ? `₹${Number(product.price30g).toFixed(2)}` : '<span class="text-muted">N/A</span>';
+        const p250 = product.price250g != null ? `₹${Number(product.price250g).toFixed(2)}` : '<span class="text-muted">N/A</span>';
+        const p500 = product.price500g != null ? `₹${Number(product.price500g).toFixed(2)}` : '<span class="text-muted">N/A</span>';
+        const p1000 = product.price1000g != null ? `₹${Number(product.price1000g).toFixed(2)}` : '<span class="text-muted">N/A</span>';
+
+        return `
+            <tr>
+                <td class="ps-3">
+                    <img src="${safeImg}" 
+                         class="product-img-thumb" 
+                         alt="${escapeHtml(product.name)}"
+                         onerror="this.src='${PLACEHOLDER_IMG}'">
+                </td>
+                <td><span class="badge bg-surface-alt text-primary-dark border" style="border-color: var(--brand-border) !important;">#${product.id}</span></td>
+                <td><div class="fw-semibold text-dark">${escapeHtml(product.name)}</div></td>
+                <td>
+                    <div class="text-muted fs-7 text-truncate" style="max-width: 200px;">
+                        ${product.description ? escapeHtml(product.description) : '<em class="opacity-50">No description</em>'}
+                    </div>
+                </td>
+                <td class="fw-semibold text-dark">${p30}</td>
+                <td class="fw-semibold text-dark">${p250}</td>
+                <td class="fw-bold text-success">${p500}</td>
+                <td class="fw-semibold text-dark">${p1000}</td>
+                <td class="text-end pe-3">
+                    <button class="btn btn-sm btn-outline-success me-1 rounded-circle" onclick="openEditModal(${product.id})" title="Edit Product">
+                        <i class="bi bi-pencil"></i>
+                    </button>
+                    <button class="btn btn-sm btn-outline-danger rounded-circle" onclick="promptDelete(${product.id})" title="Delete Product">
+                        <i class="bi bi-trash"></i>
+                    </button>
+                </td>
+            </tr>
+        `;
+    }).join("");
+}
+
+function openAddProductModal() {
+    const form = document.getElementById("productForm");
+    if (form) form.reset();
+
+    const productId = document.getElementById("productId");
+    if (productId) productId.value = "";
+
+    const title = document.getElementById("modalTitle");
+    if (title) title.innerHTML = `<i class="bi bi-plus-circle me-1"></i> Add Product`;
+
+    const submitBtn = document.getElementById("submitBtn");
+    if (submitBtn) submitBtn.innerHTML = `<i class="bi bi-check-lg me-1"></i> Add Product`;
+
+    const preview = document.getElementById("imagePreview");
+    if (preview) preview.src = "https://placehold.co/300x300?text=No+Image";
+
+    if (productModalInstance) productModalInstance.show();
+}
+
+async function openEditModal(id) {
+    try {
+        const response = await fetch(`/api/products/${id}`);
+        if (!response.ok) throw new Error("Could not retrieve product details");
+
+        const product = await response.json();
+
+        document.getElementById("productId").value = product.id;
+        document.getElementById("name").value = product.name || "";
+        document.getElementById("price30g").value = product.price30g ?? "";
+        document.getElementById("price250g").value = product.price250g ?? "";
+        document.getElementById("price500g").value = product.price500g ?? "";
+        document.getElementById("price1000g").value = product.price1000g ?? "";
+        document.getElementById("imageUrl").value = product.imageUrl || "";
+        document.getElementById("description").value = product.description || "";
+
+        const title = document.getElementById("modalTitle");
+        if (title) title.innerHTML = `<i class="bi bi-pencil-square me-1"></i> Edit Product (#${product.id})`;
+
+        const submitBtn = document.getElementById("submitBtn");
+        if (submitBtn) submitBtn.innerHTML = `<i class="bi bi-check-lg me-1"></i> Update Product`;
+
+        const preview = document.getElementById("imagePreview");
+        if (preview) {
+            preview.src = sanitizeImageUrl(product.imageUrl);
+        }
+
+        if (productModalInstance) productModalInstance.show();
+    } catch (error) {
+        console.error("Error opening edit modal:", error);
+        showToast("Unable to load product data for editing.", "danger");
+    }
+}
+
+async function handleFormSubmit(event) {
+    event.preventDefault();
+
+    const submitBtn = document.getElementById("submitBtn");
+    const productIdVal = document.getElementById("productId").value;
+    const isEdit = productIdVal !== "";
+
+    const p30 = Number(document.getElementById("price30g").value);
+    const p250 = parseFloat(document.getElementById("price250g").value);
+    const p500 = parseFloat(document.getElementById("price500g").value);
+    const p1000 = parseFloat(document.getElementById("price1000g").value);
+
+    if (!Number.isFinite(p30) || p30 < 0) {
+        alert("Please enter a valid 30g price.");
+        return;
+    }
+
+    if (isNaN(p250) || p250 < 0 || isNaN(p500) || p500 < 0 || isNaN(p1000) || p1000 < 0) {
+        showToast("Please enter valid positive pricing for all weights.", "danger");
+        return;
+    }
+
+    const productPayload = {
+        name: document.getElementById("name").value.trim(),
+        price30g: p30,
+        price250g: p250,
+        price500g: p500,
+        price1000g: p1000,
+        imageUrl: document.getElementById("imageUrl").value.trim(),
+        description: document.getElementById("description").value.trim()
+    };
+
+    if (!productPayload.name) {
+        showToast("Please enter a valid product name.", "danger");
+        return;
+    }
+
+    const url = isEdit ? `/api/products/${productIdVal}` : "/api/products";
+    const method = isEdit ? "PUT" : "POST";
+
+    if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = `<span class="spinner-border spinner-border-sm me-1"></span> Saving...`;
+    }
+
+    try {
+        const response = await fetch(url, {
+            method: method,
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(productPayload)
+        });
+
+        if (!response.ok) {
+            const errText = await response.text();
+            throw new Error(errText || "Failed to save product");
+        }
+
+        if (productModalInstance) productModalInstance.hide();
+        showToast(`Product ${isEdit ? "updated" : "added"} successfully.`, "success");
+        loadProducts();
+    } catch (error) {
+        console.error("Save error:", error);
+        showToast(error.message || `Failed to ${isEdit ? "update" : "create"} product.`, "danger");
+    } finally {
+        if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = `<i class="bi bi-check-lg me-1"></i> ${isEdit ? "Update" : "Save"} Product`;
+        }
+    }
+}
+
+function promptDelete(id) {
+    pendingDeleteId = id;
+    if (deleteModalInstance) deleteModalInstance.show();
+}
+
+async function executeDelete() {
+    if (!pendingDeleteId) return;
+
+    const confirmBtn = document.getElementById("confirmDeleteBtn");
+    if (confirmBtn) {
+        confirmBtn.disabled = true;
+        confirmBtn.innerHTML = `<span class="spinner-border spinner-border-sm me-1"></span> Deleting...`;
+    }
+
+    try {
+        const response = await fetch(`/api/products/${pendingDeleteId}`, {
+            method: "DELETE"
+        });
+
+        if (!response.ok) throw new Error("Deletion failed");
+
+        if (deleteModalInstance) deleteModalInstance.hide();
+        showToast("Product deleted successfully.", "success");
+        loadProducts();
+    } catch (error) {
+        console.error("Delete error:", error);
+        showToast("Unable to delete product.", "danger");
+    } finally {
+        if (confirmBtn) {
+            confirmBtn.disabled = false;
+            confirmBtn.innerHTML = "Delete";
+        }
+        pendingDeleteId = null;
+    }
+}
+
+/* ==========================================================================
+   ADVERTISEMENTS MANAGEMENT
+   ========================================================================== */
+async function loadAdvertisements() {
+    const tbody = document.getElementById("advertisementsTableBody");
+    if (!tbody) return;
+
+    tbody.innerHTML = `
+        <tr>
+            <td colspan="6" class="text-center py-5">
+                <div class="spinner-border text-success" role="status" style="color: var(--brand-primary) !important;"></div>
+                <div class="mt-2 text-muted fs-7">Loading advertisements...</div>
+            </td>
+        </tr>
+    `;
+
+    try {
+        const response = await fetch("/api/advertisements");
+        if (!response.ok) throw new Error("Failed to load advertisements");
+
+        allAdvertisements = await response.json();
+        renderAdvertisements(allAdvertisements);
+    } catch (error) {
+        console.error("Error loading advertisements:", error);
+        tbody.innerHTML = `
+            <tr>
+                <td colspan="6" class="text-center text-danger py-5">
+                    <i class="bi bi-exclamation-circle fs-3 d-block mb-2"></i>
+                    Unable to load advertisements.
+                </td>
+            </tr>
+        `;
+    }
+}
+
+function renderAdvertisements(ads) {
+    const tbody = document.getElementById("advertisementsTableBody");
+    if (!tbody) return;
+
+    if (!ads || ads.length === 0) {
+        tbody.innerHTML = `
+            <tr>
+                <td colspan="6" class="text-center text-muted py-5">
+                    <i class="bi bi-megaphone fs-1 opacity-50 d-block mb-2"></i>
+                    <p class="mb-0">No advertisements found.</p>
+                </td>
+            </tr>
+        `;
+        return;
+    }
+
+    tbody.innerHTML = ads.map(ad => {
+        const safeImg = sanitizeImageUrl(ad.imageUrl);
+        const title = ad.title || "Untitled Ad";
+        const subtitle = ad.subtitle || "";
+        const btnText = ad.buttonText || "-";
+        const btnUrl = ad.buttonUrl || "-";
+        const order = ad.displayOrder ?? 0;
+        const isActive = ad.active !== false;
+
+        return `
+            <tr>
+                <td class="ps-3">
+                    <img src="${safeImg}" 
+                         class="product-img-thumb" 
+                         alt="${escapeHtml(title)}"
+                         onerror="this.src='${PLACEHOLDER_IMG}'">
+                </td>
+                <td>
+                    <div class="fw-semibold text-dark">${escapeHtml(title)}</div>
+                    ${subtitle ? `<small class="text-muted">${escapeHtml(subtitle)}</small>` : ''}
+                </td>
+                <td>
+                    <div class="small fw-semibold text-dark">${escapeHtml(btnText)}</div>
+                    <small class="text-muted text-truncate d-inline-block" style="max-width: 180px;">${escapeHtml(btnUrl)}</small>
+                </td>
+                <td>
+                    <span class="badge bg-surface-alt text-primary-dark border" style="border-color: var(--brand-border) !important;">${order}</span>
+                </td>
+                <td>
+                    ${isActive ? '<span class="badge bg-success">Active</span>' : '<span class="badge bg-secondary">Inactive</span>'}
+                </td>
+                <td class="text-end pe-3">
+                    <button class="btn btn-sm btn-outline-success me-1 rounded-circle" onclick="openEditAdModal(${ad.id})" title="Edit Ad">
+                        <i class="bi bi-pencil"></i>
+                    </button>
+                    <button class="btn btn-sm btn-outline-danger rounded-circle" onclick="promptDeleteAd(${ad.id})" title="Delete Ad">
+                        <i class="bi bi-trash"></i>
+                    </button>
+                </td>
+            </tr>
+        `;
+    }).join("");
+}
+
+function openAddAdModal() {
+    const form = document.getElementById("adForm");
+    if (form) form.reset();
+
+    document.getElementById("adId").value = "";
+    document.getElementById("adModalTitle").innerHTML = `<i class="bi bi-megaphone me-1"></i> Create Advertisement`;
+    document.getElementById("submitAdBtn").innerHTML = `<i class="bi bi-check-lg me-1"></i> Save Advertisement`;
+    document.getElementById("adImagePreview").src = "https://placehold.co/300x300?text=No+Image";
+    document.getElementById("adActive").checked = true;
+    document.getElementById("adDisplayOrder").value = "0";
+
+    if (adModalInstance) adModalInstance.show();
+}
+
+async function openEditAdModal(id) {
+    const ad = allAdvertisements.find(a => String(a.id) === String(id));
+    if (!ad) return;
+
+    document.getElementById("adId").value = ad.id;
+    document.getElementById("adTitle").value = ad.title || "";
+    document.getElementById("adSubtitle").value = ad.subtitle || "";
+    document.getElementById("adButtonText").value = ad.buttonText || "";
+    document.getElementById("adButtonUrl").value = ad.buttonUrl || "";
+    document.getElementById("adDisplayOrder").value = ad.displayOrder ?? 0;
+    document.getElementById("adActive").checked = ad.active !== false;
+    document.getElementById("adImageUrl").value = ad.imageUrl || "";
+    document.getElementById("adDescription").value = ad.description || "";
+
+    document.getElementById("adModalTitle").innerHTML = `<i class="bi bi-pencil-square me-1"></i> Edit Advertisement (#${ad.id})`;
+    document.getElementById("submitAdBtn").innerHTML = `<i class="bi bi-check-lg me-1"></i> Update Advertisement`;
+    document.getElementById("adImagePreview").src = sanitizeImageUrl(ad.imageUrl);
+
+    if (adModalInstance) adModalInstance.show();
+}
+
+async function handleAdFormSubmit(event) {
+    event.preventDefault();
+
+    const submitBtn = document.getElementById("submitAdBtn");
+    const adIdVal = document.getElementById("adId").value;
+    const isEdit = adIdVal !== "";
+
+    const payload = {
+        title: document.getElementById("adTitle").value.trim(),
+        subtitle: document.getElementById("adSubtitle").value.trim(),
+        description: document.getElementById("adDescription").value.trim(),
+        imageUrl: document.getElementById("adImageUrl").value.trim(),
+        buttonText: document.getElementById("adButtonText").value.trim(),
+        buttonUrl: document.getElementById("adButtonUrl").value.trim(),
+        displayOrder: parseInt(document.getElementById("adDisplayOrder").value) || 0,
+        active: document.getElementById("adActive").checked
+    };
+
+    if (!payload.title) {
+        showToast("Please enter an advertisement title.", "danger");
+        return;
+    }
+
+    const url = isEdit ? `/api/advertisements/${adIdVal}` : "/api/advertisements";
+    const method = isEdit ? "PUT" : "POST";
+
+    if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = `<span class="spinner-border spinner-border-sm me-1"></span> Saving...`;
+    }
+
+    try {
+        const response = await fetch(url, {
+            method: method,
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+        });
+
+        if (!response.ok) {
+            throw new Error("Failed to save advertisement");
+        }
+
+        if (adModalInstance) adModalInstance.hide();
+        showToast(`Advertisement ${isEdit ? "updated" : "created"} successfully.`, "success");
+        loadAdvertisements();
+    } catch (error) {
+        console.error("Ad save error:", error);
+        showToast("Unable to save advertisement.", "danger");
+    } finally {
+        if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = `<i class="bi bi-check-lg me-1"></i> ${isEdit ? "Update" : "Save"} Advertisement`;
+        }
+    }
+}
+
+function promptDeleteAd(id) {
+    pendingDeleteAdId = id;
+    if (deleteAdModalInstance) deleteAdModalInstance.show();
+}
+
+async function executeDeleteAd() {
+    if (!pendingDeleteAdId) return;
+
+    const confirmBtn = document.getElementById("confirmDeleteAdBtn");
+    if (confirmBtn) {
+        confirmBtn.disabled = true;
+        confirmBtn.innerHTML = `<span class="spinner-border spinner-border-sm me-1"></span> Deleting...`;
+    }
+
+    try {
+        const response = await fetch(`/api/advertisements/${pendingDeleteAdId}`, {
+            method: "DELETE"
+        });
+
+        if (!response.ok) throw new Error("Deletion failed");
+
+        if (deleteAdModalInstance) deleteAdModalInstance.hide();
+        showToast("Advertisement deleted successfully.", "success");
+        loadAdvertisements();
+    } catch (error) {
+        console.error("Ad delete error:", error);
+        showToast("Unable to delete advertisement.", "danger");
+    } finally {
+        if (confirmBtn) {
+            confirmBtn.disabled = false;
+            confirmBtn.innerHTML = "Delete";
+        }
+        pendingDeleteAdId = null;
+    }
+}
+
+/* ==========================================================================
+   ORDERS MANAGEMENT
+   ========================================================================== */
+async function loadOrders() {
+    const tbody = document.getElementById("ordersTableBody");
+    const refreshBtn = document.getElementById("refreshOrdersBtn");
+
+    if (!tbody) return;
+    if (refreshBtn) refreshBtn.disabled = true;
+
+    tbody.innerHTML = `
+        <tr>
+            <td colspan="9" class="text-center py-5">
+                <div class="spinner-border text-success" role="status" style="color: var(--brand-primary) !important;"></div>
+                <p class="text-muted mt-2 mb-0">Loading orders...</p>
+            </td>
+        </tr>
+    `;
+
+    try {
+        const response = await fetch("/api/orders");
+        if (!response.ok) {
+            throw new Error("Failed to load orders");
+        }
+
+        allOrders = await response.json();
+        updateOrderStatistics();
+        applyOrderFilterAndSearch();
+    } catch (error) {
+        console.error("Error fetching orders:", error);
+        tbody.innerHTML = `
+            <tr>
+                <td colspan="9" class="text-center text-danger py-5">
+                    <i class="bi bi-exclamation-circle fs-3 d-block mb-2"></i>
+                    Unable to load orders.
+                </td>
+            </tr>
+        `;
+        showToast("Unable to load orders.", "danger");
+    } finally {
+        if (refreshBtn) refreshBtn.disabled = false;
+    }
+}
+
+function updateOrderStatistics() {
+    const totalOrders = allOrders.length;
+
+    const totalSales = allOrders.reduce((sum, order) => {
+        const amount = Number(
+            order.totalAmount ??
+            order.amount ??
+            order.total ??
+            order.price ??
+            order.grandTotal ??
+            0
+        );
+        return sum + (isNaN(amount) ? 0 : amount);
+    }, 0);
+
+    const todayStr = new Date().toDateString();
+
+    const todayOrders = allOrders.filter(order => {
+        const rawDate =
+            order.orderDate ||
+            order.date ||
+            order.createdAt ||
+            order.timestamp ||
+            order.createdDate;
+
+        if (!rawDate) return false;
+        const date = new Date(rawDate);
+        return !isNaN(date.getTime()) && date.toDateString() === todayStr;
+    }).length;
+
+    const totalOrdersEl = document.getElementById("totalOrders");
+    const totalSalesEl = document.getElementById("totalSales");
+    const todayOrdersEl = document.getElementById("todayOrders");
+
+    if (totalOrdersEl) totalOrdersEl.textContent = totalOrders;
+    if (totalSalesEl) totalSalesEl.textContent = "₹" + totalSales.toFixed(2);
+    if (todayOrdersEl) todayOrdersEl.textContent = todayOrders;
+}
+
+function applyOrderFilterAndSearch() {
+    const searchInput = document.getElementById("orderSearchInput");
+    const statusSelect = document.getElementById("orderStatusFilter");
+
+    const searchVal = searchInput ? searchInput.value.toLowerCase().trim() : "";
+    const statusVal = statusSelect ? statusSelect.value : "all";
+
+    let filtered = allOrders.filter(order => {
+        const id = String(order.id ?? order.orderId ?? "").toLowerCase();
+        const customerName = (order.customerName || order.name || order.customer || order.userName || "").toLowerCase();
+        const mobile = (order.mobile || order.phone || order.mobileNumber || order.contact || "").toLowerCase();
+        const status = order.status || "Pending";
+
+        const matchesSearch = searchVal === "" ||
+            id.includes(searchVal) ||
+            customerName.includes(searchVal) ||
+            mobile.includes(searchVal);
+
+        const matchesStatus = statusVal === "all" || status === statusVal;
+
+        return matchesSearch && matchesStatus;
+    });
+
+    renderOrders(filtered, searchVal !== "" || statusVal !== "all");
+}
+
+function clearOrderFilters() {
+    const searchInput = document.getElementById("orderSearchInput");
+    const statusSelect = document.getElementById("orderStatusFilter");
+
+    if (searchInput) searchInput.value = "";
+    if (statusSelect) statusSelect.value = "all";
+
+    applyOrderFilterAndSearch();
+}
+
+function renderOrders(ordersToRender = allOrders, isFiltered = false) {
+    const tbody = document.getElementById("ordersTableBody");
+    if (!tbody) return;
+
+    if (!ordersToRender || ordersToRender.length === 0) {
+        tbody.innerHTML = `
+            <tr>
+                <td colspan="9" class="text-center text-muted py-5">
+                    <i class="bi bi-${isFiltered ? 'search' : 'bag-x'} fs-1 opacity-50 d-block mb-2"></i>
+                    <p class="mb-0">${isFiltered ? 'No orders match your filters.' : 'No orders found.'}</p>
+                </td>
+            </tr>
+        `;
+        return;
+    }
+
+    tbody.innerHTML = ordersToRender.map(order => {
+        const id = order.id ?? order.orderId ?? "-";
+        const customerName = order.customerName || order.name || order.customer || order.userName || "N/A";
+        const mobile = order.mobile || order.phone || order.mobileNumber || order.contact || "N/A";
+        const city = order.city || "";
+        const state = order.state || "";
+        const location = (city && state) ? `${city}, ${state}` : (city || state || "-");
+        const totalAmount = Number(order.totalAmount ?? order.amount ?? order.total ?? order.price ?? order.grandTotal ?? 0);
+        const rawDate = order.orderDate || order.date || order.createdAt || order.timestamp || order.createdDate;
+        const parsedDate = rawDate ? new Date(rawDate) : null;
+
+        let dateStr = "-";
+        if (parsedDate && !isNaN(parsedDate.getTime())) {
+            dateStr = parsedDate.toLocaleDateString("en-IN", {
+                day: "2-digit",
+                month: "short",
+                year: "numeric"
+            }) + ", " + parsedDate.toLocaleTimeString("en-IN", {
+                hour: "2-digit",
+                minute: "2-digit",
+                hour12: true
+            });
+        }
+
+        const status = order.status || "Pending";
+
+        const items = Array.isArray(order.items) ? order.items : (Array.isArray(order.orderItems) ? order.orderItems : []);
+        let totalItemsCount = 0;
+
+        if (items.length > 0) {
+            totalItemsCount = items.reduce((sum, item) => sum + Number(item.quantity || item.qty || 1), 0);
+        }
+
+        const itemsDisplay = totalItemsCount > 0
+            ? `${totalItemsCount} ${totalItemsCount === 1 ? 'item' : 'items'}`
+            : `-`;
+
+        return `
+            <tr>
+                <td class="ps-3">
+                    <span class="badge bg-surface-alt text-primary-dark border" style="border-color: var(--brand-border) !important;">
+                        #${escapeHtml(id)}
+                    </span>
+                </td>
+                <td class="fw-semibold text-nowrap">
+                    ${escapeHtml(customerName)}
+                </td>
+                <td class="text-nowrap">
+                    ${escapeHtml(mobile)}
+                </td>
+                <td class="text-nowrap">
+                    ${escapeHtml(location)}
+                </td>
+                <td class="text-nowrap">
+                    <span class="badge bg-surface-alt text-dark border fw-normal" style="border-color: var(--brand-border) !important;">${escapeHtml(itemsDisplay)}</span>
+                </td>
+                <td class="fw-bold text-primary-dark text-nowrap font-serif">
+                    ₹${isNaN(totalAmount) ? '0.00' : totalAmount.toFixed(2)}
+                </td>
+                <td class="text-nowrap">
+                    <small class="text-muted">
+                        ${escapeHtml(dateStr)}
+                    </small>
+                </td>
+                <td>
+                    <select class="form-select form-select-sm" style="width: 130px;" onchange="updateOrderStatus('${escapeHtml(id)}', this.value, this)">
+                        <option value="Pending" ${status === "Pending" ? "selected" : ""}>Pending</option>
+                        <option value="Confirmed" ${status === "Confirmed" ? "selected" : ""}>Confirmed</option>
+                        <option value="Shipped" ${status === "Shipped" ? "selected" : ""}>Shipped</option>
+                        <option value="Delivered" ${status === "Delivered" ? "selected" : ""}>Delivered</option>
+                        <option value="Cancelled" ${status === "Cancelled" ? "selected" : ""}>Cancelled</option>
+                    </select>
+                </td>
+                <td class="text-end pe-3">
+                    <button class="btn btn-sm btn-outline-success rounded-circle" onclick="viewOrder('${escapeHtml(id)}')" title="View Order Details">
+                        <i class="bi bi-eye"></i>
+                    </button>
+                </td>
+            </tr>
+        `;
+    }).join("");
+}
+
+async function viewOrder(id) {
+    const modalTitle = document.getElementById("orderDetailsModalTitle");
+    const modalBody = document.getElementById("orderDetailsBody");
+
+    if (!modalTitle || !modalBody) return;
+
+    modalTitle.innerHTML = `<i class="bi bi-receipt me-2"></i> Order #${escapeHtml(id)}`;
+    modalBody.innerHTML = `
+        <div class="text-center py-4">
+            <div class="spinner-border text-success" role="status" style="color: var(--brand-primary) !important;"></div>
+            <p class="text-muted mt-2 mb-0">Fetching order details...</p>
+        </div>
+    `;
+
+    if (orderDetailsModalInstance) orderDetailsModalInstance.show();
+
+    let order = null;
+
+    try {
+        const response = await fetch(`/api/orders/${id}`);
+        if (response.ok) {
+            order = await response.json();
+        }
+    } catch (e) {
+        console.warn("GET /api/orders/" + id + " unavailable, falling back to local dataset:", e);
+    }
+
+    if (!order) {
+        order = allOrders.find(o => String(o.id ?? o.orderId) === String(id));
+    }
+
+    if (!order) {
+        modalBody.innerHTML = `
+            <div class="text-center py-4 text-danger">
+                <i class="bi bi-exclamation-circle fs-3 d-block mb-2"></i>
+                Unable to load order details.
+            </div>
+        `;
+        return;
+    }
+
+    const orderId = order.id ?? order.orderId ?? id;
+    const customerName = order.customerName || order.name || order.customer || order.userName || "N/A";
+    const mobile = order.mobile || order.phone || order.mobileNumber || order.contact || "N/A";
+    const address = order.address || order.shippingAddress || order.fullAddress || "N/A";
+    const city = order.city || "";
+    const state = order.state || "";
+    const pincode = order.pincode || order.pinCode || order.zipCode || "";
+    const rawDate = order.orderDate || order.date || order.createdAt || order.timestamp || order.createdDate;
+    const parsedDate = rawDate ? new Date(rawDate) : null;
+
+    let formattedDate = "-";
+    if (parsedDate && !isNaN(parsedDate.getTime())) {
+        formattedDate = parsedDate.toLocaleDateString("en-IN", {
+            day: "2-digit",
+            month: "short",
+            year: "numeric"
+        }) + ", " + parsedDate.toLocaleTimeString("en-IN", {
+            hour: "2-digit",
+            minute: "2-digit",
+            hour12: true
+        });
+    }
+
+    const status = order.status || "Pending";
+
+    let statusBadgeClass = "bg-warning text-dark";
+    if (status === "Confirmed") statusBadgeClass = "bg-primary";
+    else if (status === "Shipped") statusBadgeClass = "bg-info text-dark";
+    else if (status === "Delivered") statusBadgeClass = "bg-success";
+    else if (status === "Cancelled") statusBadgeClass = "bg-danger";
+
+    const items = Array.isArray(order.items) ? order.items : (Array.isArray(order.orderItems) ? order.orderItems : []);
+
+    let calculatedSubtotal = 0;
+    let itemsHtml = "";
+
+    if (items.length > 0) {
+        itemsHtml = items.map(item => {
+            const isSamplePack = item.itemType === "SAMPLE_PACK" || item.type === "sample-pack";
+            const itemName = item.productName || item.name || item.title || "Product";
+            const qty = Number(item.quantity || item.qty || 1);
+            const unitPrice = Number(item.price || item.unitPrice || 0);
+            const subtotal = unitPrice * qty;
+            calculatedSubtotal += subtotal;
+
+            const imgUrl = sanitizeImageUrl(item.imageUrl);
+
+            let detailsHtml = '';
+            let displayName = itemName;
+            if (isSamplePack) {
+                const packSize = item.bundleSize || item.packSize || 16;
+                const modeText = (item.bundleType === 'SINGLE_FLAVOUR' || (item.items && item.items.length === 1)) ? 'Single Flavour' : 'Mixed Flavours';
+                displayName = 'Sattu Pack';
+                detailsHtml = `
+                    <div class="mt-1">
+                        <span class="badge bg-surface-alt text-primary-dark border" style="border-color: var(--brand-border) !important; font-size: 0.65rem;">${packSize} × 30g</span>
+                        <span class="text-muted small ms-1 fw-bold">· ${modeText}</span>
+                    </div>
+                `;
+                if (item.items && Array.isArray(item.items) && item.items.length > 0) {
+                    const itemsList = item.items.map(i => `${escapeHtml(i.flavour)} × ${i.quantity}`).join(', ');
+                    detailsHtml += `<div class="small text-muted mt-1" style="font-size: 0.7rem;"><i class="bi bi-box-seam me-1"></i>${itemsList}</div>`;
+                }
+            } else {
+                const weight = item.weight || "500g";
+                detailsHtml = `<div class="mt-1"><span class="badge bg-surface-alt text-primary-dark border" style="border-color: var(--brand-border) !important; font-size: 0.65rem;">${escapeHtml(weight)}</span> × ${qty}</div>`;
+            }
+
+            return `
+                <div class="d-flex align-items-center justify-content-between py-2 border-bottom" style="border-color: var(--brand-border) !important;">
+                    <div class="d-flex align-items-center gap-3">
+                        <img src="${escapeHtml(imgUrl)}"
+                             class="order-item-thumb"
+                             alt="${escapeHtml(displayName)}"
+                             onerror="this.onerror=null; this.src='${PLACEHOLDER_IMG}';">
+                        <div>
+                            <div class="fw-semibold font-serif text-primary-dark fs-7">${escapeHtml(displayName)}</div>
+                            ${detailsHtml}
+                        </div>
+                    </div>
+                    <div class="fw-bold font-serif text-primary-dark fs-7">₹${subtotal.toFixed(2)}</div>
+                </div>
+            `;
+        }).join("");
+    } else {
+        itemsHtml = `<div class="text-muted fs-7 py-3 text-center bg-surface-alt rounded border" style="border-color: var(--brand-border) !important;">No item details available for this order.</div>`;
+    }
+
+    const deliveryFee = calculatedSubtotal > 0 ? 50 : 0;
+    const computedGrandTotal = calculatedSubtotal + deliveryFee;
+
+    const rawTotal = order.totalAmount ?? order.amount ?? order.total ?? order.price ?? order.grandTotal;
+    const finalGrandTotal = (rawTotal !== undefined && rawTotal !== null && !isNaN(Number(rawTotal)) && Number(rawTotal) > 0)
+        ? Number(rawTotal)
+        : computedGrandTotal;
+
+    modalBody.innerHTML = `
+        <div class="mb-3 border-bottom pb-2" style="border-color: var(--brand-border) !important;">
+            <div class="row g-2 align-items-center">
+                <div class="col-6">
+                    <span class="text-muted fs-7">Order ID:</span>
+                    <div class="fw-bold font-serif fs-6">#${escapeHtml(orderId)}</div>
+                </div>
+                <div class="col-6 text-end">
+                    <span class="badge ${statusBadgeClass} fs-7">${escapeHtml(status)}</span>
+                    <div class="text-muted fs-8 mt-1">${escapeHtml(formattedDate)}</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <h6 class="font-serif fw-bold text-primary-dark border-bottom pb-1 fs-7"><i class="bi bi-person me-1"></i> Customer Information</h6>
+            <div class="row g-2 fs-7">
+                <div class="col-12"><span class="text-muted">Name:</span> <span class="fw-semibold ms-1">${escapeHtml(customerName)}</span></div>
+                <div class="col-12"><span class="text-muted">Mobile:</span> <span class="fw-semibold ms-1">${escapeHtml(mobile)}</span></div>
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <h6 class="font-serif fw-bold text-primary-dark border-bottom pb-1 fs-7"><i class="bi bi-geo-alt me-1"></i> Delivery Information</h6>
+            <div class="fs-7 text-muted bg-surface-alt p-2 rounded border" style="border-color: var(--brand-border) !important;">
+                <div>${escapeHtml(address)}</div>
+                <div>${escapeHtml([city, state, pincode].filter(Boolean).join(", "))}</div>
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <h6 class="font-serif fw-bold text-primary-dark border-bottom pb-1 fs-7"><i class="bi bi-bag me-1"></i> Order Items</h6>
+            ${itemsHtml}
+        </div>
+
+        <div class="bg-surface-alt p-3 rounded border fs-7" style="border-color: var(--brand-border) !important;">
+            <div class="d-flex justify-content-between mb-1 text-muted">
+                <span>Items Subtotal:</span>
+                <span class="fw-semibold text-dark">₹${calculatedSubtotal.toFixed(2)}</span>
+            </div>
+            <div class="d-flex justify-content-between mb-1 text-muted">
+                <span>Delivery:</span>
+                <span class="fw-semibold text-dark">₹${deliveryFee.toFixed(2)}</span>
+            </div>
+            <hr class="my-2" style="border-color: var(--brand-border) !important;">
+            <div class="d-flex justify-content-between align-items-center">
+                <span class="fw-bold font-serif fs-6 text-primary-dark">Grand Total:</span>
+                <span class="fw-bold font-serif fs-5 text-primary-dark">₹${finalGrandTotal.toFixed(2)}</span>
+            </div>
+        </div>
+    `;
+}
+
+async function updateOrderStatus(id, status, selectElement) {
+    const order = allOrders.find(o => String(o.id ?? o.orderId) === String(id));
+    const previousStatus = order ? order.status : null;
+
+    try {
+        const response = await fetch(
+            `/api/orders/${id}/status?status=${encodeURIComponent(status)}`,
+            { method: "PUT" }
+        );
+
+        if (!response.ok) {
+            throw new Error("Failed to update order status");
+        }
+
+        if (order) {
+            order.status = status;
+        }
+
+        updateOrderStatistics();
+        applyOrderFilterAndSearch();
+        showToast("Order status updated successfully.", "success");
+    } catch (error) {
+        console.error("Status update error:", error);
+        showToast("Unable to update order status.", "danger");
+
+        if (selectElement && previousStatus) {
+            selectElement.value = previousStatus;
+        }
+        loadOrders();
+    }
+}
+
+/* ==========================================================================
+   REVIEWS MANAGEMENT
+   ========================================================================== */
+async function loadReviews() {
+    const tbody = document.getElementById("reviewsTableBody");
+    const refreshBtn = document.getElementById("refreshReviewsBtn");
+
+    if (!tbody) return;
+    if (refreshBtn) refreshBtn.disabled = true;
+
+    tbody.innerHTML = `
+        <tr>
+            <td colspan="7" class="text-center py-5">
+                <div class="spinner-border text-success" role="status" style="color: var(--brand-primary) !important;"></div>
+                <p class="text-muted mt-2 mb-0">Loading reviews...</p>
+            </td>
+        </tr>
+    `;
+
+    try {
+        let approvedOrAll = [];
+        let pending = [];
+
+        try {
+            const res1 = await fetch("/api/reviews");
+            if (res1.ok) {
+                approvedOrAll = await res1.json();
+            }
+        } catch (e) {
+            console.warn("Could not fetch /api/reviews:", e);
+        }
+
+        try {
+            const res2 = await fetch("/api/reviews/admin/pending");
+            if (res2.ok) {
+                pending = await res2.json();
+            }
+        } catch (e) {
+            console.warn("Could not fetch /api/reviews/admin/pending:", e);
+        }
+
+        const map = new Map();
+        if (Array.isArray(approvedOrAll)) {
+            approvedOrAll.forEach(r => {
+                if (r && r.id != null) map.set(r.id, r);
+            });
+        }
+        if (Array.isArray(pending)) {
+            pending.forEach(r => {
+                if (r && r.id != null) map.set(r.id, r);
+            });
+        }
+
+        allReviews = Array.from(map.values());
+
+        const pendingReviews = allReviews.filter(r => r.approved === false || r.approved === "false" || !r.approved);
+        const approvedReviews = allReviews.filter(r => r.approved === true || r.approved === "true");
+
+        updateReviewStatistics(pendingReviews, approvedReviews);
+        renderReviews(allReviews);
+    } catch (error) {
+        console.error("Error loading reviews:", error);
+        tbody.innerHTML = `
+            <tr>
+                <td colspan="7" class="text-center text-danger py-5">
+                    <i class="bi bi-exclamation-circle fs-3 d-block mb-2"></i>
+                    Unable to load reviews.
+                </td>
+            </tr>
+        `;
+        showToast("Unable to load reviews.", "danger");
+    } finally {
+        if (refreshBtn) refreshBtn.disabled = false;
+    }
+}
+
+function updateReviewStatistics(pendingReviews, approvedReviews) {
+    const pendingCount = pendingReviews ? pendingReviews.length : 0;
+    const approvedCount = approvedReviews ? approvedReviews.length : 0;
+    const totalCount = allReviews ? allReviews.length : 0;
+
+    const pendingEl = document.getElementById("pendingReviewsCount");
+    const approvedEl = document.getElementById("approvedReviewsCount");
+    const totalEl = document.getElementById("totalReviewsCount");
+
+    if (pendingEl) pendingEl.textContent = pendingCount;
+    if (approvedEl) approvedEl.textContent = approvedCount;
+    if (totalEl) totalEl.textContent = totalCount;
+}
+
+function formatRatingStars(rating) {
+    const r = Math.min(5, Math.max(1, parseInt(rating) || 5));
+    const fullStars = '★'.repeat(r);
+    const emptyStars = '☆'.repeat(5 - r);
+    return `<span class="text-warning">${fullStars}</span><span class="text-muted opacity-50">${emptyStars}</span>`;
+}
+
+function renderReviews(reviews) {
+    const tbody = document.getElementById("reviewsTableBody");
+    if (!tbody) return;
+
+    if (!reviews || reviews.length === 0) {
+        tbody.innerHTML = `
+            <tr>
+                <td colspan="7" class="text-center text-muted py-5">
+                    <i class="bi bi-chat-square-quote fs-1 opacity-50 d-block mb-2"></i>
+                    <p class="mb-0">No reviews found.</p>
+                </td>
+            </tr>
+        `;
+        return;
+    }
+
+    tbody.innerHTML = reviews.map(review => {
+        const id = review.id;
+        const customerName = review.customerName || "Anonymous";
+        const rating = review.rating || 5;
+        const comment = review.comment || "";
+        const productName = review.productName || "General Review";
+        const isApproved = review.approved === true || review.approved === "true";
+
+        const rawDate = review.createdAt || review.date || review.timestamp;
+        let dateStr = "-";
+        if (rawDate) {
+            const parsedDate = new Date(rawDate);
+            if (!isNaN(parsedDate.getTime())) {
+                dateStr = parsedDate.toLocaleDateString("en-IN", {
+                    day: "2-digit",
+                    month: "short",
+                    year: "numeric"
+                });
+            }
+        }
+
+        const starsHtml = formatRatingStars(rating);
+
+        const statusBadge = isApproved
+            ? `<span class="badge bg-success">Approved</span>`
+            : `<span class="badge bg-warning text-dark">Pending</span>`;
+
+        let actionButtons = "";
+        if (!isApproved) {
+            actionButtons = `
+                <button class="btn btn-sm btn-outline-success me-1 rounded-pill" onclick="approveReview(${id})" title="Approve Review">
+                    <i class="bi bi-check-lg"></i> Approve
+                </button>
+                <button class="btn btn-sm btn-outline-danger rounded-circle" onclick="deleteReview(${id})" title="Delete Review">
+                    <i class="bi bi-trash"></i>
+                </button>
+            `;
+        } else {
+            actionButtons = `
+                <button class="btn btn-sm btn-outline-danger rounded-circle" onclick="deleteReview(${id})" title="Delete Review">
+                    <i class="bi bi-trash"></i>
+                </button>
+            `;
+        }
+
+        return `
+            <tr>
+                <td class="ps-3 fw-semibold text-nowrap">
+                    ${escapeHtml(customerName)}
+                </td>
+                <td class="text-nowrap fs-6">
+                    ${starsHtml}
+                </td>
+                <td>
+                    <div class="text-muted fs-7 text-wrap" style="max-width: 300px;">
+                        ${escapeHtml(comment)}
+                    </div>
+                </td>
+                <td class="text-nowrap">
+                    <span class="badge bg-surface-alt text-dark border fw-normal" style="border-color: var(--brand-border) !important;">${escapeHtml(productName)}</span>
+                </td>
+                <td class="text-nowrap small text-muted">
+                    ${escapeHtml(dateStr)}
+                </td>
+                <td class="text-nowrap">
+                    ${statusBadge}
+                </td>
+                <td class="text-end pe-3 text-nowrap">
+                    ${actionButtons}
+                </td>
+            </tr>
+        `;
+    }).join("");
+}
+
+async function approveReview(id) {
+    try {
+        const response = await fetch(`/api/reviews/admin/${id}/approve`, {
+            method: "PUT"
+        });
+
+        if (!response.ok) {
+            throw new Error("Failed to approve review");
+        }
+
+        showToast("Review approved successfully.", "success");
+        await loadReviews();
+    } catch (error) {
+        console.error("Error approving review:", error);
+        showToast("Unable to approve review.", "danger");
+    }
+}
+
+async function deleteReview(id) {
+    if (!confirm("Are you sure you want to delete this review?")) {
+        return;
+    }
+
+    try {
+        const response = await fetch(`/api/reviews/admin/${id}`, {
+            method: "DELETE"
+        });
+
+        if (!response.ok) {
+            throw new Error("Failed to delete review");
+        }
+
+        showToast("Review deleted successfully.", "success");
+        await loadReviews();
+    } catch (error) {
+        console.error("Error deleting review:", error);
+        showToast("Unable to delete review.", "danger");
+    }
+}
+</script>
+</body>
+</html>
